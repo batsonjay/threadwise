@@ -1,0 +1,23 @@
+Threadwise Installation Exception
+
+Version 1.0, 2026-11-27
+
+This is an additional permission under section 7 of the GNU General Public License version 3.
+
+Threadwise designates certain files as installable scaffold files. These are templates and other files that Threadwise copies or generates into a downstream project so that project can use Threadwise's memory system.
+
+For an installable scaffold file, this permission grants recipients the right to use, modify, and distribute the installed copy, including modifications made for that downstream project, under the downstream project's own license terms.
+
+Recipients may distribute such an installed copy without the GPLv3 license text, this exception, or Threadwise's copyright and license notices when they do so solely under the downstream project's license.
+
+This permission applies only to installed copies and downstream modifications of installable scaffold files. It does not permit anyone to relicense, or remove license notices from:
+
+- the Threadwise project as a whole;
+- Threadwise's installer, tools, tests, documentation, or other source files when distributed as part of Threadwise;
+- a redistribution or modified version of Threadwise itself.
+
+Installable scaffold files must be identified in `LICENSE-EXCEPTION`. If no such list exists yet, maintain it there before any installation command is implemented.
+
+## Designated installable scaffold files
+
+None yet. No repository file is an installable scaffold file merely because a person could copy it by hand. Add a file to this list before an installation command copies or generates it into a downstream project.
