@@ -1,29 +1,29 @@
-# Threadwise: project purpose and starting direction
+# Threadwise: product direction and implementation plan
 
-Version: 1
+Version: 2
 Updated: 2026-11-27
 
 ## Purpose of this document
 
-This is a founding product brief and a handoff to the next development thread. It captures the human's intent and the working conclusions of an exploratory discussion, not a completed architecture, implementation plan, or claim of demonstrated effectiveness. Read it alongside the receiving repository's agent instructions; it does not override permissions or authorize publication, Git mutations, installations, or unrelated work.
+This document owns Threadwise's founding direction and approved first implementation plan. It provides continuity across development threads; concise purpose, context, and architecture references live in the development memory bank. Read it alongside the repository's agent instructions. The plan does not override permissions or authorize publication, Git mutations, installations, or unrelated work.
 
-Threadwise's own shared agent-memory structure has been initialized, according to the human. That bootstrap is the development environment for this project, not evidence that a distributable Threadwise product, installer, or compatibility layer already exists. Verify the receiving repository before making implementation claims.
+The Git repository and shared development-memory scaffold are initialized. The project is licensed under GPL-3.0-only with the [Threadwise Installation Exception](../LICENSE-EXCEPTION); [LICENSE](../LICENSE) and the exception own the terms. No installable files are designated yet. The development scaffold is not the distributable product, and the approved product work below is not implemented merely because it is documented.
 
 ## Identity and mission
 
-**Threadwise** is intended to become a standalone public GitHub project that helps people establish and maintain useful, shared memory for coding agents across threads and tools.
+**Threadwise** is a standalone public project for establishing and maintaining useful, shared memory for coding agents across threads and tools.
 
 Working description: **Shared context and learned guidance for coding agents.**
 
 Working tagline: **Help the next agent start wiser.**
 
-Use `Threadwise` for the product name and `threadwise` for repository, package, command, and directory names where appropriate. The human selected `threadwise.dev` as the intended domain; registration and publication are not established by this document.
+`Threadwise` is the product name, `threadwise` is used for the repository, package, command, and directory names. The registered domain is `threadwise.dev`.
 
-The project should be useful on its own and attractive to people who want to contribute to its purpose. It must not be defined primarily as an OpenSpec integration, a competing spec framework, or a packaging exercise around one developer's configuration.
+The project is designed to be useful within other AI agent contexts, and be attractive to people who want to contribute to its purpose. It is not a spec framework, or a code packaging exercise; it is designed to support multiple.
 
 ## The problem to solve
 
-New agent sessions often reconstruct project context, miss important constraints, repeat investigations, or require the human to explain the same correction again. Different coding tools can develop inconsistent instructions and separate stores of knowledge. Simply saving more history does not reliably make the next session better informed.
+Coding tools can preserve project context between sessions and reconstruct it at session start. But different tools do this differently, and can develop inconsistent instructions and separate stores of knowledge, causing agents to miss important constraints. Further, costly investigations, mistakes, and corrections aren't reliably recognized and preserved as guidance for future sessions. Even when useful guidance is recorded, a later agent may not find or apply it when it matters, leaving the human to explain the same correction repeatedly. Simply saving more history does not reliably make the next session better informed.
 
 Threadwise should help answer four questions:
 
@@ -36,24 +36,26 @@ The intended outcome is less repeated explanation and fewer repeated expensive m
 
 ## Intended users and community
 
-The initial reference workflow comes from a solo developer using VS Code + Cline and occasionally Claude Code. These are the starting agents to support, not a permanent limit on the project's audience.
+Threadwise's iniital release is targeted to serve individual developers and small-to-mid-sized teams, including teams of several dozen developers. VS Code + Cline and Claude Code are the starting agents to support, not a permanent limit on the audience.
 
-Initial users are developers who want repository-owned context and practical learning to survive agent sessions and tool changes. Small teams may also benefit, but multi-contributor review machinery must not be imposed on solo users. Broader collaboration requirements should come from observed needs, not speculative enterprise features.
+Users want repository-owned context and practical learning to survive agent sessions, developer handoffs, and tool changes. The product should work for teams without imposing pull requests, extra reviewers, or enterprise infrastructure on every installation. Projects retain their existing authority and collaboration practices.
 
-Public contributions should be welcome around the core method as well as tooling: agent adapters, portable templates, documentation, sanitized examples, evaluation, and fixes. Contribution guidelines, licensing, governance, and support commitments need deliberate decisions; this brief neither selects a license nor promises acceptance of every contribution.
+Public contributions are welcome around the core method as well as tooling: agent adapters, portable templates, documentation, sanitized examples, and fixes. The existing project license applies. Contribution guidelines, governance, and support commitments can develop with adoption; this brief does not promise acceptance of every contribution.
 
-## Two distinct responsibilities
+The public project is early in adoption, and its implementation and guidance may change quickly as initial deployments inform improvements.
 
-The central distinction is between durable project guidance and the lifecycle of a particular software change.
+## Project guidance, independent of change delivery
 
-| Responsibility | Typical question | Intended owner |
+Threadwise informs the agent; it does not manage the work.
+
+| Responsibility | Questions it answers | Owner |
 |---|---|---|
-| Project orientation | What is this project, and where does authoritative information live? | Threadwise-managed context and discovery |
-| Operating guidance | What constraints, permissions, and procedures apply? | Shared project rules and procedures |
-| Experiential learning | What did a costly experience teach us to do differently next time? | Curated learning lifecycle |
-| Change delivery | What should this change accomplish, and what work remains? | Existing plans, issue tracking, spec tools, or other delivery workflows |
+| Project guidance | What should an agent know, consult, obey, and learn from experience? | Threadwise, drawing on authoritative project documents and curated lessons |
+| Change delivery | What work should be done, in what sequence, and how are changes managed? | The project's chosen people, tools, and workflows |
 
-Threadwise should work when change delivery is ad hoc and functionality-driven, as well as when a project uses formal specifications. It should not require adopting a new specification or task-management system to gain useful memory.
+Threadwise works independently of any delivery system, from direct requests to formal specifications. It neither prescribes that workflow nor duplicates its task and change records.
+
+Once Threadwise is stable, the project plans to establish a clear path for working effectively alongside OpenSpec, leaving work definition, sequencing, and change management to that system.
 
 ## The approach to preserve
 
@@ -75,19 +77,21 @@ Preserve clear ownership instead of putting every kind of information into a gro
 - Working context: short, human-directed current orientation, not a delivery diary.
 - Curated notes: narrowly applicable lessons that would otherwise be missed.
 
-Essential product and technical context does not have to satisfy the stricter retention test for experiential lessons. Detailed mechanics should stay in their owning code or documentation, with discovery routes rather than duplicated prose.
+Detailed mechanics should stay in their owning code or documentation, with discovery routes rather than duplicated prose.
 
 ### Learning is a lifecycle, not an archive
 
 The reference learning loop is:
 
-**Observed experience -> candidate assessment -> specific human approval -> pending finding -> applicability review and curation -> triggered retrieval -> changed future action -> eventual revision or retirement.**
+**Observed experience -> candidate assessment -> human approval -> pending finding -> applicability review and curation -> triggered retrieval -> changed future action -> eventual revision or retirement.**
 
-A note qualifies only when it records an observed, meaningfully expensive mistake or investigation, would otherwise be missed after consulting relevant guidance and nearby code, has a trigger recognizable before choosing an approach, and changes a specific future action.
+A "note" is creted when an agent identifies an observed, meaningfully expensive mistake or investigation that would otherwise be missed after consulting relevant guidance and nearby code, has a trigger recognizable before choosing an approach, and changes a specific future action.
 
 Most work should produce no note. Prefer repairing canonical documentation or a discovery route when that solves the problem. Repeated consequential failures may call for a separately approved automated guard rather than more prose. Approval to capture a lesson is not approval to change application code or policy.
 
 Keep assessment, approval, pending storage, and curated guidance distinct. Pending findings are not instructions. General permission to assess or continue is not approval of unidentified lessons. Source extraction is not proof that a finding remains applicable.
+
+Human review remains the initial approval boundary. Review is a distinct lifecycle operation, not an architectural requirement that every assessment run synchronously in an interactive session. A future implementation may provide on-demand or scheduled asynchronous AI review of pending findings under explicit project authority, preserving provenance and the pending/guidance distinction. The first increment provides no runner or scheduler and does not delegate approval to an unattended process.
 
 ### Retrieval and maintenance matter as much as capture
 
@@ -126,70 +130,81 @@ The initial system uses this division of files. Inspect the receiving checkout t
 
 Public templates must separate configurable user preferences from the common protocol. Installing the system should not indiscriminately copy the founder's personal engineering rules into someone else's project.
 
-## From personal system to public product
+## Approved first increment
 
-The work is to make the approach understandable, adoptable, maintainable, and testable outside its original repositories. A public project needs more than copying the existing files and changing their names.
+Build Threadwise as an adoptable documentation-and-template product. Supply complete greenfield and brownfield adoption runbooks, with a lightweight path for someone exploring the method and a complete adoption path for ongoing individual or team use. Both paths use the same protocol rather than separate product variants.
 
-Candidate capabilities to evaluate include:
+Templates make the initial product portable and every downstream edit reviewable without selecting a runtime. Manual steps still need explicit collision handling, ownership, and verification. Executable tooling can follow when concrete adoption or maintenance friction justifies it; copying files is not enough reason to select a stack now.
 
-- A clear explanation of the method, its limits, and who benefits.
-- A minimal greenfield setup that creates structure without inventing project facts or lessons.
-- A safe brownfield adoption path that preserves existing instructions, useful context, and user control.
-- Shared agent support without duplicated procedures or global-configuration surprises.
-- Initialization and update operations, if executable tooling provides enough benefit over templates and instructions.
-- Explicit ownership of generated content versus user customizations, with safe repeat runs and reviewable updates.
-- Static checks for broken routes, contradictory startup instructions, note/index mismatch, and accidentally shared scratch.
-- A clear removal/export path that leaves useful knowledge readable without Threadwise.
+### Product filesystem
 
-These are directions for planning, not an approved implementation sequence. No programming language, package manager, storage engine, CLI architecture, hosted service, or distribution mechanism has been selected. Do not equate product completeness with implementing every candidate at once.
+These directories are approved destinations, not claims that their contents already exist:
 
-Prefer the smallest coherent end-to-end experience. Do not introduce a database, vector store, background collector, or hosted account merely because other products called "AI memory" use them. Plain files are the starting reference; any additional infrastructure needs a concrete justification.
+| Location | Product responsibility |
+|---|---|
+| `templates/` | Neutral shared protocol and project-context templates, with separately selectable thin agent adapters |
+| `docs/` | Method explanation and greenfield/brownfield adoption, maintenance, update, and removal runbooks |
+| `examples/` | Clearly labeled synthetic or sanitized walkthroughs, separate from installed project guidance |
+| `evaluation/` | Maintainer-facing fixtures and repeatable checks for adoption safety and agent behavior |
+| `README.md` | Public identity, audience, entry path, adoption status, and licensing |
 
-## Relationship to OpenSpec and other delivery tools
+The repository-root agent files and `memory-bank/` continue to support development of Threadwise. They are not a starter kit to copy wholesale. Public templates separate common protocol from project preferences and avoid imposing the founder's personal engineering rules. Existing canonical project documents should be routed to, not duplicated to fill templates.
 
-Eventual compatibility with [OpenSpec](https://openspec.dev) is a real objective to keep visible, but not the organizing dependency of Threadwise's first implementation. Threadwise must remain useful without OpenSpec installed and without a spec-driven development process.
+Designate the exact downstream template files in `LICENSE-EXCEPTION` before inviting adoption, whether copies are installed manually or by future tooling. Distinguish upstream template revisions from downstream project-owned customizations. Do not promise automatic upgrades or regeneration over user content.
 
-The exploratory comparison identified complementary roles: Threadwise concerns what agents know, consult, obey, and remember; OpenSpec concerns what a change should accomplish and how its requirements, tasks, and resulting specs evolve. Neither must own the other's entire lifecycle.
+### Completion boundary
 
-A future interoperability example is a change that exposes a costly misconception. Its local design and delivery history remain in the change record; a separately assessed and approved lesson becomes shared guidance for future work. Completing or archiving the change does not automatically turn its contents into long-term learning.
+A developer must be able to understand the method, adopt it in a new or existing repository, start either supported agent, capture and curate approved learning, retrieve relevant guidance in a later session, and maintain or remove the setup without losing useful project knowledge. Existing team review policies remain intact; no extra reviewer is universally required.
 
-Explore coexistence and clear ownership before a hard integration. Avoid duplicate instructions, competing startup paths, and copying the same facts into memory and specs. OpenSpec artifacts could supply evidence or links, but do not automatically become curated lessons or authoritative Threadwise policy.
+The first increment excludes a CLI, package-manager distribution, transcript import, background collection, asynchronous review machinery, databases, and hosted infrastructure. Plain files remain the implementation medium. Do not introduce infrastructure or dependencies merely because other products called "AI memory" use them.
 
-OpenSpec integration, upstream proposals, an independent companion, and a deeper fork were discussed as possible strategies. None is selected. Do not fork OpenSpec, depend on its internals, or frame Threadwise around dissatisfaction with its contribution policy. Any later reuse of upstream material requires reviewing the applicable license, notices, and branding obligations.
+## Product quality and maintenance
 
-The prior comparison used then-current OpenSpec 2.x documentation. Treat exact paths, commands, and integration assumptions as version-sensitive and verify them when integration work is actually scoped. Useful starting references are [setup](https://openspec.dev/docs/setup), [supported tools](https://openspec.dev/docs/supported-tools), and [project configuration](https://openspec.dev/docs/project-config).
+Initial implementations have established the method's utility through ongoing use with both individuals and small teams. Build an opinionated, usable public project from that experience. Describe early versions and rapid improvement plans without claiming measured gains or universal outcomes.
 
-## Evidence, risks, and success criteria
+Guidance must survive fresh threads and agent changes, with triggers recognizable before an approach is chosen. Selective loading must keep essential constraints available without loading all context. Capture and curation should remain lightweight, account for cumulatively expensive recurring problems, and avoid note quotas. Stale notes, poor triggers, contradictory documents, approval friction, and ignored guidance remain practical maintenance concerns.
 
-The current assessment is that the reference system is more explicitly designed for experiential learning than OpenSpec's change records. That is an architectural judgment, not evidence of superior real-world outcomes. The inspected BalearicFmWeb implementation had no curated lessons yet; no controlled evaluation or community adoption was established in this discussion.
+Examples and maintainer checks must use clearly labeled synthetic or sanitized material. Do not install demonstrations as actual project lessons or invent experiential findings to populate the product. Public documentation should explain adoption, use, and maintenance.
 
-Important hypotheses to test:
+## Staged implementation plan
 
-- Useful guidance survives a fresh thread and a change of agent.
-- A trigger is recognizable before the costly mistake, not merely in hindsight.
-- A later agent changes its action without the human repeating the lesson.
-- Selective loading avoids unnecessary context without hiding essential constraints.
-- Capture and reconciliation are lightweight enough that people actually complete them.
-- The retention bar excludes noise without missing cumulatively expensive recurring problems.
-- The method transfers to another repository without carrying over irrelevant assumptions.
+Use a separate agent thread for each remaining phase by default. This keeps the scope and verification evidence manageable. A phase may span threads if needed; do not combine unrelated phases merely to exhaust a session. The checklist below is the plan owner, not a completion diary in working context.
 
-Risks include approval bottlenecks, stale notes, poor triggers, contradictory canonical documents, excessive maintenance, and agents ignoring correct guidance. Validate these failure modes instead of treating documentation quality as proof of behavioral improvement.
+- [X] Phase 1: Establish product direction and implementation boundaries.
+  - Record the audience, template-first product, filesystem, learning-review boundary, and implementation sequence in this document and concise owning references.
+  - Keep the existing license and distinguish the development scaffold from distributed templates. Template designation occurs when the actual files exist in Phase 2.
+  - Completion: approved direction is discoverable without duplicating the founding brief across startup documents.
+- [ ] Phase 2: Build portable templates and complete adoption runbooks.
+  - Create neutral shared protocol and context templates plus thin Cline and Claude Code adapters. Preserve selective startup, specific approval, pending/guidance separation, provenance, and revision/retirement.
+  - Write greenfield and brownfield runbooks covering exploration and complete adoption, existing-document discovery, reviewed additive edits, ownership, repeat runs, manual updates, and removal. Support individual and team authority without mandatory extra review machinery.
+  - Define exact proposed downstream changes. Stop on unresolved collisions or instruction conflicts rather than overwriting them. Do not invent project facts, import personal rules, or change global agent settings.
+  - Add a clearly labeled example and designate actual downstream files in `LICENSE-EXCEPTION` before directing users to copy them.
+  - Completion: every adoption step and affected file is explicit; project knowledge remains readable independently of Threadwise.
+- [ ] Phase 3: Verify adoption and installation safety.
+  - Use disposable, synthetic repository fixtures for empty projects, existing agent instructions and memory, conflicting paths, repeated adoption, customized content, updates, and removal.
+  - Check preservation of unrelated content, local scratch exclusion, valid links and routes, clean template placeholders, and separation of examples from installed guidance. No writes outside the selected fixture or to global agent settings are permitted.
+  - Add small repeatable checks where useful, selecting tooling explicitly rather than assuming a stack or adding an installer. This verifies the manual runbooks, not a nonexistent installation command.
+  - Completion: documented adoption, update, and removal preserve project-owned content across the stated scenarios.
+- [ ] Phase 4: Verify cross-agent behavior and the learning lifecycle.
+  - Exercise both Cline-to-Claude and Claude-to-Cline handoffs in fresh sessions, recording relevant tool versions and configuration. Check bounded startup, relevant retrieval before action, unrelated-task selectivity, and evidence-versus-instruction handling.
+  - Follow a labeled scenario through assessment without writes, rejection or better-home routing, specific approval, pending storage, source-checked curation, trigger/index parity, later retrieval, and revision or retirement when sources change.
+  - Confirm that pending findings are not guidance and no step implicitly grants code, policy, Git, production, or history-mining permission. Keep automated review out of scope without coupling the lifecycle to an interactive-only future architecture.
+  - Completion: observed behavior and remaining limitations are recorded honestly; repair product guidance or adapters where the supported workflows fail.
+- [ ] Phase 5: Finish adoption readiness.
+  - Walk the public entry path through greenfield and brownfield setup, normal use, team ownership, maintenance, manual updates, and removal. Repair missing explanations and unnecessary friction.
+  - Align the README, runbooks, examples, adapter support statements, and license designations with what actually exists. State early-adoption expectations and known limitations.
+  - Completion: Threadwise has coherent exploration and complete-adoption paths with no undocumented founder-specific prerequisite. Publication and Git operations still require their own authorization.
 
-A useful evaluation follows one genuine experience through capture, approval, curation, and retrieval during a later relevant task. Use sanitized or synthetic examples for demonstrations, clearly labeled; a staged example must not be presented as an observed production lesson. Measure outcomes and friction rather than rewarding note creation.
+### Thread handoff
 
-## Instructions for the next development thread
+At the start of an implementation thread, follow repository startup, read this plan, inspect actual files and unrelated changes, and take the first unchecked phase unless the human directs otherwise. Open only the references needed for that phase. Do not restart product discovery or reinitialize the scaffold.
 
-1. Follow the receiving repository's startup contract and inspect its actual state. This document is not permission to bulk-read other projects or historical conversations.
-2. Summarize the standalone mission, the distinction between knowledge/learning and change delivery, and what remains unproven.
-3. Reconcile this brief with the receiving repository's deliberately empty purpose/context references. Propose concise updates to the appropriate owners without duplicating this entire document or overwriting unrelated content. This brief authorizes establishing product context, not inventing approved experiential lessons.
-4. Identify the few decisions needed to choose a minimal public-facing first increment. Distinguish required decisions from questions that can safely wait.
-5. Propose a staged implementation and validation plan. Explain what the first usable result would be, what it deliberately excludes, and how it could be evaluated on a second project.
-6. Follow the current Plan/Act constraints. Do not infer permission to publish a repository, register a domain, install tooling, choose a license, fork dependencies, or perform Git mutations. Ask for human decisions where they materially affect direction.
+At a phase boundary, verify deliverables and reread edited files before marking the phase complete here. Add only concise implementation references, verification results, and unresolved carryover under the affected phase. Within this approved phased work, refresh `activeContext.md` with branch/date attribution and only the current position and next step; do not duplicate the phase account there or create a progress diary. Leave incomplete checkboxes unchecked and describe any blocker rather than inferring completion.
 
-Do not mistake Threadwise's own development-memory scaffold for the finished product. Treat the founder's workflow as an informed starting point to generalize and test, not unquestionable proof of a universal solution.
+This plan authorizes neither an experiential note nor private-history review. Do not infer permission for installations, publication, domain registration, Git mutations, or writes to another repository. No technology stack, CLI, or hosted service has been selected.
 
 ## Origin and attribution
 
-The approach grew from the founder's cross-agent memory work in existing projects and was described in [Better coding through agentic memory](https://jab.ventures/2026/11/18/better-coding-through-agentic-memory/). The founder also identified Anthropic videos about agent learning as inspiration; specific sources and attributions need to be established before making detailed public claims about that lineage.
+The approach grew from the project founder's cross-agent memory work in existing projects and was described in [Better coding through agentic memory](https://jab.ventures/2026/11/18/better-coding-through-agentic-memory/). The founder also identified Anthropic videos about agent learning as inspiration (linked in that post); specific sources and attributions need to be established before making detailed public claims about that lineage.
 
 This brief distills a planning conversation rather than an external literature review. Preserve appropriate attribution, distinguish inspiration from copied implementation, and build a public identity around Threadwise's own purpose and evidence.

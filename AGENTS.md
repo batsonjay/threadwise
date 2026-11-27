@@ -1,9 +1,9 @@
 # Threadwise agent guide
 
-Version: 1
+Version: 2
 Updated: 2026-11-27
 
-This solo-developer project shares repository-owned memory between VS Code + Cline and Claude Code. No product implementation, technology stack, or roadmap has been selected. No pull-request workflow, extra reviewers, or multi-contributor machinery is required.
+This repository uses shared development memory between VS Code + Cline and Claude Code. Threadwise serves individual developers and small-to-mid-sized teams; its approved first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks. The development scaffold is not the distributed product. No runtime stack or CLI has been selected, and no pull-request workflow or extra reviewer is universally required.
 
 ## Startup
 

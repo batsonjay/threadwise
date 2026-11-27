@@ -1,19 +1,20 @@
 # Shared memory index
 
-Version: 1
+Version: 2
 Updated: 2026-11-27
 
 Read with [AGENTS.md](../AGENTS.md), [the contract](README.md), and [working context](activeContext.md) at startup. The following routes are selective, not a reading list. Do not follow them recursively.
 
 ## References
 
-No project-specific knowledge has been recorded yet. Open a reference only when the task needs that ownership area.
+Open a reference only when the task needs that ownership area. Product direction and approved plans are distinct from implemented functionality.
 
 - [Project brief](projectbrief.md): WHAT - purpose, audiences, capabilities, and boundaries.
 - [Product context](productContext.md): WHY - needs, journeys, constraints, and tradeoffs.
 - [System patterns](systemPatterns.md): architecture, state ownership, and invariants.
 - [Technology context](techContext.md): tooling, setup, configuration, and verification constraints.
 - [Project rules](projectRules.md): mandatory before implementation, tests, documentation edits, or state-changing commands.
+- [Product direction and implementation plan](../docs/threadwise-project.md): product scope, rationale, phase checkboxes, and handoff guidance when planning or implementing the product.
 
 ## Lessons by trigger
 

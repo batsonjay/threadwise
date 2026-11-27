@@ -1,6 +1,6 @@
 # Shared agent memory contract
 
-Version: 1
+Version: 2
 Updated: 2026-11-27
 
 Memory helps Cline and Claude Code avoid expensive repeated mistakes. It is not a delivery diary, a second specification, or an automatic task ledger. Most work produces no note. The human controls priorities and shared findings. Repository-owned guidance is shared authority. Claude personal memory is local scratch, not repository policy.
@@ -26,7 +26,7 @@ Check index note triggers against the intended change and observed symptoms befo
 | `notes/`, `pending/` | Curated lessons; specifically approved findings awaiting curation. Pending findings are not guidance |
 | `local/` | Ignored scratch and bounded review inventories, never startup material |
 
-No project-specific knowledge has been recorded in the substantive references yet. Do not fill them from assumptions. Keep later mechanics in owning code and documents, with routes rather than duplicate prose. Distinguish implementation, historical claims, intended goals, and unapproved plans.
+Substantive references contain the approved product direction and current repository facts. Keep detailed rationale and the implementation sequence in their owning document, with routes rather than duplicate prose. Distinguish implemented behavior, approved plans, historical claims, and unapproved proposals; do not fill gaps from assumptions.
 
 ## Writing and authority
 
