@@ -1,7 +1,7 @@
 # Threadwise: product direction and implementation plan
 
-Version: 2
-Updated: 2026-11-27
+Version: 3
+Updated: 2026-12-01
 
 ## Purpose of this document
 
@@ -157,6 +157,17 @@ Designate the exact downstream template files in `LICENSE-EXCEPTION` before invi
 A developer must be able to understand the method, adopt it in a new or existing repository, start either supported agent, capture and curate approved learning, retrieve relevant guidance in a later session, and maintain or remove the setup without losing useful project knowledge. Existing team review policies remain intact; no extra reviewer is universally required.
 
 The first increment excludes a CLI, package-manager distribution, transcript import, background collection, asynchronous review machinery, databases, and hosted infrastructure. Plain files remain the implementation medium. Do not introduce infrastructure or dependencies merely because other products called "AI memory" use them.
+
+## Long-term direction boundaries
+
+These principles extend the first increment's exclusions beyond it. They constrain future scope; they do not add phases or authorize work.
+
+- Threadwise does not become an aggregator. Collecting, storing, syncing, and searching session history or other data sources is well served by dedicated context products and by agents' built-in memory.
+- Threadwise differentiates on the learning lifecycle, not on storage. Assessment, specific approval, triggered retrieval, revision, and retirement are the product.
+- Threadwise stays repository-scoped and focused on coding agents. Breadth across a person's sources is not a goal.
+- Threadwise stays infrastructure-free by default. Future tooling should operate on repository files and must not make a hosted store a prerequisite for using the method.
+- Threadwise complements history tools rather than reproducing them. Any integration consumes them as explicitly scoped evidence sources.
+- Threadwise measures success by changed agent behavior: less repeated explanation and fewer repeated expensive mistakes, not volume of retained context.
 
 ## Product quality and maintenance
 
