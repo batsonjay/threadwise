@@ -1,9 +1,19 @@
 # Capture a useful finding
 
-Version: 1
+Version: 2
 Updated: 2026-11-27
 
-Follow [the contract](README.md). Most work yields no note. A finding qualifies only when all four hold:
+Follow [the contract](README.md). Most work yields no note.
+
+## How to invoke
+
+Say `note-learning` in chat, use `/note-learning` in Claude Code, or select `note-learning.md` from Cline's workflow menu. All routes use this procedure.
+
+Unless the human specifies a narrower scope, review the active thread for candidate lessons using the criteria below. Present qualifying candidates and wait for specific approval before writing them to `pending/`. If none qualify, say so once. Do not search historical conversations or write curated Notes.
+
+## Retention criteria
+
+A finding qualifies only when all four hold:
 
 1. **Observed and expensive:** a wrong diagnosis, abandoned approach, human correction, escaped defect, or investigation cost meaningful effort. Hypothetical risk, or a few minutes of rediscovery, is insufficient.
 2. **Otherwise missed:** applicable guidance, owning documents, and nearby code would still not reveal it. Do not retain generic engineering advice or implementation summaries.
