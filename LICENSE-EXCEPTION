@@ -20,4 +20,27 @@ Installable scaffold files must be identified in `LICENSE-EXCEPTION`. If no such
 
 ## Designated installable scaffold files
 
-None yet. No repository file is an installable scaffold file merely because a person could copy it by hand. Add a file to this list before an installation command copies or generates it into a downstream project.
+The following files under `templates/` are installable scaffold files, including copies installed by following Threadwise's documented adoption runbooks. Their downstream destination is the same path relative to the downstream repository root after removing the leading group directory (`templates/core/`, `templates/project/`, `templates/adapters/claude-code/`, or `templates/adapters/cline/`). For `AGENTS.md` and `CLAUDE.md`, the designation covers the block inserted between the Threadwise markers.
+
+- templates/core/AGENTS.md
+- templates/core/memory-bank/README.md
+- templates/core/memory-bank/capture.md
+- templates/core/memory-bank/reconciliation.md
+- templates/core/memory-bank/pending/README.md
+- templates/core/memory-bank/local/.gitignore
+- templates/project/memory-bank/INDEX.md
+- templates/project/memory-bank/activeContext.md
+- templates/project/memory-bank/projectRules.md
+- templates/project/memory-bank/projectbrief.md
+- templates/project/memory-bank/productContext.md
+- templates/project/memory-bank/systemPatterns.md
+- templates/project/memory-bank/techContext.md
+- templates/project/memory-bank/notes/.gitkeep
+- templates/adapters/claude-code/CLAUDE.md
+- templates/adapters/claude-code/.claude/skills/note-learning/SKILL.md
+- templates/adapters/claude-code/.claude/skills/reconcile-memory/SKILL.md
+- templates/adapters/cline/.clinerules/threadwise.md
+- templates/adapters/cline/.clinerules/workflows/note-learning.md
+- templates/adapters/cline/.clinerules/workflows/reconcile-memory.md
+
+No other repository file is an installable scaffold file merely because a person could copy it by hand. In particular, Threadwise's own root agent files, `memory-bank/`, `docs/`, `examples/`, and `evaluation/` are not designated. Add a file to this list before documentation or an installation command directs copying or generating it into a downstream project.

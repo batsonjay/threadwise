@@ -1,5 +1,8 @@
 # Threadwise
 
+Version: 1
+Updated: 2026-12-01
+
 Shared context and learned guidance for coding agents.
 
 Help the next agent start wiser.
@@ -12,7 +15,14 @@ The public project is early in adoption, and its implementation and guidance may
 
 The first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks, starting with Cline and Claude Code. It will cover exploring the method, complete adoption, maintenance, manual updates, and removal without requiring a hosted service or a new delivery workflow.
 
-The development-memory scaffold is initialized; the reusable templates and adoption runbooks are not implemented yet. Do not copy the repository's own agent instructions and memory bank as a starter kit. The [product direction and implementation plan](docs/Threadwise-project.md) describes the approved work.
+Portable templates and manual adoption runbooks now exist. They have not yet been verified against fixture repositories or exercised across both agents, so treat them as a preview. Do not copy the repository's own agent instructions and memory bank as a starter kit; use the templates through a runbook. The [product direction and implementation plan](docs/Threadwise-project.md) describes the remaining work.
+
+## Start here
+
+1. [The method](docs/method.md): what Threadwise is and how the learning lifecycle works.
+2. [Adopt Threadwise](docs/adoption.md): greenfield and brownfield, exploration or complete adoption.
+3. [Use and maintain](docs/maintenance.md): capture, curation, teams, manual updates, and removal.
+4. [Templates](templates/README.md) and a [synthetic example](examples/brownfield-walkthrough.md).
 
 ## License
 
@@ -20,6 +30,6 @@ Threadwise is licensed under the GNU General Public License version 3 only. See 
 
 The [Threadwise Installation Exception](LICENSE-EXCEPTION) is an additional permission under GPLv3 section 7. It applies only to installed copies of files designated there as installable scaffold files. A downstream project that uses Threadwise keeps its own license for those installed copies. The exception does not relicense Threadwise itself, and it does not let anyone remove Threadwise's license notices from a copy or modified version of this project.
 
-No installable scaffold files are designated yet. The downstream permission applies only to designated files; designation must precede instructions to adopt templates, whether copying them manually or using future tooling.
+The designated installable scaffold files are the templates listed in the exception. The downstream permission applies only to those files; Threadwise's documentation, examples, and its own development memory remain under GPLv3 alone.
 
 No package or executable installer is provided in this increment.

@@ -1,13 +1,13 @@
 # Threadwise: product direction and implementation plan
 
-Version: 3
+Version: 4
 Updated: 2026-12-01
 
 ## Purpose of this document
 
 This document owns Threadwise's founding direction and approved first implementation plan. It provides continuity across development threads; concise purpose, context, and architecture references live in the development memory bank. Read it alongside the repository's agent instructions. The plan does not override permissions or authorize publication, Git mutations, installations, or unrelated work.
 
-The Git repository and shared development-memory scaffold are initialized. The project is licensed under GPL-3.0-only with the [Threadwise Installation Exception](../LICENSE-EXCEPTION); [LICENSE](../LICENSE) and the exception own the terms. No installable files are designated yet. The development scaffold is not the distributable product, and the approved product work below is not implemented merely because it is documented.
+The Git repository and shared development-memory scaffold are initialized. The project is licensed under GPL-3.0-only with the [Threadwise Installation Exception](../LICENSE-EXCEPTION); [LICENSE](../LICENSE) and the exception own the terms. The exception designates the files under `templates/` as installable. The development scaffold is not the distributable product, and the approved product work below is not implemented merely because it is documented.
 
 ## Identity and mission
 
@@ -185,19 +185,23 @@ Use a separate agent thread for each remaining phase by default. This keeps the 
   - Record the audience, template-first product, filesystem, learning-review boundary, and implementation sequence in this document and concise owning references.
   - Keep the existing license and distinguish the development scaffold from distributed templates. Template designation occurs when the actual files exist in Phase 2.
   - Completion: approved direction is discoverable without duplicating the founding brief across startup documents.
-- [ ] Phase 2: Build portable templates and complete adoption runbooks.
+- [X] Phase 2: Build portable templates and complete adoption runbooks.
   - Create neutral shared protocol and context templates plus thin Cline and Claude Code adapters. Preserve selective startup, specific approval, pending/guidance separation, provenance, and revision/retirement.
   - Write greenfield and brownfield runbooks covering exploration and complete adoption, existing-document discovery, reviewed additive edits, ownership, repeat runs, manual updates, and removal. Support individual and team authority without mandatory extra review machinery.
   - Define exact proposed downstream changes. Stop on unresolved collisions or instruction conflicts rather than overwriting them. Do not invent project facts, import personal rules, or change global agent settings.
   - Add a clearly labeled example and designate actual downstream files in `LICENSE-EXCEPTION` before directing users to copy them.
   - Completion: every adoption step and affected file is explicit; project knowledge remains readable independently of Threadwise.
+  - Implemented: `templates/core/` (protocol and `AGENTS.md` marked block), `templates/project/` (project-owned starters with `{{...}}` placeholders, approval authority and note budget in `projectRules.md`), `templates/adapters/claude-code/` and `templates/adapters/cline/`, all mapped in `templates/README.md`. Runbooks: `docs/method.md`, `docs/adoption.md`, `docs/maintenance.md`. Synthetic example: `examples/brownfield-walkthrough.md`. All 20 template files are designated in `LICENSE-EXCEPTION`; the README routes to them.
+  - Decisions: protocol files carry a `Threadwise template ... vN` line for manual update comparison; `AGENTS.md`/`CLAUDE.md` use `threadwise:start`/`threadwise:end` markers so insertion, repeat runs, updates, and removal touch only that block. The founder-specific numeric note budget became a per-project `projectRules.md` setting with the reference values as defaults.
+  - Verification: a throwaway script confirmed downstream links resolve in a virtual adopted tree, no em-/en-dashes, placeholders only in project starters, and exact designation parity. The only flagged link is the illustrative `notes/<topic>.md` trigger format in inline code. No fixture adoption or agent sessions yet.
+  - Carryover to Phase 3: decide whether Phase 3 checks should treat inline-code example links as exempt; verify "already a Threadwise copy" detection for project-owned files, which lack a template marker after filling (currently judged by presence at the expected path plus a person's review).
 - [ ] Phase 3: Verify adoption and installation safety.
-  - Use disposable, synthetic repository fixtures for empty projects, existing agent instructions and memory, conflicting paths, repeated adoption, customized content, updates, and removal.
+  - Use disposable, synthetic repository fixtures for empty projects, existing agent instructions and memory, conflicting paths, repeated adoption, customized content, updates, and removal. Include a standard Memory Bank driven by Cline (with both directory and single-file `.clinerules`), one driven by `CLAUDE.md`, and one driven by both, and confirm the keep, move-to-`docs/history/`, and instruction-replacement handling in `docs/adoption.md`.
   - Check preservation of unrelated content, local scratch exclusion, valid links and routes, clean template placeholders, and separation of examples from installed guidance. No writes outside the selected fixture or to global agent settings are permitted.
   - Add small repeatable checks where useful, selecting tooling explicitly rather than assuming a stack or adding an installer. This verifies the manual runbooks, not a nonexistent installation command.
   - Completion: documented adoption, update, and removal preserve project-owned content across the stated scenarios.
 - [ ] Phase 4: Verify cross-agent behavior and the learning lifecycle.
-  - Exercise both Cline-to-Claude and Claude-to-Cline handoffs in fresh sessions, recording relevant tool versions and configuration. Check bounded startup, relevant retrieval before action, unrelated-task selectivity, and evidence-versus-instruction handling.
+  - Exercise both Cline-to-Claude and Claude-to-Cline handoffs in fresh sessions, recording relevant tool versions and configuration. Verify that a repository `.clinerules/threadwise.md` actually overrides a global Cline Memory Bank rule; adoption currently assumes it does. For Claude Code, observe how a conflicting memory instruction in personal memory (`~/.claude/CLAUDE.md` or `CLAUDE.local.md`) interacts with the repository's instructions, and record whether adoption's advice to adjust it by hand is sufficient. Check bounded startup, relevant retrieval before action, unrelated-task selectivity, and evidence-versus-instruction handling.
   - Follow a labeled scenario through assessment without writes, rejection or better-home routing, specific approval, pending storage, source-checked curation, trigger/index parity, later retrieval, and revision or retirement when sources change.
   - Confirm that pending findings are not guidance and no step implicitly grants code, policy, Git, production, or history-mining permission. Keep automated review out of scope without coupling the lifecycle to an interactive-only future architecture.
   - Completion: observed behavior and remaining limitations are recorded honestly; repair product guidance or adapters where the supported workflows fail.

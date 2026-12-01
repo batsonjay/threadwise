@@ -1,7 +1,7 @@
 # Technology context
 
-Version: 2
-Updated: 2026-11-27
+Version: 3
+Updated: 2026-12-01
 
 This file owns tooling, setup, configuration, and verification constraints.
 
@@ -11,4 +11,4 @@ The first product increment uses plain-file templates and manual adoption runboo
 
 Cline and Claude Code are the initial adapter targets. Record relevant tool versions and configuration when verifying their behavior; thin routing files alone do not establish compatibility. Keep synthetic checks isolated from real project data and global agent settings.
 
-The project is GPL-3.0-only with the additional permission in [LICENSE-EXCEPTION](../LICENSE-EXCEPTION). No downstream files are designated yet; designate actual product templates before inviting manual or automated adoption. If a package manifest is later added, its license field must be `GPL-3.0-only` and accompanying documentation must point to the exception without inventing an SPDX identifier for it.
+The project is GPL-3.0-only with the additional permission in [LICENSE-EXCEPTION](../LICENSE-EXCEPTION). The downstream files are the templates listed in the exception; add any new template there before documentation directs copying it. If a package manifest is later added, its license field must be `GPL-3.0-only` and accompanying documentation must point to the exception without inventing an SPDX identifier for it.

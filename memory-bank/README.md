@@ -1,7 +1,7 @@
 # Shared agent memory contract
 
-Version: 2
-Updated: 2026-11-27
+Version: 3
+Updated: 2026-12-01
 
 Memory helps Cline and Claude Code avoid expensive repeated mistakes. It is not a delivery diary, a second specification, or an automatic task ledger. Most work produces no note. The human controls priorities and shared findings. Repository-owned guidance is shared authority. Claude personal memory is local scratch, not repository policy.
 
@@ -53,7 +53,7 @@ Shared procedures live here, in capture, and in reconciliation. Tool skills and 
 
 Maintain independent `Version` and `Updated` fields on the guide, this contract, the index, substantive references, working context, shared procedures, and curated notes. This initialization is Version 1. Do not increment for drafting iterations. After adoption, increment a document for substantive content changes, not metadata-only review. Use actual edit dates.
 
-Only notes have `Status` and `Last reviewed` metadata. An edit date is not a source-review date. Working context has separate branch and date attribution when its focus changes. If Git is absent or has no commits, say so rather than inventing identifiers. Pending entries use capture's branch, date, and source format. Thin adapters and scratch need no version counter.
+Only notes have `Status` and `Last reviewed` metadata. An edit date is not a source-review date. Working context has separate branch and date attribution when its focus changes. If Git is absent or has no commits, say so rather than inventing identifiers. Pending entries use capture's branch, date, and source format. Agent adapters and workflows carry `Version` and `Updated` fields too, except `CLAUDE.md`, which stays a bare import. Scratch needs no version counter.
 
 ## Historical scope
 
