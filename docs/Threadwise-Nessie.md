@@ -7,7 +7,7 @@ Updated: 2026-12-01
 
 This reference explains how Threadwise differs from [Nessie](https://nessielabs.com) by Nessie Labs, and what that difference clarifies about Threadwise's long-term direction. It is not a competitive analysis. The two products address different problems, and a developer or team could reasonably use both.
 
-The approved scope and implementation sequence remain owned by the [product direction and implementation plan](threadwise-project.md). This document explains positioning; the long-term boundaries derived from it are owned by that plan.
+The approved scope and implementation sequence remain owned by the [product direction and implementation plan](Threadwise-project.md). This document explains positioning; the long-term boundaries derived from it are owned by that plan.
 
 Observations of Nessie come from its public [documentation](https://nessielabs.com/docs), the post [Data Infrastructure for the End User](https://nessielabs.com/blog/data-infrastructure-for-the-end-user), and its [pricing page](https://nessielabs.com/pricing), as read on 2026-12-01. Nessie is evolving quickly, so recheck those sources before relying on a specific feature claim. Its pages on skill management and session resumption could not be retrieved at that time, so their depth is not described here.
 
@@ -74,4 +74,4 @@ A team using Nessie still benefits from repository-owned guidance, because Nessi
 
 ## What this clarifies for Threadwise's direction
 
-Comparing Threadwise with Nessie made explicit how the first increment's exclusions (no transcript import, background collection, databases, or hosted infrastructure) should carry into long-term direction. The resulting principles were derived from this comparison and are maintained in the plan's [long-term direction boundaries](threadwise-project.md#long-term-direction-boundaries). In short: Threadwise does not become an aggregator, it differentiates on the learning lifecycle rather than storage, and it stays repository-scoped, infrastructure-free by default, and complementary to history tools.
+Comparing Threadwise with Nessie made explicit how the first increment's exclusions (no transcript import, background collection, databases, or hosted infrastructure) should carry into long-term direction. The resulting principles were derived from this comparison and are maintained in the plan's [long-term direction boundaries](Threadwise-project.md#long-term-direction-boundaries). In short: Threadwise does not become an aggregator, it differentiates on the learning lifecycle rather than storage, and it stays repository-scoped, infrastructure-free by default, and complementary to history tools.

@@ -11,7 +11,7 @@ The root `AGENTS.md`, `CLAUDE.md`, Cline overlay, and `memory-bank/` are Threadw
 
 ## Approved product boundaries
 
-These are selected design boundaries, not claims that the product artifacts already exist. The [implementation plan](../docs/threadwise-project.md#staged-implementation-plan) owns delivery status.
+These are selected design boundaries, not claims that the product artifacts already exist. The [implementation plan](../docs/Threadwise-project.md#staged-implementation-plan) owns delivery status.
 
 - `templates/` owns portable shared protocol and neutral project-context templates, with thin selectable agent adapters. Procedures have one shared owner rather than agent-specific copies.
 - `docs/` owns adoption and maintenance runbooks; `examples/` contains labeled walkthroughs; `evaluation/` holds maintainer-facing fixtures and checks. The public README routes adopters rather than duplicating the protocol.

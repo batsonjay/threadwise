@@ -14,7 +14,7 @@ Open a reference only when the task needs that ownership area. Product direction
 - [System patterns](systemPatterns.md): architecture, state ownership, and invariants.
 - [Technology context](techContext.md): tooling, setup, configuration, and verification constraints.
 - [Project rules](projectRules.md): mandatory before implementation, tests, documentation edits, or state-changing commands.
-- [Product direction and implementation plan](../docs/threadwise-project.md): product scope, rationale, phase checkboxes, and handoff guidance when planning or implementing the product.
+- [Product direction and implementation plan](../docs/Threadwise-project.md): product scope, rationale, phase checkboxes, and handoff guidance when planning or implementing the product.
 
 ## Lessons by trigger
 

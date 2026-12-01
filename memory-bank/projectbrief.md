@@ -11,4 +11,4 @@ The product owns orientation, selective discovery, shared operating guidance, an
 
 The approved first increment is a documentation-and-template product with complete greenfield and brownfield adoption runbooks, supporting both exploration and ongoing adoption. It includes maintenance, manual updates, and removal, without a CLI, hosted service, transcript collector, or asynchronous review runner.
 
-The existing root agent files and memory bank support development of Threadwise; public templates will be separate. See the [product direction and implementation plan](../docs/threadwise-project.md) for rationale, scope, and phase completion. Licensing is owned by [LICENSE](../LICENSE) and [LICENSE-EXCEPTION](../LICENSE-EXCEPTION).
+The existing root agent files and memory bank support development of Threadwise; public templates will be separate. See the [product direction and implementation plan](../docs/Threadwise-project.md) for rationale, scope, and phase completion. Licensing is owned by [LICENSE](../LICENSE) and [LICENSE-EXCEPTION](../LICENSE-EXCEPTION).

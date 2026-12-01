@@ -12,7 +12,7 @@ The public project is early in adoption, and its implementation and guidance may
 
 The first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks, starting with Cline and Claude Code. It will cover exploring the method, complete adoption, maintenance, manual updates, and removal without requiring a hosted service or a new delivery workflow.
 
-The development-memory scaffold is initialized; the reusable templates and adoption runbooks are not implemented yet. Do not copy the repository's own agent instructions and memory bank as a starter kit. The [product direction and implementation plan](docs/threadwise-project.md) describes the approved work.
+The development-memory scaffold is initialized; the reusable templates and adoption runbooks are not implemented yet. Do not copy the repository's own agent instructions and memory bank as a starter kit. The [product direction and implementation plan](docs/Threadwise-project.md) describes the approved work.
 
 ## License
 
