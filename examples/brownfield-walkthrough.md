@@ -1,7 +1,7 @@
 # Brownfield walkthrough (synthetic)
 
-Version: 2
-Updated: 2026-12-01
+Version: 3
+Updated: 2026-12-08
 
 > **Synthetic example.** The project, people, files, and lesson below are invented to illustrate the runbooks. Do not copy them into a real repository.
 
@@ -11,20 +11,29 @@ Updated: 2026-12-01
 
 ## Inventory and notice
 
-One developer asks an agent to adopt Threadwise on a new `adopt-threadwise` branch. The inventory finds `CLAUDE.md` (existing content), architecture in `docs/architecture.md`, setup and tests in `CONTRIBUTING.md`, and no memory bank or conflicting memory instructions, so nothing needs a separate question. The developers choose complete adoption. The agent's notice lists:
+One developer creates an `adopt-threadwise` branch, unzips the kit at the repository root, and in a fresh session says `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. The inventory finds `CLAUDE.md` with three project conventions and no memory instructions, a `.claude/settings.json` with permissions, architecture in `docs/architecture.md`, setup and tests in `CONTRIBUTING.md`, and no memory bank or name clashes, so nothing needs a separate question. The agent's notice lists:
 
 | Path | Action |
 |---|---|
-| `AGENTS.md` | Create from core template |
-| `memory-bank/README.md`, `capture.md`, `reconciliation.md`, `pending/README.md`, `local/.gitignore` | Create from core templates |
+| `CLAUDE.md` | Copy the original to `threadwise-pre-start-archive/originals/CLAUDE.archived.md`; nothing to remove; append the marked `@AGENTS.md` block |
+| `.claude/settings.json`, `docs/`, `CONTRIBUTING.md`, `README.md` | Keep unchanged |
+| `threadwise-pre-start-archive/` | Create the README, install manifest, and uninstall README |
+| `AGENTS.md` | Create from the core template |
+| `memory-bank/` protocol files, `pending/`, `local/` | Create from core templates |
 | `memory-bank/INDEX.md` | Create; route architecture to `docs/architecture.md` and technology to `CONTRIBUTING.md` |
-| `memory-bank/projectbrief.md` | Create; the README describes usage but not boundaries, and the developers supply those |
+| `memory-bank/projectbrief.md` | Draft from the README's usage section, marked for review; the developers supply the boundaries |
 | `memory-bank/projectRules.md`, `activeContext.md`, `notes/.gitkeep` | Create and fill |
-| `productContext.md`, `systemPatterns.md`, `techContext.md` | Skip; existing documents own these areas or there is nothing to record |
-| `CLAUDE.md` | Append the marked `@AGENTS.md` block; keep the three existing lines |
+| `productContext.md`, `systemPatterns.md`, `techContext.md` | Omit; existing documents own these areas or there is nothing to record |
 | `.claude/skills/...`, `.clinerules/threadwise.md`, `.clinerules/workflows/...` | Create from adapters |
+| `threadwise-kit/` | Delete at the end |
 
-The developer replies "ok", and the agent makes those changes without further questions. The filled `projectRules.md` says either developer may approve findings, agents may only inspect Git, and memory changes go through the team's usual pull request. It also lists `CLAUDE.md` as another authoritative instruction file, so Cline sessions read its three conventions too. The completion report lists the changes and verification results; the developer reviews the diff and opens the usual pull request.
+The developer replies "ok", and the agent makes those changes without further questions. The filled `projectRules.md` says either developer may approve findings, agents may only inspect Git, and memory changes go through the team's usual pull request. It also lists `CLAUDE.md` as another authoritative instruction file, so Cline sessions read its three conventions too. The developer starts a fresh session, reviews the diff, and commits.
+
+## Seeding from history
+
+With the adoption commit on the branch, the developer runs `review-history` in a fresh session with the strongest available model. The agent proposes their Claude Code session store for this repository and their Cline task store, and the developer confirms both. The archive holds only the old `CLAUDE.md`, whose content is still live, so the archive review finds nothing and is marked done. Across eight months of sessions, nothing qualifies. The agent says so once and reports coverage per source. No files are written.
+
+The team merges the branch through its usual pull request. The second developer pulls and runs `review-history` on their own machine; it skips the archive because it is already marked done. Again nothing qualifies. Neither result is a failure: the next stage simply starts empty.
 
 ## One learning cycle
 

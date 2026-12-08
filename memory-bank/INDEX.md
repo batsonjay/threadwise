@@ -1,7 +1,7 @@
 # Shared memory index
 
-Version: 2
-Updated: 2026-11-27
+Version: 3
+Updated: 2026-12-08
 
 Read with [AGENTS.md](../AGENTS.md), [the contract](README.md), and [working context](activeContext.md) at startup. The following routes are selective, not a reading list. Do not follow them recursively.
 
@@ -25,3 +25,4 @@ No curated lessons exist. Check this section before choosing an approach, and ag
 - `note-learning`: [capture](capture.md), only when assessing findings.
 - `reconcile-memory`: [reconciliation](reconciliation.md), only for human-invoked curation.
 - Familiar memory-update aliases: [command routing](README.md#command-routing). They do not load the full bank, append progress, or rotate history.
+- `cut release vX.Y.Z`: [release procedure](../docs/release.md), only when the human invokes it. Kit checks: `python3 evaluation/check-kit.py`.

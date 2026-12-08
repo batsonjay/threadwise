@@ -1,7 +1,7 @@
 # Threadwise
 
-Version: 1
-Updated: 2026-12-01
+Version: 2
+Updated: 2026-12-08
 
 Shared context and learned guidance for coding agents.
 
@@ -15,14 +15,15 @@ The public project is early in adoption, and its implementation and guidance may
 
 The first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks, starting with Cline and Claude Code. It will cover exploring the method, complete adoption, maintenance, manual updates, and removal without requiring a hosted service or a new delivery workflow.
 
-Portable templates and manual adoption runbooks now exist. They have not yet been verified against fixture repositories or exercised across both agents, so treat them as a preview. Do not copy the repository's own agent instructions and memory bank as a starter kit; use the templates through a runbook. The [product direction and implementation plan](docs/Threadwise-project.md) describes the remaining work.
+An adoption kit and agent runbooks now exist. They have not yet been verified against fixture repositories or exercised across both agents, so treat them as a preview. Do not copy this repository's own agent instructions and memory bank into your project; adopt through the kit. The [product direction and implementation plan](docs/Threadwise-project.md) describes the remaining work.
 
 ## Start here
 
-1. [The method](docs/method.md): what Threadwise is and how the learning lifecycle works.
-2. [Adopt Threadwise](docs/adoption.md): greenfield and brownfield, exploration or complete adoption.
-3. [Use and maintain](docs/maintenance.md): capture, curation, teams, manual updates, and removal.
-4. [Templates](templates/README.md) and a [synthetic example](examples/brownfield-walkthrough.md).
+Is your team using several coding agents, with memory that keeps growing and agents that repeat the same mistakes? Read [Getting started](docs/getting-started.md): who Threadwise is for, and how to adopt it in a few steps.
+
+- [The method](docs/method.md): what Threadwise is and how the learning lifecycle works.
+- [Synthetic walkthroughs](examples/README.md) of adoption, history review, and curation.
+- [`kit/`](kit/README.md): the folder shipped as `threadwise-kit/`, with agent runbooks and templates. Maintainers release it with the [release procedure](docs/release.md).
 
 ## License
 
@@ -32,4 +33,4 @@ The [Threadwise Installation Exception](LICENSE-EXCEPTION) is an additional perm
 
 The designated installable scaffold files are the templates listed in the exception. The downstream permission applies only to those files; Threadwise's documentation, examples, and its own development memory remain under GPLv3 alone.
 
-No package or executable installer is provided in this increment.
+No package or executable installer is provided in this increment; the kit is a zip of plain files.

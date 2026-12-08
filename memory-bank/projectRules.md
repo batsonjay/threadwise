@@ -1,7 +1,7 @@
 # Project rules
 
-Version: 1
-Updated: 2026-11-27
+Version: 2
+Updated: 2026-12-08
 
 Shared rules for Cline and Claude Code. Read before implementation, tests, documentation edits, or state-changing commands. Memory lifecycle is owned only by [the contract](README.md).
 
@@ -14,6 +14,7 @@ Shared rules for Cline and Claude Code. Read before implementation, tests, docum
 ## Commands and Git
 
 - The human controls Git. Read-only inspection is allowed. Branch changes, staging, commits, merges, pulls, pushes, tags, and destructive actions need explicit authorization. Do not infer authorization from a memory request. Do not initialize a repository unless asked.
+- Exception: the phrase `cut release vX.Y.Z` authorizes exactly the Git and GitHub operations listed in [the release procedure](../docs/release.md), for that version only. It replaces the global release workflow here; this repository has no npm or production branch.
 - Prefix Git commands likely to paginate with `GIT_PAGER=''`.
 - No complex inline scripts or heredocs. Write a file, execute it, and remove temporary artifacts. Do not put quoting-heavy bodies into shell strings.
 - Do not start applications unless requested.

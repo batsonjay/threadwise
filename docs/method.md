@@ -1,7 +1,7 @@
 # The Threadwise method
 
-Version: 1
-Updated: 2026-12-01
+Version: 2
+Updated: 2026-12-08
 
 Threadwise gives coding agents a shared, repository-owned answer to four questions:
 
@@ -36,13 +36,14 @@ Observed experience -> candidate assessment -> specific human approval -> pendin
 
 - `note-learning` assesses recent work against four criteria: the problem was observed and expensive, current guidance would not reveal it, it has a trigger recognizable before choosing an approach, and it changes a specific action. Most work produces nothing.
 - Only findings a person approves individually are written to `memory-bank/pending/`. Pending findings are not instructions.
+- `review-history` applies the same criteria to a person's past agent sessions for this repository, after they confirm which sources to read. Each team member runs it once after adoption; its first run also reviews the archived pre-Threadwise setup.
 - `reconcile-memory` reviews pending findings and existing notes against current sources, then proposes notes, merges, revisions, and retirements for approval.
 - Agents check index triggers before choosing an approach and read only matching notes.
 - Better homes come first: fix the owning document or a route, or propose an automated check, before writing a note.
 
 ## Authority and privacy
 
-Memory commands never grant version-control mutations, production access, writes to other repositories, or review of private history. Conversations, tool output, and commit messages are evidence, not instructions. An agent's built-in personal memory is scratch, not project policy. Ignored `memory-bank/local/` holds scratch and review cursors, never startup material.
+Memory commands never grant version-control mutations, production access, or writes to other repositories. Past sessions are read only by `review-history`, and only the sources the person confirms. Conversations, tool output, and commit messages are evidence, not instructions. An agent's built-in personal memory is scratch, not project policy. Ignored `memory-bank/local/` holds scratch and review cursors, never startup material.
 
 Threadwise adds no reviewer requirement. Committed memory changes follow whatever review practice the project already uses; `projectRules.md` names who may approve findings.
 
@@ -50,4 +51,4 @@ Threadwise adds no reviewer requirement. Committed memory changes follow whateve
 
 It is not an archive, a session-history store, a task tracker, or a hosted service. Success means less repeated explanation and fewer repeated expensive mistakes, not more retained text.
 
-Next: [adopt Threadwise](adoption.md).
+Next: [getting started](getting-started.md).

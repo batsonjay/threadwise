@@ -1,11 +1,11 @@
 # Working context
 
-Version: 3
-Updated: 2026-12-01
+Version: 5
+Updated: 2026-12-08
 
-Branch: main | 2026-12-01 | base d70bcfb (Phase 2 changes uncommitted)
-Source: human direction in the product-direction session; Phase 2 thread.
+Branch: main | 2026-12-08
+Source: human direction in the kit-restructure thread.
 
-The initial focus is to continue building Threadwise until it is complete enough to adopt in both greenfield and brownfield projects, with runbooks for exploring the method and for complete ongoing adoption by individuals and teams.
+Build Threadwise until it is complete enough to adopt in greenfield and brownfield projects, by individuals and teams. The founder intends to trial adoption in a couple of real projects.
 
-Phase 2 is complete. Next is Phase 3, adoption and installation safety verification, in the [implementation plan](../docs/Threadwise-project.md#staged-implementation-plan). Use that document for scope, phase checkboxes, and thread handoffs rather than duplicating the plan here.
+Phase status and the next step live in the [implementation plan](../docs/Threadwise-project.md#staged-implementation-plan) checklist.

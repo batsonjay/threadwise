@@ -1,7 +1,7 @@
 # Existing Cline Memory Bank walkthrough (synthetic)
 
-Version: 1
-Updated: 2026-12-01
+Version: 2
+Updated: 2026-12-08
 
 > **Synthetic example.** The project, person, files, and content below are invented to illustrate the runbooks. Do not copy them into a real repository.
 
@@ -15,44 +15,36 @@ Updated: 2026-12-01
 - `.clinerules` as a single file: the Memory Bank rule ("read ALL memory bank files at the start of every task", "update progress.md after significant changes") followed by two project conventions about date handling.
 - No `AGENTS.md`, no `CLAUDE.md`.
 
-The owner asks Cline to adopt Threadwise using the adoption runbook, on `main`.
+The owner unzips the kit at the repository root, starts a fresh Cline session on `main`, and says `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`.
 
 ## Inventory and notice
 
-The agent recognizes a Cline Memory Bank: `projectbrief.md` and `activeContext.md` with the standard companions, and no unrecognized files. `docs/history/` does not exist. It sends one notice:
+The agent confirms `git status` does not list `threadwise-kit/`, recognizes a Cline Memory Bank, and finds no clashing workflow names. Because the old bank is archived whole rather than kept, its quality does not matter. It sends one notice:
 
 ```text
 This repository has a Cline Memory Bank. I'm about to convert it to Threadwise:
 
-- Branch: you're on main. I suggest creating threadwise-adoption first; say so if you want me to.
-- Keep in place and route from INDEX.md: projectbrief.md, productContext.md, systemPatterns.md, techContext.md
-- Move unchanged: memory-bank/progress.md -> docs/history/progress.md
-- Move unchanged: memory-bank/activeContext.md -> docs/history/activeContext-2026-01-20.md, then write a short new activeContext.md (draft shown when done)
-- .clinerules is a single file. Move it unchanged to docs/history/clinerules-2026-01-20.md, recreate .clinerules/ as a directory, copy the two date-handling conventions verbatim to .clinerules/project.md, and install .clinerules/threadwise.md in place of the Memory Bank rule (read all files, update progress)
-- Create: AGENTS.md, memory-bank/README.md, INDEX.md, projectRules.md, capture.md, reconciliation.md, pending/, notes/, local/, .clinerules/workflows/note-learning.md, reconcile-memory.md
+- Branch: you're on main. I suggest creating adopt-threadwise first; say so if you want me to.
+- Archive whole, unchanged: memory-bank/ -> threadwise-pre-start-archive/originals/memory-bank/
+- .clinerules is a single file: move it to threadwise-pre-start-archive/originals/dot-clinerules, create a .clinerules/ directory, and copy its two date-handling conventions verbatim to .clinerules/carried-over.md. Its Memory Bank rule ("read ALL memory bank files...", "update progress.md...") is not carried over.
+- Create: threadwise-pre-start-archive/ README, install manifest, and uninstall README; AGENTS.md; a clean memory-bank/ (contract, index, rules, working context, capture, history review, reconciliation, pending/, notes/, local/); .clinerules/threadwise.md and workflows note-learning, review-history, reconcile-memory
+- Draft from current code and README only: techContext.md (marked for your review). Other reference areas: nothing current to state, so omitted.
+- Delete threadwise-kit/ at the end.
 - Not touched: your global Cline settings. The new repository rule overrides them here only.
-- Nothing is staged or committed. You review the diff and commit.
-
-ok?
+- What is your current focus, if you want one recorded?
+- Nothing is staged or committed. ok?
 ```
 
-The owner replies "ok, and create the branch."
+The owner replies "ok, and create the branch. Focus: offline caching of tide tables."
 
 ## What the agent does
 
-It creates `threadwise-adoption`, makes exactly the listed changes, and saves the inventory to `memory-bank/local/adoption-map.md`. `INDEX.md` routes to the four kept reference files and lists `docs/history/` as history not read at startup. `projectRules.md` names the owner as approver, records that agents may only inspect Git, and routes to `.clinerules/project.md` as another authoritative instruction file.
+It creates `adopt-threadwise`, archives first (checking each copy with `cmp`), then installs and fills. `projectRules.md` names the owner as approver, records that agents may only inspect Git, and lists `.clinerules/carried-over.md` as remaining authoritative. `INDEX.md` routes technology to the drafted `techContext.md` and setup to the README. The manifest records every archive mapping and created file. Verification confirms no placeholders, no inert names among installed files, no live names inside the archive, resolving links, and an ignored `local/`.
 
-It verifies that the four reference files and the three moved files are byte-for-byte unchanged, that `.clinerules/project.md` holds only verbatim excerpts of the old `.clinerules`, that no placeholders remain, that links resolve, and that `local/` is ignored.
+The report shows the drafted `techContext.md` for correction and tells the owner to start a fresh session. The owner fixes one line, confirms the fresh session reads only the startup set, reviews the diff, and commits.
 
-## Completion report
+## Seeding from history
 
-The report lists the changes and verification results, and shows the drafted working context for correction:
+In a new session with the strongest available model, the owner says `review-history`. The agent proposes the Cline task store it found for this repository, covering 14 months, and the owner confirms. The archive has not yet been reviewed, and the owner agrees to review it.
 
-```markdown
-Branch: threadwise-adoption | 2026-01-20
-Source: drafted at adoption from the previous working context's "Current focus" section; owner to confirm.
-
-Current focus: offline caching of tide tables.
-```
-
-The owner corrects one word, starts a fresh Cline session, and confirms it reads only the startup set. The owner then reviews the diff and commits it.
+Most sessions yield nothing. The agent proposes two candidates. The first: three separate sessions lost time because tide-station timestamps are local standard time all year, not daylight time. The archived `progress.md` also mentions this, and no current document does. The second is from the archive: the old `.clinerules` date conventions, which are already carried over, so the agent recommends no action. The owner approves the first as a pending finding and agrees no action is needed for the second. The agent marks the archive review done and reports per-source coverage. The owner commits the pending file, then later runs `reconcile-memory`, which adds the timestamp convention to `techContext.md` rather than creating a note.

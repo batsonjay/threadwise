@@ -1,0 +1,47 @@
+# Cut a Threadwise release (maintainers)
+
+Version: 1
+Updated: 2026-12-08
+
+This repository's release procedure, invoked as `cut release vX.Y.Z` (Cline workflow `cut-release.md`, Claude Code `/cut-release`). It replaces the global release workflow in this repository: there is no npm, `package.json`, or production branch. It is Threadwise development tooling, not part of the kit.
+
+A release is an annotated tag plus a GitHub release with `threadwise-kit-vX.Y.Z.zip` attached. The zip unzips to one `threadwise-kit/` folder holding `kit/`'s contents, both license files, a `VERSION` file, and a `.gitignore` of `*`, so the folder never appears in an adopter's `git status`. Threadwise's development files, `docs/`, `examples/`, and `evaluation/` are not shipped. Versions are `0.x` and published as pre-releases while the README calls Threadwise a preview. Template versions are separate, per file, in each template's marker line.
+
+## Authority
+
+The phrase authorizes, for the stated version only: creating and pushing the annotated tag, building the zip, and creating the GitHub release with it attached. It also authorizes one commit for the release's documentation updates, after the person approves the message. It never authorizes force-pushes, merges, branch changes, deleting pushed tags or releases, or retrying a failed step without asking. On any failure, stop and report.
+
+## Procedure
+
+1. **Confirm scope.** Ask: "Has everything intended for vX.Y.Z been merged into `main`?" Wait for an explicit yes.
+2. **Preconditions.** Stop and report if any fails:
+   - the current branch is `main`, the working tree is clean, and `main` matches `origin/main` after a fetch;
+   - `vX.Y.Z` exists neither locally nor on `origin` (`git tag -l vX.Y.Z`, `git ls-remote --tags origin vX.Y.Z`);
+   - `python3 evaluation/check-kit.py` passes;
+   - `git --version` is 2.38 or later and `gh auth status` succeeds.
+3. **Draft for approval.** Present together and wait for approval:
+   - release notes, from `git log <previous tag>..HEAD` and the plan, written for adopters: what's new, what changed in the kit, template marker versions that changed (adopters updating need these), and known limitations. Mark it a preview.
+   - optional documentation updates (for example a release line in the plan's phase notes) and their commit message, in the format under [Notes](#notes). Skip if none.
+4. **Commit.** If documentation updates were approved, make them, rerun the check, commit with the approved message, and push `main`.
+5. **Tag locally.** `git tag -a vX.Y.Z -m "vX.Y.Z"`. Do not push it yet.
+6. **Build from the tag, never the working tree:**
+
+   ```bash
+   git archive --format=zip --prefix=threadwise-kit/ --add-file=LICENSE --add-file=LICENSE-EXCEPTION --add-virtual-file=threadwise-kit/VERSION:vX.Y.Z --add-virtual-file='threadwise-kit/.gitignore:*' -o /tmp/threadwise-kit-vX.Y.Z.zip vX.Y.Z:kit
+   ```
+
+   Note `--add-file` paths come from the working tree, so the clean-tree precondition is what keeps the license files identical to the tag's.
+7. **Check the zip:** `python3 evaluation/check-kit.py --zip /tmp/threadwise-kit-vX.Y.Z.zip --version vX.Y.Z`. On failure, stop and report; the unpushed local tag can be removed with `git tag -d vX.Y.Z` once the person agrees.
+8. **Publish.** `git push origin vX.Y.Z`. Write the approved notes to `/tmp/release-notes-vX.Y.Z.md` with a file tool, not a heredoc. Then create the release with the asset in one step, so no release ever lacks its zip:
+
+   ```bash
+   gh release create vX.Y.Z /tmp/threadwise-kit-vX.Y.Z.zip --verify-tag --prerelease --title "vX.Y.Z - <short description>" --notes-file /tmp/release-notes-vX.Y.Z.md
+   ```
+
+9. **Verify and clean up.** `gh release view vX.Y.Z` shows the asset and the pre-release flag. Delete both `/tmp` files. Confirm the current branch is still `main`. Report the release URL.
+
+## Notes
+
+- **Tags only, no production branch.** Nothing deploys from a branch; the tag and its release asset are the artifact. The kit's README links to the human guide on `main`, so while releases are `0.x`, keep the guide's phrases valid for every published kit, or say in the guide which version changed them.
+- **Pre-releases are not "latest".** GitHub's latest release excludes pre-releases, so a tag-less `gh release download -p 'threadwise-kit-*.zip'` fails until a full release exists. [Getting started](getting-started.md) names a version for that reason; switch it to the tag-less form when the first non-preview release ships.
+- **Release notes commit format:** `docs|chore|feat: short summary`, a few bullets, and a one-line impact statement.
