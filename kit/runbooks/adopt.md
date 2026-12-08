@@ -3,12 +3,12 @@
 Version: 1
 Updated: 2026-12-08
 
-For the coding agent. The person invoked this with `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. Work from the repository root. Inventory, send one notice, wait for "ok", then execute and verify without further questions unless something unlisted turns up. The human guide is `docs/getting-started.md` in the Threadwise repository; do not send the person there for steps this runbook owns.
+For the coding agent. The person invoked this with `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. Work from the repository root. Inventory, send one notice, wait for "ok", then execute and verify. At completion, ask about kit deletion, then offer merge-back separately as described below. The human guide is `docs/getting-started.md` in the Threadwise repository; do not send the person there for steps this runbook owns.
 
 ## Rules
 
 - Touch only this repository. Never change global agent settings, personal rule files, or other projects. Read nothing outside the repository.
-- Never stage, commit, push, or switch branches unless the "ok" explicitly includes creating a branch. Use plain file operations, not `git mv`.
+- Never stage, commit, push, switch branches, merge, or remove branches or worktrees without explicit authorization for those operations. The adoption "ok" can include creating a branch; it does not authorize merge-back or worktree cleanup. Use plain file operations, not `git mv`.
 - Never delete project knowledge. Superseded agent files go to `threadwise-pre-start-archive/`, unchanged in content.
 - Do not invent project facts. Omit rather than guess. Do not copy any person's personal preferences into `projectRules.md`.
 - Do not read agent conversation histories. That is `review-history`, run later in a fresh session.
@@ -77,8 +77,9 @@ Never present after adoption: `threadwise-kit/` (if its deletion was approved), 
 
 1. Confirm `threadwise-kit/` is at the repository root and `git status` does not list it. If it is listed, stop: the kit's `.gitignore` is missing.
 2. If `threadwise-pre-start-archive/` exists, or `AGENTS.md` contains `threadwise:start`, Threadwise is already installed. Go to [Repeat runs](#repeat-runs).
-3. Record the branch and uncommitted changes. If there are uncommitted changes, ask the person to commit or stash them first so the adoption diff stands alone. On the default branch, plan to suggest a new branch (for example `adopt-threadwise`) in the notice.
+3. Record the branch and any uncommitted changes. A `threadwise-kit-*.zip` at the root is part of the kit: plan to delete it with `threadwise-kit/`. Stop and ask the person to commit or stash only when uncommitted changes touch paths adoption may archive or edit: `AGENTS.md` or `CLAUDE.md` at any depth, `.claude/`, `.clinerules`, `memory-bank/`, or `threadwise-pre-start-archive/`. Other uncommitted changes do not block adoption; list them in the notice as pre-existing and untouched. On the default branch, plan to suggest a new branch (for example `adopt-threadwise`) in the notice.
 4. Record the kit version from `threadwise-kit/VERSION`, or `unreleased` if absent.
+5. Record the adoption branch, its source branch and starting commit, and any adoption and source worktree paths in the install manifest. If creating the adoption branch here, its source is the current branch. If it was created earlier, use the person's stated base or clear local branch-creation metadata; do not infer the source from the default branch, upstream, or merge-base alone. If uncertain, ask which branch it was forked from.
 
 ## Step 2: Inventory
 
@@ -108,13 +109,21 @@ Stop and ask a separate question, before the notice, about anything you cannot c
 
 ## Step 3: Notice
 
-Send one notice listing, by exact path: the branch suggestion, archive moves and copies, removed memory instructions (quoted), items kept unchanged, files to create, adapters per agent, deletion of `threadwise-kit/`, and what is not touched. Not touched: global Cline rules, which `.clinerules/threadwise.md` overrides for this repository only; personal Claude Code memory (`~/.claude/CLAUDE.md`, `CLAUDE.local.md`), which is not overridden, so the person adjusts any conflicting memory instruction there. Ask who may approve findings and curation (for a team, usually "the developer working with the agent", with committed memory changes following normal review), and for an optional current focus for `activeContext.md`. End with: "Nothing is staged or committed. ok?"
+Send one notice, concise and in plain language, in this order:
 
-The "ok" covers only the listed actions.
+1. **What this does**, in one or two sentences: Threadwise gives every coding agent here the same short startup files, and keeps lessons from expensive mistakes only when a person approves them.
+2. **Changes**, by exact path: the branch suggestion and source branch, archive moves and copies, removed memory instructions (quoted), items kept unchanged, files to create, adapters per agent, pre-existing uncommitted changes that adoption leaves alone, and what is not touched. Say kit deletion will be offered after verification. Not touched: global Cline rules, which `.clinerules/threadwise.md` overrides for this repository only; personal Claude Code memory (`~/.claude/CLAUDE.md`, `CLAUDE.local.md`), which is not overridden, so the person adjusts any conflicting memory instruction there.
+3. **Settings**, each a short line with its default, all editable later:
+   - Lesson approval: who approves each lesson before it is kept. Default: the developer working with the agent; committed changes still follow normal review.
+   - Current focus: a sentence or two every agent reads at startup. Default: none recorded.
+   - Agents in use: the agents found in Step 2. If none were found, say Threadwise supports Claude Code and Cline and ask which apply; default to both.
+4. **Close** with: "Nothing is staged or committed, and this branch can be discarded. Reply 'ok' to proceed, or tell me what to change."
+
+Do not ask about settings one at a time. The "ok" covers only the listed actions and settings.
 
 ## Step 4: Archive
 
-1. Create `threadwise-pre-start-archive/` from the `archive/` templates: `README.md` and `install-manifest.md` (filled), and `threadwise-uninstall-README.md` (verbatim).
+1. Create `threadwise-pre-start-archive/` from the `archive/` templates: `README.md` and `install-manifest.md` (filled), and `threadwise-uninstall-README.md` (verbatim). If nothing is archived, create no `originals/` and set the README's archive line to `Archive review: not needed - nothing archived`.
 2. For each archived item: copy it to its inert archive path, confirm with `cmp` that the copy is byte-identical, then delete or edit the original as announced. Never edit an archived copy.
 3. In the manifest, record the kit version, every archive mapping, every created file, and every edited live file with the exact text removed and the block inserted.
 
@@ -129,20 +138,22 @@ The "ok" covers only the listed actions.
 
 ## Step 6: Verify and finish
 
-1. `git status` and `git diff` show only announced changes, and do not list `threadwise-kit/`. The tree matches the [expected result](#expected-result) shape for this repository.
+1. `git status` and `git diff` show only announced changes, plus the pre-existing uncommitted changes recorded in Step 1, and do not list `threadwise-kit/`. The tree matches the [expected result](#expected-result) shape for this repository.
 2. Archived copies were byte-identical to their originals (checked in Step 4). No archived path has a segment starting with `.` or a file named `AGENTS.md`, `CLAUDE.md`, or `SKILL.md`.
 3. Edited live files are unchanged outside the inserted blocks and the announced removals.
 4. No `{{` remains in installed files. No installed path has a `.tmpl` suffix or a `dot-` segment.
 5. Every link in `AGENTS.md`, `memory-bank/`, the adapters, and the archive's top-level files resolves.
 6. A test file created in `memory-bank/local/` is ignored by Git. Delete it.
-7. Delete `threadwise-kit/` if the "ok" included it.
+7. Ask: "Verification is complete. Delete `<kit path>` and `<downloaded zip path, if present>` now?" Delete only those artifacts after confirmation; keeping them is fine. The earlier adoption notice is not deletion approval.
 
 Report what changed, drafted text to confirm, open items, and verification results. Then tell the person:
 
-- Start a fresh agent session before anything else. This session still holds the old memory instructions.
-- Review the diff and commit on this branch.
-- Next, in a fresh session with the strongest model and reasoning effort available, say `review-history`. Its first run also reviews the archive, once.
-- `threadwise-pre-start-archive/threadwise-uninstall-README.md` reverses this installation without a kit.
+1. Review the diff and commit on this branch now, before further changes, so adoption has a rollback point. Do not commit for the person without explicit authorization.
+2. After the kit-deletion decision, ask: "Once you've reviewed and committed, would you like to merge `<adoption branch>` back into `<recorded source branch>` now, or keep it separate while you look around?" Include worktree paths if applicable. Never default to `main`. If no separate adoption branch was created, no merge-back is needed. If the person defers, leave the branch and worktree intact and name the merge target in the handoff.
+3. Merge only with explicit approval and committed adoption work. Check both working trees first; stop on conflicting uncommitted changes or merge conflicts. Follow project merge policy, preferring a fast-forward when possible. Merge branches, not worktrees; use the checkout holding the source branch, with permission to work there. Pushing or removing the adoption branch/worktree requires separate authorization.
+4. Before normal agent work or `review-history`, start a fresh session. If anything was archived, explain that this session still holds the old memory instructions. For `review-history`, use the strongest model and reasoning effort available; if anything was archived, its first run also reviews the archive, once.
+
+Also mention that `threadwise-pre-start-archive/threadwise-uninstall-README.md` reverses this installation without a kit.
 
 ## Repeat runs
 

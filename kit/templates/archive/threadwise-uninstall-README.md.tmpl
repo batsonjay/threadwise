@@ -9,7 +9,7 @@ For the agent: follow these steps only when a person has invoked this file expli
 ## 1. Preconditions
 
 1. Read the manifest. If it is missing or unreadable, stop.
-2. Ask the person to commit or stash uncommitted changes, so the uninstall diff stands alone. Suggest a branch if on the default branch.
+2. Stop and ask the person to commit or stash only when uncommitted changes touch paths uninstall will move, delete, or restore: `memory-bank/`, `threadwise-pre-start-archive/`, and the files the manifest lists. List other uncommitted changes in the notice as pre-existing and untouched. Suggest a branch if on the default branch.
 3. List what cannot be restored automatically: files the manifest says were archived but whose original path is now occupied by something not in the manifest, and edited live files that changed after installation outside the Threadwise block and the recorded removal. Ask about each before the notice. Options: restore and keep the current version beside it as `<name>.threadwise-era`, keep the current file, or defer.
 
 ## 2. Notice

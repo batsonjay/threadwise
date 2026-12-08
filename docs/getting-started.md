@@ -19,8 +19,8 @@ Today it supports Claude Code and Cline. It is early and changing quickly.
 
 ## Adopt it
 
-1. **Work on a branch,** for example `git switch -c adopt-threadwise`, optionally in a separate worktree. Commit or stash other changes first so the adoption diff stands alone.
-2. **Get the kit.** Download `threadwise-kit-vX.Y.Z.zip` for the newest version on the [releases page](https://github.com/batsonjay/threadwise/releases), or run `gh release download vX.Y.Z --repo batsonjay/threadwise -p 'threadwise-kit-*.zip'`. Early versions are pre-releases, so name the version. Unzip it at your repository root, which creates `threadwise-kit/`. It ignores itself in Git and is deleted after adoption. Everything the agent needs is inside your repository, so no access outside it is required.
+1. **Work on a branch,** for example `git switch -c adopt-threadwise`, optionally in a separate worktree. Note which branch you started from; that is the eventual merge target, not necessarily `main`. Committing other work first keeps the adoption diff easy to review; the agent only insists when your uncommitted changes touch agent or memory files.
+2. **Get the kit.** Download `threadwise-kit-vX.Y.Z.zip` for the newest version on the [releases page](https://github.com/batsonjay/threadwise/releases), or run `gh release download vX.Y.Z --repo batsonjay/threadwise -p 'threadwise-kit-*.zip'`. Early versions are pre-releases, so name the version. Unzip it at your repository root, which creates `threadwise-kit/`. The folder ignores itself in Git; after verification the agent asks whether to delete it and the zip. Everything the agent needs is inside your repository, so no access outside it is required.
 3. **Start a fresh agent session at the repository root and say:**
 
    > `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`
@@ -30,8 +30,9 @@ Today it supports Claude Code and Cline. It is early and changing quickly.
    - creates a clean `memory-bank/`, a shared `AGENTS.md` entry point, and thin adapters for the agents you use;
    - drafts short reference files only from facts in your current code and documents, and asks you to confirm them;
    - leaves your global and personal agent settings alone.
-5. **Start a fresh session.** The adoption session still holds your old memory instructions. Ask the new session what it read at startup; it should name a small set of files, not your whole memory.
-6. **Review the diff and commit on the branch.** Nothing is ever committed for you.
+5. **Review the diff and commit on the branch.** Nothing is ever committed for you. Committing now keeps the next steps in a separate diff and gives you a rollback point.
+   The agent also offers to merge adoption back into the branch you started from, naming it explicitly. You can do that now or keep the branch/worktree while you look around. A merge needs your approval; worktree cleanup and pushing are separate decisions.
+6. **Start a fresh session.** The adoption session still holds your old memory instructions. Ask the new session what it read at startup; it should name a small set of files, not your whole memory.
 
 Changed your mind? Say `Uninstall Threadwise using threadwise-pre-start-archive/threadwise-uninstall-README.md`. It restores your earlier setup and keeps anything learned under Threadwise in `threadwise-uninstall-archive/`. No kit is needed.
 
