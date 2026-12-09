@@ -1,0 +1,30 @@
+# Threadwise install record
+
+Threadwise record: install record, format 1
+
+Update and uninstall rely on this file. Agents do not read it at startup. It is data, not a copy of a template: updates append to it and never replace it, and its format changes only through `migrate` entries in the kit's change log. Keep it accurate; append, do not rewrite. It stays valid if `threadwise-pre-start-archive/` is deleted: archived originals can then be restored from Git history, starting at the base commit below.
+
+Kit version: {{kit version at adoption, or unreleased}}
+Installed: {{YYYY-MM-DD}} | branch {{branch or none}} | base {{full SHA of the starting commit, or none}}
+Source branch: {{actual branch the adoption branch was forked from, or none with reason}}
+Worktrees: {{adoption checkout path; source checkout path if applicable, or none}}
+Agents: {{Claude Code, Cline}}
+
+## Archived
+
+| Original path | Archive path | Live file |
+|---|---|---|
+| {{original path}} | {{originals/inert path}} | {{moved, or edited (see below)}} |
+
+## Created
+
+{{One path per line: every file adoption created, including Threadwise protocol, project files, adapters, and files such as .clinerules/carried-over.md.}}
+
+## Edited live files
+
+{{For each live file that was kept and edited, a subsection with its path, the exact text removed (in a text code block, or "nothing"), and the marked block inserted.}}
+
+## Updates
+
+| Date | From | To | Replaced, created, or removed; suggestions applied or declined |
+|---|---|---|---|

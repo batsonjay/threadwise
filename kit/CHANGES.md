@@ -1,0 +1,28 @@
+# Threadwise kit changes
+
+Read by the [update runbook](runbooks/update.md). One section per release, newest first; a release without kit changes has an empty section. Each entry has one tag: `replace` (a protocol or adapter template changed or is new), `suggest` (an edit to a project-owned file, for the person to approve), `migrate` (a check-then-apply step written against the end state), or `stop` (this release cannot be leapt over). Paths are installed paths from the repository root, in backticks. Records (`memory-bank/threadwise/install.md` and `threadwise-pre-start-archive/README.md`) change only through `migrate`.
+
+## Unreleased
+
+- migrate: if `threadwise-pre-start-archive/install-manifest.md` exists and `memory-bank/threadwise/install.md` does not, create `memory-bank/threadwise/install.md` from its template (format 1), carrying every field, mapping, created path, and edited-file record over unchanged. The record now lives outside the archive, so the archive can be deleted after adoption. Expand the base commit to a full SHA when Git can resolve it. Move existing update rows to the new Updates table with From and To columns. Then delete the old manifest.
+- migrate: if `threadwise-pre-start-archive/threadwise-uninstall-README.md` exists, delete it; `memory-bank/threadwise/uninstall.md` replaces it.
+- migrate: if `threadwise-pre-start-archive/README.md` exists, says `not needed - nothing archived`, and there is no `originals/`, offer to delete the whole `threadwise-pre-start-archive/`; nothing in it is needed any longer. Otherwise, if `threadwise-pre-start-archive/README.md` exists, replace it with the new template, keeping the adoption date and the `Archive review` line as they are. If it does not exist, do nothing; an update never creates the archive.
+- replace: `memory-bank/threadwise/update.md` v1 (new) - the `threadwise-update` procedure: downloads a release kit from GitHub and follows its update runbook, within bounds fixed in this file.
+- replace: `memory-bank/threadwise/uninstall.md` v1 (new) - the uninstall procedure, moved out of the archive and able to restore originals from the base commit when the archive is gone.
+- replace: `.claude/skills/threadwise-update/SKILL.md` v1, `.claude/skills/threadwise-uninstall/SKILL.md` v1 (new, Claude Code) and `.clinerules/workflows/threadwise-update.md` v1, `.clinerules/workflows/threadwise-uninstall.md` v1 (new, Cline).
+- replace: `memory-bank/README.md` v4 - startup reads named once, in the AGENTS.md block; `threadwise/` ownership, the update release source, the two new commands, and reading the archive's README and file list during an update.
+- replace: `.clinerules/threadwise.md` v3 - startup defers to `AGENTS.md`; routes the two new commands.
+- replace: `memory-bank/history-review.md` v3 - skips the archive review when the archive was deleted.
+- suggest: in `memory-bank/INDEX.md`, replace the opening sentence that lists the startup reads with the new template's first paragraph, which defers to `AGENTS.md`.
+- suggest: in `memory-bank/INDEX.md`, add the template's `threadwise-update` and `threadwise-uninstall` lines to On-demand procedures, and replace the closing "Not startup material" line with the template's, which adds `memory-bank/threadwise/` and allows for a deleted archive.
+
+## v0.1.1 | 2026-12-08
+
+- replace: `memory-bank/history-review.md` v2 - source discovery for Cline's session and legacy stores, and freshness checks.
+- replace: `threadwise-pre-start-archive/threadwise-uninstall-README.md` v2 - blocks only on uncommitted changes to paths uninstall touches.
+- replace: `threadwise-pre-start-archive/README.md` v2 - describes the `not needed - nothing archived` state.
+- migrate: if `threadwise-pre-start-archive/install-manifest.md` exists and lacks `Source branch:` and `Worktrees:` lines, add them after `Installed:`, filled from Git where clear, otherwise `none` with the reason. If the manifest does not exist, do nothing.
+
+## v0.1.0 | 2026-12-08
+
+- replace: first kit release; every template is new.

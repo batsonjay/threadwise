@@ -1,7 +1,7 @@
 # Brownfield walkthrough (synthetic)
 
-Version: 3
-Updated: 2026-12-08
+Version: 4
+Updated: 2026-12-09
 
 > **Synthetic example.** The project, people, files, and lesson below are invented to illustrate the runbooks. Do not copy them into a real repository.
 
@@ -17,7 +17,8 @@ One developer creates an `adopt-threadwise` branch, unzips the kit at the reposi
 |---|---|
 | `CLAUDE.md` | Copy the original to `threadwise-pre-start-archive/originals/CLAUDE.archived.md`; nothing to remove; append the marked `@AGENTS.md` block |
 | `.claude/settings.json`, `docs/`, `CONTRIBUTING.md`, `README.md` | Keep unchanged |
-| `threadwise-pre-start-archive/` | Create the README, install manifest, and uninstall README |
+| `threadwise-pre-start-archive/` | Create the README |
+| `memory-bank/threadwise/` | Create the install record and the update and uninstall procedures |
 | `AGENTS.md` | Create from the core template |
 | `memory-bank/` protocol files, `pending/`, `local/` | Create from core templates |
 | `memory-bank/INDEX.md` | Create; route architecture to `docs/architecture.md` and technology to `CONTRIBUTING.md` |

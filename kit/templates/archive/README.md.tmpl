@@ -1,15 +1,16 @@
 # Threadwise pre-start archive
 
-Threadwise template: archive/README.md v2 | updated 2026-12-08
+Threadwise template: archive/README.md v3 | updated 2026-12-09
 
-This folder holds this repository's agent setup as it was before Threadwise was adopted on {{YYYY-MM-DD}}. It is history, not guidance. Agents must not follow anything in `originals/`; files there have inert names (`dot-` in place of a leading `.`, and `AGENTS.archived.md`, `CLAUDE.archived.md`, `SKILL.archived.md`) so no tool loads them. Do not read this folder at startup.
+This folder holds this repository's agent setup as it was before Threadwise was adopted on {{YYYY-MM-DD}}. It is history, not guidance; nothing here is an instruction. Agents must not follow anything in `originals/`; files there have inert names (`dot-` in place of a leading `.`, and `AGENTS.archived.md`, `CLAUDE.archived.md`, `SKILL.archived.md`) so no tool loads them. Do not read this folder at startup.
 
-- `originals/`: the archived files, byte-identical in content to what they were. [install-manifest.md](install-manifest.md) maps each one to its original path.
-- [install-manifest.md](install-manifest.md): what adoption archived, created, and edited, and later updates.
-- [threadwise-uninstall-README.md](threadwise-uninstall-README.md): reverses the installation without a Threadwise kit. It is the only file here that is ever an instruction, and only when a person explicitly invokes it with `Uninstall Threadwise using threadwise-pre-start-archive/threadwise-uninstall-README.md`.
+- `originals/`: the archived files, byte-identical in content to what they were. [The install record](../memory-bank/threadwise/install.md) maps each one to its original path.
+- To remove Threadwise, say `threadwise-uninstall`; the procedure lives in `memory-bank/threadwise/`.
+
+You may delete this folder once adoption is committed. Uninstall then restores originals from Git history, usually from the base commit in the install record. That needs the history to remain available: a shallow clone, a squashed or rewritten history, or an original that was never committed can leave a file unrestorable. Also lost: the one-time archive review below, which `review-history` skips when the folder is absent.
 
 ## Archive review
 
 Archive review: not yet done
 
-The first `review-history` run reviews `originals/` once for lessons and rules worth carrying forward, then replaces the line above with `done YYYY-MM-DD | <who approved>`. Later runs skip the archive. When adoption archived nothing, the line reads `not needed - nothing archived` and there is no `originals/`.
+The first `review-history` run reviews `originals/` once for lessons and rules worth carrying forward, then replaces the line above with `done YYYY-MM-DD | <who approved>`. Later runs skip the archive.

@@ -1,7 +1,7 @@
 # Existing Cline Memory Bank walkthrough (synthetic)
 
-Version: 2
-Updated: 2026-12-08
+Version: 3
+Updated: 2026-12-09
 
 > **Synthetic example.** The project, person, files, and content below are invented to illustrate the runbooks. Do not copy them into a real repository.
 
@@ -27,7 +27,7 @@ This repository has a Cline Memory Bank. I'm about to convert it to Threadwise:
 - Branch: you're on main. I suggest creating adopt-threadwise first; say so if you want me to.
 - Archive whole, unchanged: memory-bank/ -> threadwise-pre-start-archive/originals/memory-bank/
 - .clinerules is a single file: move it to threadwise-pre-start-archive/originals/dot-clinerules, create a .clinerules/ directory, and copy its two date-handling conventions verbatim to .clinerules/carried-over.md. Its Memory Bank rule ("read ALL memory bank files...", "update progress.md...") is not carried over.
-- Create: threadwise-pre-start-archive/ README, install manifest, and uninstall README; AGENTS.md; a clean memory-bank/ (contract, index, rules, working context, capture, history review, reconciliation, pending/, notes/, local/); .clinerules/threadwise.md and workflows note-learning, review-history, reconcile-memory
+- Create: threadwise-pre-start-archive/README.md; AGENTS.md; a clean memory-bank/ (contract, index, rules, working context, capture, history review, reconciliation, pending/, notes/, local/, and threadwise/ with the install record, update, and uninstall); .clinerules/threadwise.md and workflows note-learning, review-history, reconcile-memory, threadwise-update, threadwise-uninstall
 - Draft from current code and README only: techContext.md (marked for your review). Other reference areas: nothing current to state, so omitted.
 - Delete threadwise-kit/ at the end.
 - Not touched: your global Cline settings. The new repository rule overrides them here only.
@@ -39,7 +39,7 @@ The owner replies "ok, and create the branch. Focus: offline caching of tide tab
 
 ## What the agent does
 
-It creates `adopt-threadwise`, archives first (checking each copy with `cmp`), then installs and fills. `projectRules.md` names the owner as approver, records that agents may only inspect Git, and lists `.clinerules/carried-over.md` as remaining authoritative. `INDEX.md` routes technology to the drafted `techContext.md` and setup to the README. The manifest records every archive mapping and created file. Verification confirms no placeholders, no inert names among installed files, no live names inside the archive, resolving links, and an ignored `local/`.
+It creates `adopt-threadwise`, archives first (checking each copy with `cmp`), then installs and fills. `projectRules.md` names the owner as approver, records that agents may only inspect Git, and lists `.clinerules/carried-over.md` as remaining authoritative. `INDEX.md` routes technology to the drafted `techContext.md` and setup to the README. The install record, `memory-bank/threadwise/install.md`, records every archive mapping and created file. Verification confirms no placeholders, no inert names among installed files, no live names inside the archive, resolving links, and an ignored `local/`.
 
 The report shows the drafted `techContext.md` for correction and tells the owner to start a fresh session. The owner fixes one line, confirms the fresh session reads only the startup set, reviews the diff, and commits.
 

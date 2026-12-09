@@ -1,7 +1,7 @@
 # Getting started with Threadwise
 
-Version: 1
-Updated: 2026-12-08
+Version: 2
+Updated: 2026-12-09
 
 A few minutes' read for a person deciding whether to adopt Threadwise in an existing repository, and how. Your coding agent does the detailed work; this page tells you what to say and what to expect. For the ideas behind it, read [the method](method.md).
 
@@ -34,7 +34,9 @@ Today it supports Claude Code and Cline. It is early and changing quickly.
    The agent also offers to merge adoption back into the branch you started from, naming it explicitly. You can do that now or keep the branch/worktree while you look around. A merge needs your approval; worktree cleanup and pushing are separate decisions.
 6. **Start a fresh session.** The adoption session still holds your old memory instructions. Ask the new session what it read at startup; it should name a small set of files, not your whole memory.
 
-Changed your mind? Say `Uninstall Threadwise using threadwise-pre-start-archive/threadwise-uninstall-README.md`. It restores your earlier setup and keeps anything learned under Threadwise in `threadwise-uninstall-archive/`. No kit is needed.
+Changed your mind? Say `threadwise-uninstall`. It restores your earlier setup and keeps anything learned under Threadwise in `threadwise-uninstall-archive/`. No kit is needed. An installation from an older kit, without `memory-bank/threadwise/`, uses the phrase from that kit instead: `Uninstall Threadwise using threadwise-pre-start-archive/threadwise-uninstall-README.md`.
+
+Once adoption is committed you may delete `threadwise-pre-start-archive/`, for example where top-level folders are policed. Uninstall then restores your old setup from Git history instead. You give up restoring without that history, and the one-time archive review below, so run `review-history` first if you want it. The install record Threadwise needs lives in `memory-bank/threadwise/`.
 
 ## Seed it with what your agents already learned
 
@@ -61,6 +63,6 @@ The agent checks each pending finding against current sources, merges duplicates
 - After an expensive wrong turn or correction, say `note-learning`. It assesses only the current session.
 - When pending findings accumulate or a note looks stale, run `reconcile-memory` again.
 - `memory-bank/activeContext.md` holds a short current focus. Update it when your focus changes, not after every task.
-- To update to a newer Threadwise, unzip the newer kit and say `Update Threadwise using threadwise-kit/runbooks/update.md`.
+- To update to a newer Threadwise, say `threadwise-update` (or `threadwise-update vX.Y.Z`). The agent downloads that release's kit from GitHub into your repository, shows one notice of what changes, and keeps your local edits. You can skip releases. In the rare case that a release cannot be skipped, the agent stops, names it, and asks you to update to it first, commit, and run the update again. Without network access, download and unzip the kit yourself and say `Update Threadwise using threadwise-kit/runbooks/update.md`. An installation without `memory-bank/threadwise/update.md` comes from an older kit and has no `threadwise-update` yet; use the unzip phrase once.
 
 Agents never stage, commit, or push because of a Threadwise command. Your review practice stays as it is; Threadwise adds no reviewer.

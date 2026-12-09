@@ -1,6 +1,6 @@
 # Contributing to Threadwise
 
-Version: 3
+Version: 4
 Updated: 2026-12-09
 
 Issues, discussions, and pull requests are welcome. Threadwise is early, and its guidance may change as first uses show what works.
@@ -25,7 +25,7 @@ After you open a pull request, CLA assistant comments with a link to sign using 
 
 Useful reports name the repository shape (new or existing), the agent and version, the runbook step, and what the agent actually did. A diff or the announced file list is more useful than a summary.
 
-Pull requests can change docs, templates, examples, and adapters. Keep template edits aligned with [the method](docs/method.md) and the [adoption runbook](kit/runbooks/adopt.md). Do not copy Threadwise's own `AGENTS.md` or `memory-bank/` into `kit/templates/`; those support development of this repository.
+Pull requests can change docs, templates, examples, and adapters. Keep template edits aligned with [the method](docs/method.md) and the [adoption runbook](kit/runbooks/adopt.md). A template change also bumps its marker and adds a tagged entry to [kit/CHANGES.md](kit/CHANGES.md), so existing installations can update; [project rules](memory-bank/projectRules.md#kit-changes) explain the tags. Do not copy Threadwise's own `AGENTS.md` or `memory-bank/` into `kit/templates/`; those support development of this repository.
 
 This repository has no application or package. Review the changed files and run `python3 evaluation/check-kit.py` from the repository root to check links, template markers, and kit/license consistency. The checker uses only the Python standard library. Do not add a toolchain in a contribution unless an issue asks for one.
 

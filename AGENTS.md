@@ -1,6 +1,6 @@
 # Threadwise agent guide
 
-Version: 3
+Version: 4
 Updated: 2026-12-09
 
 <!-- threadwise:start template=AGENTS.md v2 | updated 2026-12-08 -->
@@ -20,3 +20,7 @@ Memory commands and procedures grant no version-control mutations, production ac
 Threadwise serves individual developers and small-to-mid-sized teams. Its approved first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks. The development scaffold is not the distributed product. No runtime stack or CLI has been selected, and no pull-request workflow or extra reviewer is universally required.
 
 `CLAUDE.md` imports the block above. Cline inlines that block as Workspace AGENTS.md and loads `.clinerules/threadwise.md`, which replaces conflicting global Cline memory defaults for this repository only. Shared procedures live in the contract. Tool workflows and skills only route to them. An agent's personal memory is local scratch, not shared authority.
+
+This repository is a Threadwise installation like any other, with one difference: its installed copies track `kit/templates/` at the current commit and change only through Kit changes, so between releases they are ahead of every release. Its [install record](memory-bank/threadwise/install.md) says so.
+
+Any change under `kit/` reaches repositories that have already adopted Threadwise. Before editing there, follow [Kit changes](memory-bank/projectRules.md#kit-changes), even when the request does not mention it; the phrase `kit change` invokes it explicitly.

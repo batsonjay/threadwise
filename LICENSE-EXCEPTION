@@ -29,6 +29,9 @@ The following files under `kit/templates/` are installable scaffold files, inclu
 - kit/templates/core/memory-bank/reconciliation.md.tmpl
 - kit/templates/core/memory-bank/pending/README.md.tmpl
 - kit/templates/core/memory-bank/local/dot-gitignore.tmpl
+- kit/templates/core/memory-bank/threadwise/install.md.tmpl
+- kit/templates/core/memory-bank/threadwise/update.md.tmpl
+- kit/templates/core/memory-bank/threadwise/uninstall.md.tmpl
 - kit/templates/project/memory-bank/INDEX.md.tmpl
 - kit/templates/project/memory-bank/activeContext.md.tmpl
 - kit/templates/project/memory-bank/projectRules.md.tmpl
@@ -41,12 +44,14 @@ The following files under `kit/templates/` are installable scaffold files, inclu
 - kit/templates/adapters/claude-code/dot-claude/skills/note-learning/SKILL.md.tmpl
 - kit/templates/adapters/claude-code/dot-claude/skills/review-history/SKILL.md.tmpl
 - kit/templates/adapters/claude-code/dot-claude/skills/reconcile-memory/SKILL.md.tmpl
+- kit/templates/adapters/claude-code/dot-claude/skills/threadwise-update/SKILL.md.tmpl
+- kit/templates/adapters/claude-code/dot-claude/skills/threadwise-uninstall/SKILL.md.tmpl
 - kit/templates/adapters/cline/dot-clinerules/threadwise.md.tmpl
 - kit/templates/adapters/cline/dot-clinerules/workflows/note-learning.md.tmpl
 - kit/templates/adapters/cline/dot-clinerules/workflows/review-history.md.tmpl
 - kit/templates/adapters/cline/dot-clinerules/workflows/reconcile-memory.md.tmpl
+- kit/templates/adapters/cline/dot-clinerules/workflows/threadwise-update.md.tmpl
+- kit/templates/adapters/cline/dot-clinerules/workflows/threadwise-uninstall.md.tmpl
 - kit/templates/archive/README.md.tmpl
-- kit/templates/archive/install-manifest.md.tmpl
-- kit/templates/archive/threadwise-uninstall-README.md.tmpl
 
-No other repository file is an installable scaffold file merely because a person could copy it by hand. In particular, Threadwise's own root agent files, `memory-bank/`, `docs/`, `examples/`, `evaluation/`, and the kit's `README.md`, `runbooks/`, and `templates/README.md` are not designated; they are used in place and deleted with the kit. Add a file to this list before documentation or an installation command directs copying or generating it into a downstream project.
+No other repository file is an installable scaffold file merely because a person could copy it by hand. In particular, Threadwise's own root agent files, `memory-bank/`, `docs/`, `examples/`, `evaluation/`, and the kit's `README.md`, `CHANGES.md`, `runbooks/`, and `templates/README.md` are not designated; they are used in place and deleted with the kit. Add a file to this list before documentation or an installation command directs copying or generating it into a downstream project.

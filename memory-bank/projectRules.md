@@ -1,6 +1,6 @@
 # Project rules
 
-Version: 3
+Version: 4
 Updated: 2026-12-09
 
 Shared rules for every coding agent in this repository. Read before implementation, tests, documentation edits, or state-changing commands. Memory lifecycle is owned by [the contract](README.md).
@@ -37,6 +37,23 @@ Aim for at most 12 curated topics, with a ceiling of 20, and at most 60 lines pe
 ## Documentation
 
 Use one physical source line per prose paragraph or list-item paragraph. Preserve tables, code, and Markdown-significant line breaks. Use plain hyphens, not em-dashes or en-dashes.
+
+## Kit changes
+
+Adopted repositories update by leaping from their installed release to the newest, so every change under `kit/templates/` must be updatable that way.
+
+This applies whenever a change touches `kit/`, whether or not the person says so. The phrase `kit change` (for example "proceed as a kit change") invokes it explicitly. It also applies when the person approves a plan whose files turn out to include `kit/`.
+
+1. **Before the first edit,** re-read this section and state a short adoptability plan: each affected installed path and its tag (`replace`, `suggest`, `migrate`, `stop`), the marker bumps, and how an installation at each published release reaches the end state. If the right tag is unclear, or a `stop` seems needed, say so and ask before editing.
+2. **While editing,** follow the rules below.
+3. **Before reporting done,** run `python3 evaluation/check-kit.py`, re-read the `Unreleased` entries against the final diff, and in the report list the entries added or changed.
+
+- Bump the `Threadwise template` marker of each changed protocol or adapter template, and copy it to this repository's installed counterpart. A new template gets an installed counterpart here and an entry in the Created list of `memory-bank/threadwise/install.md`. Starter templates under `project/` have no marker.
+- Records are data, not templates: `memory-bank/threadwise/install.md` carries a `Threadwise record` format line and `threadwise-pre-start-archive/README.md` is filled per repository. Change their format only through `migrate`, never `replace`.
+- Add one entry under `## Unreleased` in `kit/CHANGES.md` (create that heading at the top if the last release removed it), tagged `replace` (a marker changed or a template is new: say why), `suggest` (an edit to a project-owned file, for the person to approve), `migrate` (a rename, removal, move, or format change, written as check-then-apply against the end state, safe to repeat and to skip), or `stop` (the change cannot be written against the end state, usually because it changes how updating works: give the reason).
+- Prefer `migrate` over `stop`. A `stop` makes every older installation update to that release, commit, and update again.
+- A later change that invalidates an earlier `Unreleased` entry updates that entry rather than adding a contradicting one.
+- `python3 evaluation/check-kit.py` fails when a template changed since the last release tag without a marker bump or a CHANGES.md entry that names its installed path in backticks with a fitting tag (`replace` for marked templates; `suggest` or `migrate` for starters; `migrate` for records and removed templates). It cannot judge whether a migration's check is correct; reason about each published starting version.
 
 ## Memory boundary
 
