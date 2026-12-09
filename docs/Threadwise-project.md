@@ -1,7 +1,7 @@
 # Threadwise: product direction and implementation plan
 
-Version: 5
-Updated: 2026-12-08
+Version: 6
+Updated: 2026-12-09
 
 ## Purpose of this document
 
@@ -40,7 +40,7 @@ Threadwise's iniital release is targeted to serve individual developers and smal
 
 Users want repository-owned context and practical learning to survive agent sessions, developer handoffs, and tool changes. The product should work for teams without imposing pull requests, extra reviewers, or enterprise infrastructure on every installation. Projects retain their existing authority and collaboration practices.
 
-Public contributions are welcome around the core method as well as tooling: agent adapters, portable templates, documentation, sanitized examples, and fixes. The existing project license applies. Contribution guidelines, governance, and support commitments can develop with adoption; this brief does not promise acceptance of every contribution.
+Public contributions are welcome around the core method as well as tooling: agent adapters, portable templates, documentation, sanitized examples, and fixes. A pull request is accepted only after its author signs the individual contributor license agreement. That agreement is not a copyright assignment. The outbound project license remains the existing license. Contribution guidelines, governance, and support commitments can develop with adoption; this brief does not promise acceptance of every contribution.
 
 The public project is early in adoption, and its implementation and guidance may change quickly as initial deployments inform improvements.
 

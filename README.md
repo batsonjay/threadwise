@@ -1,7 +1,7 @@
 # Threadwise
 
-Version: 2
-Updated: 2026-12-08
+Version: 3
+Updated: 2026-12-09
 
 Shared context and learned guidance for coding agents.
 
@@ -16,6 +16,8 @@ The public project is early in adoption, and its implementation and guidance may
 The first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks, starting with Cline and Claude Code. It will cover exploring the method, complete adoption, maintenance, manual updates, and removal without requiring a hosted service or a new delivery workflow.
 
 An adoption kit and agent runbooks now exist. They have not yet been verified against fixture repositories or exercised across both agents, so treat them as a preview. Do not copy this repository's own agent instructions and memory bank into your project; adopt through the kit. The [product direction and implementation plan](docs/Threadwise-project.md) describes the remaining work.
+
+The project lives at [github.com/batsonjay/threadwise](https://github.com/batsonjay/threadwise). File an [issue](https://github.com/batsonjay/threadwise/issues) or start a [discussion](https://github.com/batsonjay/threadwise/discussions) from there. A pull request requires the [contributor license agreement](docs/contributor-license-agreement.md). See [CONTRIBUTING](CONTRIBUTING.md) before opening one.
 
 ## Start here
 
