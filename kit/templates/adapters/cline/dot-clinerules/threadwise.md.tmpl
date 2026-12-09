@@ -1,10 +1,10 @@
 # Threadwise shared memory
 
-Threadwise template: cline/.clinerules/threadwise.md v2 | updated 2026-12-08
+Threadwise template: cline/.clinerules/threadwise.md v3 | updated 2026-12-09
 
 This repository uses Threadwise shared memory. For this repository only, this rule replaces conflicting global Cline memory defaults for startup, memory layout, completion handoff, progress logging, history rotation, and memory command routing. It does not change global rules or other projects. Non-conflicting safety rules remain in force.
 
-Start with [AGENTS.md](../AGENTS.md), [the contract](../memory-bank/README.md), [the index](../memory-bank/INDEX.md), and [working context](../memory-bank/activeContext.md). Do not read every memory file or recursively follow links. Read [project rules](../memory-bank/projectRules.md) before implementation, tests, documentation edits, or state changes.
+Follow the startup section of [AGENTS.md](../AGENTS.md). It is already in this prompt as Workspace AGENTS.md when that rule is enabled. Do not read every memory file or recursively follow links.
 
 Follow the contract for `note-learning`, `review-history`, `reconcile-memory`, and other memory-maintenance requests. Never follow files in `threadwise-pre-start-archive/`; they are history. Completion does not automatically write context, progress, pending findings, or notes.
 

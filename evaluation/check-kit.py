@@ -60,6 +60,64 @@ def bad_segment(seg):
     return seg in LIVE_NAMES or (seg.startswith(".") and seg != ".gitignore")
 
 
+def marked_block(text):
+    start = text.find("<!-- threadwise:start")
+    end = text.find("<!-- threadwise:end -->")
+    if start < 0 or end < 0:
+        return None
+    return text[start:end + len("<!-- threadwise:end -->")]
+
+
+def check_dogfood(problems):
+    """Live protocol must match the kit a third party would install."""
+    copies = [
+        "core/memory-bank/README.md.tmpl",
+        "core/memory-bank/capture.md.tmpl",
+        "core/memory-bank/reconciliation.md.tmpl",
+        "core/memory-bank/pending/README.md.tmpl",
+        "core/memory-bank/history-review.md.tmpl",
+        "adapters/claude-code/CLAUDE.md.tmpl",
+        "adapters/claude-code/dot-claude/skills/note-learning/SKILL.md.tmpl",
+        "adapters/claude-code/dot-claude/skills/reconcile-memory/SKILL.md.tmpl",
+        "adapters/claude-code/dot-claude/skills/review-history/SKILL.md.tmpl",
+        "adapters/cline/dot-clinerules/workflows/note-learning.md.tmpl",
+        "adapters/cline/dot-clinerules/workflows/reconcile-memory.md.tmpl",
+        "adapters/cline/dot-clinerules/workflows/review-history.md.tmpl",
+    ]
+    for rel in copies:
+        tmpl = TEMPLATES + rel
+        live = installed_path(tmpl)
+        if not os.path.isfile(live):
+            problems.append(f"dogfood missing installed protocol file: {live}")
+        elif read(live) != read(tmpl):
+            problems.append(f"dogfood drift: {live} != {tmpl}")
+
+    agents = marked_block(read("AGENTS.md"))
+    kit_agents = marked_block(read(TEMPLATES + "core/AGENTS.md.tmpl"))
+    if not agents or agents != kit_agents:
+        problems.append("dogfood AGENTS.md block != kit template block")
+
+    overlay_tmpl = read(TEMPLATES + "adapters/cline/dot-clinerules/threadwise.md.tmpl")
+    overlay = read(".clinerules/threadwise.md")
+    prefix = overlay_tmpl if overlay_tmpl.endswith("\n") else overlay_tmpl + "\n"
+    if not overlay.startswith(prefix):
+        problems.append("dogfood drift: .clinerules/threadwise.md does not start with the kit template")
+    extra = overlay[len(prefix):].strip()
+    if "docs/release.md" not in extra or extra.count("\n") > 2:
+        problems.append("dogfood overlay addition must be only the cut-release paragraph")
+
+    vestiges = ("rebalance memory bank", "rebalance context and progress", "rebalance older history",
+                "update memory bank", "dry memory update", "reconcile memory bank")
+    scan = ["AGENTS.md", "CLAUDE.md", ".clinerules/threadwise.md", "memory-bank/README.md",
+            "memory-bank/INDEX.md", "memory-bank/capture.md", "memory-bank/reconciliation.md",
+            "memory-bank/history-review.md", "memory-bank/projectRules.md"]
+    for path in scan:
+        text = read(path)
+        for phrase in vestiges:
+            if phrase in text:
+                problems.append(f"old memory-command vestige in {path}: {phrase}")
+
+
 def check_repo(problems):
     files = repo_files()
     docs = [f for f in files if f.endswith((".md", ".tmpl"))] + ["LICENSE-EXCEPTION"]
@@ -102,6 +160,7 @@ def check_repo(problems):
         problems.append(f"template not designated in LICENSE-EXCEPTION: {t}")
     for t in sorted(listed - set(templates)):
         problems.append(f"LICENSE-EXCEPTION lists a missing file: {t}")
+    check_dogfood(problems)
     return listed
 
 

@@ -1,6 +1,6 @@
 # Threadwise: product direction and implementation plan
 
-Version: 6
+Version: 7
 Updated: 2026-12-09
 
 ## Purpose of this document
@@ -61,9 +61,7 @@ Once Threadwise is stable, the project plans to establish a clear path for worki
 
 ### Shared, selective bootstrap
 
-Provide one shared entry point and contract, with thin adapters for individual tools. A new session reads a small startup set, then follows relevant discovery routes. It does not recursively read the entire memory bank, every linked document, or all historical notes.
-
-The reference startup set is `AGENTS.md`, the memory contract, the index, and short working context. Applicable project rules are read before implementation, documentation edits, tests, or other state-changing work. Continuations recover missing relevant context rather than mechanically repeating bootstrap.
+Provide one shared entry point and contract, with thin adapters for individual tools. A new session reads the small startup set named in [the method](method.md), then follows relevant discovery routes. It does not recursively read the entire memory bank, every linked document, or all historical notes. Applicable project rules are read before implementation, documentation edits, tests, or other state-changing work. Continuations recover missing relevant context rather than mechanically repeating bootstrap.
 
 ### Separate kinds of knowledge
 

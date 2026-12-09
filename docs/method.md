@@ -1,7 +1,7 @@
 # The Threadwise method
 
-Version: 2
-Updated: 2026-12-08
+Version: 3
+Updated: 2026-12-09
 
 Threadwise gives coding agents a shared, repository-owned answer to four questions:
 
@@ -14,7 +14,7 @@ It informs agents; it does not manage work. Task tracking, specifications, and c
 
 ## Selective startup
 
-Every agent reads the same small startup set: `AGENTS.md`, the memory contract (`memory-bank/README.md`), the index (`memory-bank/INDEX.md`), and short working context (`memory-bank/activeContext.md`). Project rules are read before any change. Everything else is opened only when the task needs it. Agent-specific files (`CLAUDE.md`, a Cline rule) are thin routes to that shared set, so switching tools does not switch instructions.
+Every agent reads the same small startup set. The operational list lives only in the startup section of `AGENTS.md`: that file, the memory contract (`memory-bank/README.md`), the index (`memory-bank/INDEX.md`), and short working context (`memory-bank/activeContext.md`). Project rules are read before any change. Everything else is opened only when the task needs it. Agent-specific files (`CLAUDE.md`, a Cline rule) are thin routes to that section, not a second list, so switching tools does not switch instructions.
 
 ## Separate owners for separate knowledge
 

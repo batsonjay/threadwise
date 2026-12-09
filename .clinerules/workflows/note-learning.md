@@ -1,6 +1,5 @@
 # note-learning
 
-Version: 1
-Updated: 2026-11-27
+Threadwise template: cline note-learning v1 | updated 2026-12-01
 
-Follow shared [capture](../../memory-bank/capture.md) under the memory contract. Invocation permits assessment, not unconfirmed writes, curated notes, or Git operations.
+Follow shared [capture](../../memory-bank/capture.md) under the memory contract. Invocation permits assessment, not unconfirmed writes, curated notes, or version-control operations.
