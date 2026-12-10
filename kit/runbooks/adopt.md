@@ -1,9 +1,9 @@
 # Runbook: adopt Threadwise
 
-Version: 2
+Version: 3
 Updated: 2026-12-09
 
-For the coding agent. The person invoked this with `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. Work from the repository root. Inventory, send one notice, wait for "ok", then execute and verify. At completion, ask about kit deletion, then offer merge-back separately as described below. The human guide is `docs/getting-started.md` in the Threadwise repository; do not send the person there for steps this runbook owns.
+For the coding agent. The person invoked this with `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. Work from the repository root. Inventory, send one notice, wait for "ok", then execute and verify. At completion, ask about kit deletion, then offer merge-back separately, and end with the next-step message, as described below. The human guide is `docs/getting-started.md` in the Threadwise repository; do not send the person there for steps this runbook owns.
 
 ## Rules
 
@@ -157,9 +157,20 @@ Report what changed, drafted text to confirm, open items, and verification resul
 1. Review the diff and commit on this branch now, before further changes, so adoption has a rollback point. Do not commit for the person without explicit authorization.
 2. After the kit-deletion decision, ask: "Once you've reviewed and committed, would you like to merge `<adoption branch>` back into `<recorded source branch>` now, or keep it separate while you look around?" Include worktree paths if applicable. Never default to `main`. If no separate adoption branch was created, no merge-back is needed. If the person defers, leave the branch and worktree intact and name the merge target in the handoff.
 3. Merge only with explicit approval and committed adoption work. Check both working trees first; stop on conflicting uncommitted changes or merge conflicts. Follow project merge policy, preferring a fast-forward when possible. Merge branches, not worktrees; use the checkout holding the source branch, with permission to work there. Pushing or removing the adoption branch/worktree requires separate authorization.
-4. Before normal agent work or `review-history`, start a fresh session. If anything was archived, explain that this session still holds the old memory instructions. For `review-history`, use the strongest model and reasoning effort available; if anything was archived, its first run also reviews the archive, once.
 
 Also mention that `threadwise-update` updates to a newer release and `threadwise-uninstall` reverses this installation without a kit, and that `threadwise-pre-start-archive/` may be deleted once adoption is committed (its README says what that gives up).
+
+### Next-step message
+
+End the adoption session with this message, after the kit-deletion and merge-back questions are answered or deferred, and whichever reply is otherwise your last. Send it even if the person declined or deferred everything; never end on a yes/no question. Fill it in for this repository:
+
+> **Next: seed Threadwise from your past sessions.** Commit the adoption first if you have not. Then start a fresh agent session in this repository; this one {{if anything was archived: still holds your old memory instructions, and}} should not be used for normal work. Use the strongest model and highest reasoning effort you have, and say:
+>
+> `review-history`
+>
+> It proposes which of this machine's past sessions belong to this repository and reads nothing until you confirm. {{If anything was archived: Its first run also offers a one-time review of the archived setup.}} Expect few findings, often none; you approve each one. Teammates each run `review-history` once on their own machines after the adoption is merged.
+
+Remove the `{{...}}` parts that do not apply. Do not list other commands in this message; they were mentioned in the report.
 
 ## Repeat runs
 
