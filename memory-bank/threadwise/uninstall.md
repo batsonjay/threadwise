@@ -1,10 +1,10 @@
 # Uninstall Threadwise
 
-Threadwise template: memory-bank/threadwise/uninstall.md v1 | updated 2026-12-09
+Threadwise template: memory-bank/threadwise/uninstall.md v2 | updated 2026-12-10
 
 For a person: say `threadwise-uninstall` to your coding agent. No kit or network access is needed. Your agent setup returns to what it was before adoption, and everything learned under Threadwise is kept in `threadwise-uninstall-archive/`. Nothing is committed for you.
 
-For the agent: follow these steps only when a person has invoked them. Work from the repository root, touch only this repository, read nothing outside it, and never stage, commit, push, or switch branches unless the person's "ok" includes a branch. Use plain file operations; read-only Git commands are allowed. [install.md](install.md) is the record of what to reverse. Execute step 1 moves `memory-bank/`, so this file and the record end up in `threadwise-uninstall-archive/<YYYY-MM-DD>/memory-bank/threadwise/`. Read both fully before executing, and use those paths afterwards. Archived names are inert: `dot-` stands for a leading `.` in a path segment, and `AGENTS.archived.md`, `CLAUDE.archived.md`, `SKILL.archived.md` stand for `AGENTS.md`, `CLAUDE.md`, `SKILL.md`.
+For the agent: follow these steps only when a person has invoked them. Work from the repository root, touch only this repository, read nothing outside it, and never stage, commit, push, or switch branches unless the person's "ok" includes a branch. Use plain file operations; read-only Git commands are allowed. [install.md](install.md) is the record of what to reverse. Execute step 1 moves `memory-bank/`, so this file and the record end up in `threadwise-uninstall-archive/<YYYY-MM-DD>/memory-bank/threadwise/`. Read both fully before executing, and use those paths afterwards. Archived names are inert: `dot-` stands for a leading `.` in a path segment, `AGENTS.archived.md`, `CLAUDE.archived.md`, `SKILL.archived.md` stand for `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, and a trailing `.mdc.archived` stands for `.mdc`.
 
 ## 1. Preconditions
 
@@ -18,7 +18,7 @@ For the agent: follow these steps only when a person has invoked them. Work from
 List by exact path, then ask for "ok":
 
 - **Keep Threadwise-era knowledge:** move the whole current `memory-bank/` (notes, pending findings, references, index, rules, working context, and `threadwise/`) to `threadwise-uninstall-archive/<YYYY-MM-DD>/memory-bank/`. Mention ignored `memory-bank/local/` scratch separately; it moves too unless the person says to delete it. Also move there any `.clinerules/carried-over.md` the record lists as created.
-- **Remove Threadwise adapters:** delete the files the record lists as created under `.claude/skills/` and `.clinerules/` (other than carried-over files, moved above). If one was edited after installation, move it to the uninstall archive with an inert name instead.
+- **Remove Threadwise adapters:** delete the files the record lists as created under `.claude/skills/`, `.clinerules/`, and `.cursor/` (other than carried-over files, moved above). If one was edited after installation, move it to the uninstall archive with an inert name instead.
 - **Edited live files:** for `AGENTS.md`, `CLAUDE.md`, and others the record lists, restore the original. A file the record lists as created (not edited) has its Threadwise block removed; delete the file only if nothing but its template title remains.
 - **Moved files:** restore each original to its original path under its real name.
 - **Restore sources:** for each original, the archive, the base commit, or the archive's Git history.

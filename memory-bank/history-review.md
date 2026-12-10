@@ -1,12 +1,12 @@
 # Review agent history for learning
 
-Threadwise template: memory-bank/history-review.md v4 | updated 2026-12-10
+Threadwise template: memory-bank/history-review.md v5 | updated 2026-12-10
 
 Follow [the contract](README.md) and [capture's criteria](capture.md#retention-criteria). This is capture over past sessions instead of the current thread. Most sessions yield nothing, and finding nothing is a normal, successful result.
 
 ## How to invoke
 
-Say `review-history` in chat, or use an installed adapter: `/review-history` in Claude Code, or the `review-history.md` workflow in Cline. Each person runs it once on their own machine, in a fresh session, after Threadwise is installed, to cover the sessions before adoption. An interrupted run resumes where it stopped (step 1). A person may later ask for a catch-up run; by default it covers only sessions after this machine's tip (see [state files](#state-files)). Use the strongest model and the highest reasoning effort available; this is a large analysis task. Invocation is the person's explicit request for scoped history review, but no source is read until the person confirms it in step 2.
+Say `review-history` in chat, or use an installed adapter: `/review-history` in Claude Code or Grok Build, or the `review-history.md` workflow in Cline. Each person runs it once on their own machine, in a fresh session, after Threadwise is installed, to cover the sessions before adoption. An interrupted run resumes where it stopped (step 1). A person may later ask for a catch-up run; by default it covers only sessions after this machine's tip (see [state files](#state-files)). Use the strongest model and the highest reasoning effort available; this is a large analysis task. Invocation is the person's explicit request for scoped history review, but no source is read until the person confirms it in step 2.
 
 ## Procedure
 
@@ -43,8 +43,12 @@ Use paths, directory listings, and filesystem metadata for discovery, not manife
 | Cline session layout | `~/.cline/data/sessions/` | `<session-id>/<session-id>.json` and `<session-id>/<session-id>.messages.json` |
 | Cline legacy VS Code storage on macOS | `~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/tasks/` | Per-task `api_conversation_history.json` and `ui_messages.json` |
 | Claude Code | `~/.claude/projects/<directory named from the repository path>/` | Session artifacts; verify the installed version's format |
+| Grok Build (formerly Cursor) agent sessions | `~/.cursor/projects/<project>/agent-transcripts/` | `<session-id>/<session-id>.jsonl`; per-session metadata in `~/.cursor/chats/<hash>/<session-id>/store.db` |
+| Grok Build editor chats on macOS | `~/Library/Application Support/Cursor/User/globalStorage/state.vscdb` | SQLite `cursorDiskKV` rows keyed `composerData:<id>` (one per chat, with its workspace) and `bubbleId:<id>:<message>` |
+| Grok Build terminal tool (`grok`) | `~/.grok/agent-host/` | `sessions/<id>/meta.json` naming `workspacePaths`, and `projects/<slug>/agent-transcripts/<id>/<id>.jsonl` |
 
 - **Configuration and versions:** corroborate locations against the installed client and applicable project documentation. Where a documented resolver supports overrides such as `CLINE_SESSION_DATA_DIR`, `CLINE_DATA_DIR`, or `CLINE_DIR`, identify its effective session location rather than treating each override as another store. Shell environment variables may differ from a GUI client's environment; their absence from the shell proves nothing about the client. These candidates and override names are not a universal layout or precedence guarantee for every Cline version.
 - **Coexisting stores:** a populated legacy store can remain after a client changes storage. Check the session layout as well; investigate other editor/profile roots only when relevant to the installed client. `~/.cline/tasks` is not a substitute for `~/.cline/data/sessions/`. `~/.cline/data/db/sessions.db` is the local History index, not the transcript source; do not reconcile or modify it.
+- **Grok Build:** Cursor was renamed Grok Build on 2026-11-30 and its data folders kept the Cursor name. The locations above come from independent readers, not published formats, and its rewritten Agents Window may move them; confirm against the installed version. `state.vscdb` also holds login tokens and other extensions' state: open it read-only, query only the chat keys, and never copy it.
 - **Freshness:** compare apparent file dates with the review context and expected recent activity. Filesystem dates are preliminary, not verified session dates. A stale range or missing expected sessions is a discovery gap: investigate the bounded candidates and applicable configuration before reporting no attributable history or asking the person to locate it. If confirmation is needed for another source, obtain it before reading that source's contents.
 - **Boundaries:** do not migrate storage, repair paths, modify histories, or write databases. Report which candidates were checked and unresolved gaps; finding a store does not establish exhaustive discovery.

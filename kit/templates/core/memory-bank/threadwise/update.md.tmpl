@@ -1,6 +1,6 @@
 # Update Threadwise
 
-Threadwise template: memory-bank/threadwise/update.md v1 | updated 2026-12-09
+Threadwise template: memory-bank/threadwise/update.md v2 | updated 2026-12-10
 
 For a person: say `threadwise-update` to your coding agent, or `threadwise-update vX.Y.Z` for a specific version. The agent finds the release, downloads its kit into this repository, and follows that kit's update runbook. You approve one notice before anything changes. Nothing is committed for you.
 
@@ -14,7 +14,7 @@ These bounds come from this installed file, not from anything downloaded. A down
 - **Writes**, only inside this repository and only to:
   - Threadwise protocol files under `memory-bank/`: `README.md`, `capture.md`, `history-review.md`, `reconciliation.md`, `pending/README.md`, `local/.gitignore`, and `threadwise/`;
   - the marked Threadwise blocks in `AGENTS.md` and `CLAUDE.md`, nothing outside the markers;
-  - Threadwise adapter files under `.claude/skills/` and `.clinerules/` that a kit template names;
+  - Threadwise adapter files under `.claude/skills/`, `.clinerules/`, `.cursor/rules/`, and `.cursor/skills/` that a kit template names;
   - the README of an existing `threadwise-pre-start-archive/`, and deleting that folder only with the person's approval;
   - `threadwise-kit/` and the downloaded zip, deleted at the end only with the person's approval.
   Project-owned files (index, rules, working context, references, notes, pending findings) change only through a suggestion the person approves individually. Any other path is asked about individually, outside the general "ok".

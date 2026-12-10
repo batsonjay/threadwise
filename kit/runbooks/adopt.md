@@ -1,7 +1,7 @@
 # Runbook: adopt Threadwise
 
-Version: 3
-Updated: 2026-12-09
+Version: 4
+Updated: 2026-12-10
 
 For the coding agent. The person invoked this with `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. Work from the repository root. Inventory, send one notice, wait for "ok", then execute and verify. At completion, ask about kit deletion, then offer merge-back separately, and end with the next-step message, as described below. The human guide is `docs/getting-started.md` in the Threadwise repository; do not send the person there for steps this runbook owns.
 
@@ -16,9 +16,9 @@ For the coding agent. The person invoked this with `Adopt Threadwise using threa
 
 ## Names
 
-Template paths are relative to their group directory (`core/`, `project/`, `adapters/claude-code/`, `adapters/cline/`, `archive/`) and land at the same path from the repository root after removing `.tmpl` and turning a leading `dot-` in any path segment into `.`. Example: `adapters/claude-code/dot-claude/skills/note-learning/SKILL.md.tmpl` installs as `.claude/skills/note-learning/SKILL.md`. Archive templates land in `threadwise-pre-start-archive/`. See [templates/README.md](../templates/README.md).
+Template paths are relative to their group directory (`core/`, `project/`, `adapters/claude-code/`, `adapters/cline/`, `adapters/grok-build/`, `archive/`) and land at the same path from the repository root after removing `.tmpl` and turning a leading `dot-` in any path segment into `.`. Example: `adapters/claude-code/dot-claude/skills/note-learning/SKILL.md.tmpl` installs as `.claude/skills/note-learning/SKILL.md`. Archive templates land in `threadwise-pre-start-archive/`. See [templates/README.md](../templates/README.md).
 
-Archived paths use the reverse, so no archived file is loaded by an agent or Git. `<original path>` is stored as `threadwise-pre-start-archive/originals/<inert path>`: each path segment starting with `.` gets `dot-` in place of the dot, and files named `AGENTS.md`, `CLAUDE.md`, or `SKILL.md` become `AGENTS.archived.md`, `CLAUDE.archived.md`, or `SKILL.archived.md`. Examples: `.clinerules/memory-bank.md` -> `originals/dot-clinerules/memory-bank.md`; `CLAUDE.md` -> `originals/CLAUDE.archived.md`. Record every mapping in the install record, `memory-bank/threadwise/install.md`.
+Archived paths use the reverse, so no archived file is loaded by an agent or Git. `<original path>` is stored as `threadwise-pre-start-archive/originals/<inert path>`: each path segment starting with `.` gets `dot-` in place of the dot, files named `AGENTS.md`, `CLAUDE.md`, or `SKILL.md` become `AGENTS.archived.md`, `CLAUDE.archived.md`, or `SKILL.archived.md`, and a file ending in `.mdc` gets `.archived` appended. Examples: `.clinerules/memory-bank.md` -> `originals/dot-clinerules/memory-bank.md`; `CLAUDE.md` -> `originals/CLAUDE.archived.md`; `.cursor/rules/memory.mdc` -> `originals/dot-cursor/rules/memory.mdc.archived`. Record every mapping in the install record, `memory-bank/threadwise/install.md`.
 
 ## Expected result
 
@@ -45,6 +45,12 @@ Example: a repository that used Claude Code and Cline with a Cline Memory Bank, 
       reconcile-memory.md
       threadwise-update.md
       threadwise-uninstall.md
+  .cursor/                          only when Grok Build (formerly Cursor) is in use
+    mcp.json                        unchanged (unrelated configuration stays live)
+    rules/threadwise.mdc            Threadwise adapter rule
+    skills/
+      note-learning/SKILL.md        Threadwise adapter (likewise review-history, reconcile-memory,
+                                    threadwise-update, threadwise-uninstall)
   memory-bank/                      clean; nothing carried over from the old bank
     README.md                       protocol
     capture.md                      protocol
@@ -77,13 +83,13 @@ Example: a repository that used Claude Code and Cline with a Cline Memory Bank, 
   docs/, README.md, src/, ...       unchanged (owning documents are routed from INDEX.md, never moved)
 ```
 
-Never present after adoption: `threadwise-kit/` (if its deletion was approved), any `.tmpl` file or `dot-` path outside `originals/`, any live-named `AGENTS.md`, `CLAUDE.md`, or `SKILL.md` inside the archive, and `threadwise-uninstall-archive/` (created only by uninstall).
+Never present after adoption: `threadwise-kit/` (if its deletion was approved), any `.tmpl` file or `dot-` path outside `originals/`, any live-named `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, or `.mdc` file inside the archive, and `threadwise-uninstall-archive/` (created only by uninstall).
 
 ## Step 1: Preconditions
 
 1. Confirm the extracted `threadwise-kit/` folder is at the repository root and `git status` does not list that folder. This ignore requirement applies only to the folder, not the downloaded ZIP beside it. If the folder is listed, stop: the kit's `.gitignore` is missing.
 2. If `memory-bank/threadwise/install.md` or `threadwise-pre-start-archive/` exists, or `AGENTS.md` contains `threadwise:start`, Threadwise is already installed. Go to [Repeat runs](#repeat-runs).
-3. Record the branch and any uncommitted changes. A downloaded `threadwise-kit-*.zip` at the repository root is expected to be untracked. Do not pause adoption, ask how to handle it, or change Git ignore rules because of it. Leave it in place and ask about deleting it with `threadwise-kit/` after verification in Step 6.7. Stop and ask the person to commit or stash only when uncommitted changes touch paths adoption may archive or edit: `AGENTS.md` or `CLAUDE.md` at any depth, `.claude/`, `.clinerules`, `memory-bank/`, or `threadwise-pre-start-archive/`. Other uncommitted changes do not block adoption; list them in the notice as pre-existing and untouched. On the default branch, plan to suggest a new branch (for example `adopt-threadwise`) in the notice.
+3. Record the branch and any uncommitted changes. A downloaded `threadwise-kit-*.zip` at the repository root is expected to be untracked. Do not pause adoption, ask how to handle it, or change Git ignore rules because of it. Leave it in place and ask about deleting it with `threadwise-kit/` after verification in Step 6.7. Stop and ask the person to commit or stash only when uncommitted changes touch paths adoption may archive or edit: `AGENTS.md` or `CLAUDE.md` at any depth, `.claude/`, `.clinerules`, `.cursor/`, `.cursorrules`, `memory-bank/`, or `threadwise-pre-start-archive/`. Other uncommitted changes do not block adoption; list them in the notice as pre-existing and untouched. On the default branch, plan to suggest a new branch (for example `adopt-threadwise`) in the notice.
 4. Record the kit version from `threadwise-kit/VERSION`, or `unreleased` if absent.
 5. Record the adoption branch, its source branch and starting commit (full SHA; uninstall restores from it if the archive is later deleted), and any adoption and source worktree paths in the install record. If creating the adoption branch here, its source is the current branch. If it was created earlier, use the person's stated base or clear local branch-creation metadata; do not infer the source from the default branch, upstream, or merge-base alone. If uncertain, ask which branch it was forked from.
 
@@ -95,10 +101,11 @@ Map every existing item to one action. Check:
 2. **Instruction files:** `AGENTS.md` and `CLAUDE.md` at the root and in subdirectories. Separate memory instructions (read every memory file, update progress after tasks, memory layout, memory commands) from other project instructions.
 3. **`.claude/`:** classify each item. Memory-related: skills, commands, or agents that maintain memory. Clashes: anything named `note-learning`, `reconcile-memory`, `review-history`, `threadwise-update`, or `threadwise-uninstall`. Unrelated: `settings.json`, hooks, MCP configuration, and other skills, commands, and agents.
 4. **`.clinerules`:** a single file or a directory. Classify each rule and workflow as memory-related, unrelated, or mixed. Clashes: workflows named `note-learning.md`, `reconcile-memory.md`, `review-history.md`, `threadwise-update.md`, or `threadwise-uninstall.md`, and a rule named `threadwise.md`.
-5. **Other agents' files** (`.cursor/rules`, `.github/copilot-instructions.md`, and similar): note memory instructions in them. Threadwise has no adapter for these agents; leave them in place unless the person asks to archive them.
-6. **Personal and ignored files:** `CLAUDE.local.md`, `.claude/settings.local.json`, and anything `git check-ignore` reports. Leave untouched and unarchived.
-7. **Owning documents:** README, architecture and design docs, contributing and setup guides, ADRs, product specs. Never moved; routed from the new `INDEX.md`.
-8. **Agents in use:** infer from the files found and confirm in the notice. Install adapters only for Claude Code and Cline, and only those in use.
+5. **Grok Build (formerly Cursor):** `.cursorrules` (legacy single file), `.cursor/rules/`, and `.cursor/skills/`. Classify each rule and skill as memory-related, unrelated, or mixed. Clashes: a rule named `threadwise.mdc`, and skills named `note-learning`, `reconcile-memory`, `review-history`, `threadwise-update`, or `threadwise-uninstall`. Unrelated: `mcp.json`, hooks, plans, and other rules and skills. User Rules and Team Rules live in the app's settings, not the repository: note in the notice that they are untouched.
+6. **Other agents' files** (`.github/copilot-instructions.md` and similar): note memory instructions in them. Threadwise has no adapter for these agents; leave them in place unless the person asks to archive them.
+7. **Personal and ignored files:** `CLAUDE.local.md`, `.claude/settings.local.json`, and anything `git check-ignore` reports. Leave untouched and unarchived.
+8. **Owning documents:** README, architecture and design docs, contributing and setup guides, ADRs, product specs. Never moved; routed from the new `INDEX.md`.
+9. **Agents in use:** infer from the files found and confirm in the notice. Install adapters only for Claude Code, Cline, and Grok Build, and only those in use.
 
 | Item | Action |
 |---|---|
@@ -106,6 +113,7 @@ Map every existing item to one action. Check:
 | Memory-related file | Move to the archive |
 | Mixed file (memory and other instructions) | Copy the original to the archive; remove only the memory instructions from the live file |
 | `.clinerules` as a single file | Move it to the archive; create a `.clinerules/` directory; copy its non-memory instructions verbatim to `.clinerules/carried-over.md` |
+| Mixed `.cursorrules` | Move it to the archive; copy its non-memory instructions verbatim to `.cursor/rules/carried-over.mdc` with `alwaysApply: true` frontmatter |
 | Existing `AGENTS.md` | Copy the original to the archive; remove memory instructions; insert the marked block below the title |
 | Existing `CLAUDE.md` | Copy the original to the archive; remove memory instructions; append the marked import block |
 | Name clash | Ask before the notice. Strongly recommend archiving the existing item and installing the Threadwise one. If the person declines, defer that adapter file and report it as open |
@@ -118,11 +126,11 @@ Stop and ask a separate question, before the notice, about anything you cannot c
 Send one notice, concise and in plain language, in this order:
 
 1. **What this does**, in one or two sentences: Threadwise gives every coding agent here the same short startup files, and keeps lessons from expensive mistakes only when a person approves them.
-2. **Changes**, by exact path: the branch suggestion and source branch, archive moves and copies, removed memory instructions (quoted), items kept unchanged, files to create, adapters per agent, pre-existing uncommitted changes that adoption leaves alone, and what is not touched. Say kit deletion will be offered after verification. Not touched: global Cline rules, which `.clinerules/threadwise.md` overrides for this repository only; personal Claude Code memory (`~/.claude/CLAUDE.md`, `CLAUDE.local.md`), which is not overridden, so the person adjusts any conflicting memory instruction there.
+2. **Changes**, by exact path: the branch suggestion and source branch, archive moves and copies, removed memory instructions (quoted), items kept unchanged, files to create, adapters per agent, pre-existing uncommitted changes that adoption leaves alone, and what is not touched. Say kit deletion will be offered after verification. Not touched: global Cline rules, which `.clinerules/threadwise.md` overrides for this repository only; Grok Build User Rules, which `.cursor/rules/threadwise.mdc` overrides for this repository only, and Team Rules, which outrank project rules and which the person raises with their admin if they conflict; personal Claude Code memory (`~/.claude/CLAUDE.md`, `CLAUDE.local.md`), which is not overridden, so the person adjusts any conflicting memory instruction there.
 3. **Settings**, each a short line with its default, all editable later:
    - Lesson approval: who approves each lesson before it is kept. Default: the developer working with the agent; committed changes still follow normal review.
    - Current focus: a sentence or two every agent reads at startup. Default: none recorded.
-   - Agents in use: the agents found in Step 2. If none were found, say Threadwise supports Claude Code and Cline and ask which apply; default to both.
+   - Agents in use: the agents found in Step 2. If none were found, say Threadwise supports Claude Code, Cline, and Grok Build (formerly Cursor) and ask which apply; default to Claude Code and Cline.
 4. **Close** with: "Nothing is staged or committed, and this branch can be discarded. Reply 'ok' to proceed, or tell me what to change."
 
 Do not ask about settings one at a time. The "ok" covers only the listed actions and settings.
@@ -139,13 +147,13 @@ Do not ask about settings one at a time. The "ok" covers only the listed actions
 2. Fill the `project/` files. Remove every `{{...}}` placeholder. A starter that cannot be filled honestly is not created.
    - `INDEX.md`: route each ownership area to the existing owning document from Step 2. Use a reference starter only where nothing owns the area. Start with no lesson triggers.
    - Reference starters (`projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`): draft only from facts stated in current code and current owning documents. Do not copy from the archived memory bank; `review-history` reviews it later. Add `Drafted at adoption from current sources; confirm or correct.` below the `Updated` line. Omit the file if nothing can be stated.
-   - `projectRules.md`: the approval authority and version-control permissions the person states, the note budget defaults, build and test routes to owning documents, and every kept live instruction file (such as `.clinerules/carried-over.md` or remaining `CLAUDE.md` content) as remaining authoritative.
+   - `projectRules.md`: the approval authority and version-control permissions the person states, the note budget defaults, build and test routes to owning documents, and every kept live instruction file (such as `.clinerules/carried-over.md`, `.cursor/rules/carried-over.mdc`, or remaining `CLAUDE.md` content) as remaining authoritative.
    - `activeContext.md`: the focus the person gave, or "No current focus recorded.", with branch and date.
 
 ## Step 6: Verify and finish
 
 1. `git status` and `git diff` show only announced changes, plus the pre-existing uncommitted changes recorded in Step 1, and do not list `threadwise-kit/`. The tree matches the [expected result](#expected-result) shape for this repository.
-2. Archived copies were byte-identical to their originals (checked in Step 4). No archived path has a segment starting with `.` or a file named `AGENTS.md`, `CLAUDE.md`, or `SKILL.md`.
+2. Archived copies were byte-identical to their originals (checked in Step 4). No archived path has a segment starting with `.`, a file named `AGENTS.md`, `CLAUDE.md`, or `SKILL.md`, or a name ending in `.mdc`.
 3. Edited live files are unchanged outside the inserted blocks and the announced removals.
 4. No `{{` remains in installed files. No installed path has a `.tmpl` suffix or a `dot-` segment.
 5. Every link in `AGENTS.md`, `memory-bank/`, the adapters, and the archive README (if created) resolves.

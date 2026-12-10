@@ -4,6 +4,6 @@ description: Uninstall Threadwise from this repository - restore the pre-adoptio
 disable-model-invocation: true
 ---
 
-<!-- Threadwise template: claude-code threadwise-uninstall v1 | updated 2026-12-09 -->
+<!-- Threadwise template: claude-code threadwise-uninstall v2 | updated 2026-12-10 -->
 
-Follow the installed [uninstall procedure](../../../memory-bank/threadwise/uninstall.md). Invocation permits the announced notice, not changes before "ok" or version-control operations.
+Follow the installed [uninstall procedure](../../../memory-bank/threadwise/uninstall.md).

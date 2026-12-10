@@ -8,7 +8,7 @@ Kit version: unreleased
 Installed: 2026-12-09 | branch main | base none - not adopted through the kit; aligned by hand on 2026-12-09, and Threadwise's own memory has existed since the initial commit (2367c35), so no pre-adoption state exists to restore
 Source branch: none - no adoption branch was used; the alignment was made on main
 Worktrees: none
-Agents: Claude Code, Cline
+Agents: Claude Code, Cline, Grok Build (formerly Cursor), added 2026-12-10 on branch grok-build-support
 
 This is Threadwise's own development repository. Its installed copies track `kit/templates/` at the current commit and change only through the Kit changes process in `memory-bank/projectRules.md`, so between releases they are ahead of every release. Uninstall does not apply: there is no pre-adoption setup to restore.
 
@@ -49,6 +49,12 @@ memory-bank/notes/.gitkeep
 .clinerules/workflows/reconcile-memory.md
 .clinerules/workflows/threadwise-update.md
 .clinerules/workflows/threadwise-uninstall.md
+.cursor/rules/threadwise.mdc
+.cursor/skills/note-learning/SKILL.md
+.cursor/skills/review-history/SKILL.md
+.cursor/skills/reconcile-memory/SKILL.md
+.cursor/skills/threadwise-update/SKILL.md
+.cursor/skills/threadwise-uninstall/SKILL.md
 
 ## Edited live files
 

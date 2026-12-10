@@ -20,7 +20,7 @@ Installable scaffold files must be identified in `LICENSE-EXCEPTION`. If no such
 
 ## Designated installable scaffold files
 
-The following files under `kit/templates/` are installable scaffold files, including copies installed by following Threadwise's documented runbooks. In a distributed kit they appear under `threadwise-kit/templates/`. Their downstream destination is the path relative to the downstream repository root after removing the leading group directory (`core/`, `project/`, `adapters/claude-code/`, or `adapters/cline/`; for `archive/`, the destination is under `threadwise-pre-start-archive/`), removing the `.tmpl` suffix, and replacing a leading `dot-` in any path segment with `.`. For `AGENTS.md` and `CLAUDE.md`, the designation covers the block inserted between the Threadwise markers.
+The following files under `kit/templates/` are installable scaffold files, including copies installed by following Threadwise's documented runbooks. In a distributed kit they appear under `threadwise-kit/templates/`. Their downstream destination is the path relative to the downstream repository root after removing the leading group directory (`core/`, `project/`, `adapters/claude-code/`, `adapters/cline/`, or `adapters/grok-build/`; for `archive/`, the destination is under `threadwise-pre-start-archive/`), removing the `.tmpl` suffix, and replacing a leading `dot-` in any path segment with `.`. For `AGENTS.md` and `CLAUDE.md`, the designation covers the block inserted between the Threadwise markers.
 
 - kit/templates/core/AGENTS.md.tmpl
 - kit/templates/core/memory-bank/README.md.tmpl
@@ -52,6 +52,12 @@ The following files under `kit/templates/` are installable scaffold files, inclu
 - kit/templates/adapters/cline/dot-clinerules/workflows/reconcile-memory.md.tmpl
 - kit/templates/adapters/cline/dot-clinerules/workflows/threadwise-update.md.tmpl
 - kit/templates/adapters/cline/dot-clinerules/workflows/threadwise-uninstall.md.tmpl
+- kit/templates/adapters/grok-build/dot-cursor/rules/threadwise.mdc.tmpl
+- kit/templates/adapters/grok-build/dot-cursor/skills/note-learning/SKILL.md.tmpl
+- kit/templates/adapters/grok-build/dot-cursor/skills/review-history/SKILL.md.tmpl
+- kit/templates/adapters/grok-build/dot-cursor/skills/reconcile-memory/SKILL.md.tmpl
+- kit/templates/adapters/grok-build/dot-cursor/skills/threadwise-update/SKILL.md.tmpl
+- kit/templates/adapters/grok-build/dot-cursor/skills/threadwise-uninstall/SKILL.md.tmpl
 - kit/templates/archive/README.md.tmpl
 
 No other repository file is an installable scaffold file merely because a person could copy it by hand. In particular, Threadwise's own root agent files, `memory-bank/`, `docs/`, `examples/`, `evaluation/`, and the kit's `README.md`, `CHANGES.md`, `runbooks/`, and `templates/README.md` are not designated; they are used in place and deleted with the kit. Add a file to this list before documentation or an installation command directs copying or generating it into a downstream project.

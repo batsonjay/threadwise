@@ -1,12 +1,12 @@
 # Reconcile shared agent memory
 
-Threadwise template: memory-bank/reconciliation.md v2 | updated 2026-12-08
+Threadwise template: memory-bank/reconciliation.md v3 | updated 2026-12-10
 
 Human-invoked curation under [the contract](README.md) and [capture's retention bar](capture.md). Approval authority and the note budget come from [project rules](projectRules.md). Threadwise requires no pull request, extra reviewer, unattended mining, or quota.
 
 ## How to invoke
 
-Say `reconcile-memory` in chat, or use an installed adapter: `/reconcile-memory` in Claude Code, or the `reconcile-memory.md` workflow in Cline. All routes use this procedure.
+Say `reconcile-memory` in chat, or use an installed adapter: `/reconcile-memory` in Claude Code or Grok Build, or the `reconcile-memory.md` workflow in Cline. All routes use this procedure.
 
 Review pending findings and existing notes against current project guidance and relevant sources. Propose additions, merges, revisions, or retirements, and wait for approval of the specific changes before writing. Preserve unprocessed pending content. If nothing needs changing, report that without creating files. Reconciliation reads no conversation histories; reviewing them is [history review](history-review.md), which produces pending findings for this procedure. On a team, run it after each member has run history review and committed their pending findings.
 

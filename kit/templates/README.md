@@ -1,7 +1,7 @@
 # Threadwise templates
 
-Version: 3
-Updated: 2026-12-09
+Version: 4
+Updated: 2026-12-10
 
 These files are installed into a downstream repository only by following [adopt.md](../runbooks/adopt.md) or [update.md](../runbooks/update.md). Do not copy this directory wholesale, and do not copy Threadwise's own root `AGENTS.md` or `memory-bank/`; those support Threadwise's development.
 
@@ -13,6 +13,7 @@ Names are inert so no agent loads a template as an instruction. Paths are relati
 | `project/` | `memory-bank/INDEX.md`, `activeContext.md`, `projectRules.md`, `notes/.gitkeep`, and optional `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md` | Starters only. Project-owned from the moment they are filled in. Upstream changes never overwrite them. |
 | `adapters/claude-code/` | `CLAUDE.md` import block, `.claude/skills/note-learning/`, `review-history/`, `reconcile-memory/`, `threadwise-update/`, and `threadwise-uninstall/` (each `SKILL.md`) | Thin routes. Install only for agents the project uses. |
 | `adapters/cline/` | `.clinerules/threadwise.md`, `.clinerules/workflows/note-learning.md`, `review-history.md`, `reconcile-memory.md`, `threadwise-update.md`, `threadwise-uninstall.md` | Thin routes. Install only for agents the project uses. |
+| `adapters/grok-build/` | `.cursor/rules/threadwise.mdc`, `.cursor/skills/note-learning/`, `review-history/`, `reconcile-memory/`, `threadwise-update/`, and `threadwise-uninstall/` (each `SKILL.md`) | Thin routes for Grok Build, formerly Cursor, which still reads `.cursor/`. Install only for agents the project uses. |
 | `archive/` | `threadwise-pre-start-archive/README.md` | Created only when adoption archives something. A filled record: an update replaces it only through `migrate`, only if it exists, keeping its date and archive-review line, and never creates it. The person may delete the whole archive after adoption is committed. |
 
 Placeholders look like `{{...}}`. None should remain in an adopted repository.

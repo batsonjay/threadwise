@@ -1,7 +1,7 @@
 # Threadwise
 
-Version: 3
-Updated: 2026-12-09
+Version: 4
+Updated: 2026-12-10
 
 Shared context and learned guidance for coding agents.
 
@@ -13,7 +13,7 @@ The public project is early in adoption, and its implementation and guidance may
 
 ## Project status
 
-The first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks, starting with Cline and Claude Code. It will cover exploring the method, complete adoption, maintenance, manual updates, and removal without requiring a hosted service or a new delivery workflow.
+The first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks, starting with Cline, Claude Code, and Grok Build (formerly Cursor). It will cover exploring the method, complete adoption, maintenance, manual updates, and removal without requiring a hosted service or a new delivery workflow.
 
 An adoption kit and agent runbooks now exist. They have not yet been verified against fixture repositories or exercised across both agents, so treat them as a preview. Do not copy this repository's own agent instructions and memory bank into your project; adopt through the kit. The [product direction and implementation plan](docs/Threadwise-project.md) describes the remaining work.
 

@@ -2,6 +2,16 @@
 
 Read by the [update runbook](runbooks/update.md). One section per release, newest first; a release without kit changes has an empty section. Each entry has one tag: `replace` (a protocol or adapter template changed or is new), `suggest` (an edit to a project-owned file, for the person to approve), `migrate` (a check-then-apply step written against the end state), or `stop` (this release cannot be leapt over). Paths are installed paths from the repository root, in backticks. Records (`memory-bank/threadwise/install.md` and `threadwise-pre-start-archive/README.md`) change only through `migrate`.
 
+## Unreleased
+
+- replace: `.cursor/rules/threadwise.mdc` v1, `.cursor/skills/note-learning/SKILL.md` v1, `.cursor/skills/review-history/SKILL.md` v1, `.cursor/skills/reconcile-memory/SKILL.md` v1, `.cursor/skills/threadwise-update/SKILL.md` v1, `.cursor/skills/threadwise-uninstall/SKILL.md` v1 (new, Grok Build, formerly Cursor) - an always-applied rule that defers to `AGENTS.md` and overrides conflicting User Rules, and the five commands as pointer-only skills. Created by an update only where Grok Build is in use; otherwise add them through adopt.md's "Add an adapter" repeat run.
+- replace: `.claude/skills/note-learning/SKILL.md` v2, `.claude/skills/review-history/SKILL.md` v3, `.claude/skills/reconcile-memory/SKILL.md` v3, `.claude/skills/threadwise-update/SKILL.md` v2, `.claude/skills/threadwise-uninstall/SKILL.md` v2 - pointer only: permission language lives once, in the contract; every command runs only when typed (`disable-model-invocation: true`), since Grok Build also loads `.claude/skills/`.
+- replace: `.clinerules/workflows/note-learning.md` v2, `.clinerules/workflows/review-history.md` v3, `.clinerules/workflows/reconcile-memory.md` v2, `.clinerules/workflows/threadwise-update.md` v2, `.clinerules/workflows/threadwise-uninstall.md` v2 - pointer only, as above.
+- replace: `memory-bank/capture.md` v3, `memory-bank/reconciliation.md` v3 - name the Grok Build route.
+- replace: `memory-bank/history-review.md` v5 - names the Grok Build route and its candidate history stores, with read-only handling of `state.vscdb`.
+- replace: `memory-bank/threadwise/update.md` v2 - its write bounds include Threadwise adapter files under `.cursor/rules/` and `.cursor/skills/`. Shown as its own diff; takes effect from the next update.
+- replace: `memory-bank/threadwise/uninstall.md` v2 - removes Threadwise adapters under `.cursor/` and restores `.mdc.archived` originals.
+
 ## v0.2.0 | 2026-12-10
 
 - migrate: if `threadwise-pre-start-archive/install-manifest.md` exists and `memory-bank/threadwise/install.md` does not, create `memory-bank/threadwise/install.md` from its template (format 1), carrying every field, mapping, created path, and edited-file record over unchanged. The record now lives outside the archive, so the archive can be deleted after adoption. Expand the base commit to a full SHA when Git can resolve it. Move existing update rows to the new Updates table with From and To columns. Then delete the old manifest.

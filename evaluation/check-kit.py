@@ -27,6 +27,14 @@ MARKER = re.compile(r"(?:Threadwise template:|threadwise:start template=)\s*(.+?
 RECORD_LINE = "Threadwise record:"
 CHANGE_TAGS = ("replace", "suggest", "migrate", "stop")
 RELEASE_TAGS = "v[0-9]*"
+COMMANDS = {
+    "note-learning": "memory-bank/capture.md",
+    "review-history": "memory-bank/history-review.md",
+    "reconcile-memory": "memory-bank/reconciliation.md",
+    "threadwise-update": "memory-bank/threadwise/update.md",
+    "threadwise-uninstall": "memory-bank/threadwise/uninstall.md",
+}
+POINTER = re.compile(r"^Follow (?:shared|the installed) \[[^\]]+\]\(([^)]+)\)\.$")
 
 
 def repo_files():
@@ -74,6 +82,29 @@ def marked_block(text):
     if start < 0 or end < 0:
         return None
     return text[start:end + len("<!-- threadwise:end -->")]
+
+
+def check_pointers(templates, problems):
+    """Each adapter group routes every command, by a single pointer line, to its one shared procedure."""
+    groups = sorted({t.split("/")[3] for t in templates if t.startswith(TEMPLATES + "adapters/")})
+    for group in groups:
+        for command, procedure in COMMANDS.items():
+            found = [t for t in templates if t.startswith(f"{TEMPLATES}adapters/{group}/")
+                     and re.search(rf"/{command}(?:/SKILL)?\.md\.tmpl$", t)]
+            if len(found) != 1:
+                problems.append(f"adapter {group} needs exactly one {command} pointer, found {len(found)}")
+                continue
+            text = read(found[0])
+            if text.startswith("---\n"):
+                front, _, text = text[4:].partition("\n---\n")
+                if "disable-model-invocation: true" not in front.splitlines():
+                    problems.append(f"skill must run only when typed (disable-model-invocation: true): {found[0]}")
+            body = [l for l in text.splitlines()
+                    if l.strip() and not l.startswith("#") and "Threadwise template" not in l]
+            m = POINTER.match(body[0]) if len(body) == 1 else None
+            dest = installed_path(found[0])
+            if not m or os.path.normpath(os.path.join(os.path.dirname(dest), m.group(1))) != procedure:
+                problems.append(f"pointer must be one 'Follow ... [..]({procedure}).' line and nothing else: {found[0]}")
 
 
 def check_dogfood(templates, problems):
@@ -175,6 +206,7 @@ def check_repo(problems):
         problems.append(f"template not designated in LICENSE-EXCEPTION: {t}")
     for t in sorted(listed - set(templates)):
         problems.append(f"LICENSE-EXCEPTION lists a missing file: {t}")
+    check_pointers(templates, problems)
     check_dogfood(templates, problems)
     check_changes(templates, problems)
     return listed
