@@ -2,7 +2,7 @@
 
 Read by the [update runbook](runbooks/update.md). One section per release, newest first; a release without kit changes has an empty section. Each entry has one tag: `replace` (a protocol or adapter template changed or is new), `suggest` (an edit to a project-owned file, for the person to approve), `migrate` (a check-then-apply step written against the end state), or `stop` (this release cannot be leapt over). Paths are installed paths from the repository root, in backticks. Records (`memory-bank/threadwise/install.md` and `threadwise-pre-start-archive/README.md`) change only through `migrate`.
 
-## Unreleased
+## v0.2.0 | 2026-12-10
 
 - migrate: if `threadwise-pre-start-archive/install-manifest.md` exists and `memory-bank/threadwise/install.md` does not, create `memory-bank/threadwise/install.md` from its template (format 1), carrying every field, mapping, created path, and edited-file record over unchanged. The record now lives outside the archive, so the archive can be deleted after adoption. Expand the base commit to a full SHA when Git can resolve it. Move existing update rows to the new Updates table with From and To columns. Then delete the old manifest.
 - migrate: if `threadwise-pre-start-archive/threadwise-uninstall-README.md` exists, delete it; `memory-bank/threadwise/uninstall.md` replaces it.

@@ -58,3 +58,4 @@ None. `AGENTS.md` and `CLAUDE.md` were written for this repository; their Thread
 
 | Date | From | To | Replaced, created, or removed; suggestions applied or declined |
 |---|---|---|---|
+| 2026-12-10 | unreleased | v0.2.0 | release commit |
