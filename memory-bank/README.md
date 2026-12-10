@@ -1,6 +1,6 @@
 # Shared agent memory contract
 
-Threadwise template: memory-bank/README.md v4 | updated 2026-12-09
+Threadwise template: memory-bank/README.md v5 | updated 2026-12-10
 
 Memory helps coding agents avoid expensive repeated mistakes and repeated explanation. It is not a delivery diary, a second specification, or an automatic task ledger. Most work produces no note. Repository-owned guidance is shared authority. An agent's personal or built-in memory is local scratch, not project policy. [Project rules](projectRules.md) name who may approve findings and curation.
 
@@ -23,7 +23,7 @@ Check index lesson triggers against the intended change and observed symptoms be
 | [Working context](activeContext.md) | Short human-directed current orientation, not history or inferred priorities |
 | [Capture](capture.md), [history review](history-review.md), [reconciliation](reconciliation.md) | On-demand assessment of the current thread or of past sessions, confirmed capture, curation, and lifecycle |
 | `notes/`, `pending/` | Curated lessons; specifically approved findings awaiting curation. Pending findings are not guidance |
-| `local/` | Ignored scratch and bounded review inventories, never startup material |
+| `local/` | Ignored, per-machine scratch, including history review's coverage and inventory, kept between runs; never startup material |
 | `threadwise/` | The install record and the update and uninstall procedures, read only by `threadwise-update` and `threadwise-uninstall` |
 
 When an existing project document already owns an area, the index routes to it instead of a duplicate memory file. Keep detailed rationale and mechanics in their owning code or documents. Distinguish implemented behavior, approved plans, historical claims, and unapproved proposals; do not fill gaps from assumptions.

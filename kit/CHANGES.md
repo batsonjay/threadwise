@@ -10,9 +10,10 @@ Read by the [update runbook](runbooks/update.md). One section per release, newes
 - replace: `memory-bank/threadwise/update.md` v1 (new) - the `threadwise-update` procedure: downloads a release kit from GitHub and follows its update runbook, within bounds fixed in this file.
 - replace: `memory-bank/threadwise/uninstall.md` v1 (new) - the uninstall procedure, moved out of the archive and able to restore originals from the base commit when the archive is gone.
 - replace: `.claude/skills/threadwise-update/SKILL.md` v1, `.claude/skills/threadwise-uninstall/SKILL.md` v1 (new, Claude Code) and `.clinerules/workflows/threadwise-update.md` v1, `.clinerules/workflows/threadwise-uninstall.md` v1 (new, Cline).
-- replace: `memory-bank/README.md` v4 - startup reads named once, in the AGENTS.md block; `threadwise/` ownership, the update release source, the two new commands, and reading the archive's README and file list during an update.
+- replace: `memory-bank/README.md` v5 - startup reads named once, in the AGENTS.md block; `threadwise/` ownership, the update release source, the two new commands, and reading the archive's README and file list during an update; `local/` keeps history review state between runs.
 - replace: `.clinerules/threadwise.md` v3 - startup defers to `AGENTS.md`; routes the two new commands.
-- replace: `memory-bank/history-review.md` v3 - skips the archive review when the archive was deleted.
+- replace: `memory-bank/history-review.md` v4 - skips the archive review when the archive was deleted; names its state files (a coverage record and a per-session inventory) and keeps them after a run; resumes an interrupted run and records a tip, after which an optional catch-up run starts; keeps state in the main checkout when run from a linked worktree.
+- replace: `.claude/skills/review-history/SKILL.md` v2, `.clinerules/workflows/review-history.md` v2 - restrict writes to shared memory, allowing history review's ignored local state.
 - suggest: in `memory-bank/INDEX.md`, replace the opening sentence that lists the startup reads with the new template's first paragraph, which defers to `AGENTS.md`.
 - suggest: in `memory-bank/INDEX.md`, add the template's `threadwise-update` and `threadwise-uninstall` lines to On-demand procedures, and replace the closing "Not startup material" line with the template's, which adds `memory-bank/threadwise/` and allows for a deleted archive.
 
