@@ -1,7 +1,7 @@
 # Getting started with Threadwise
 
-Version: 3
-Updated: 2026-12-10
+Version: 4
+Updated: 2026-12-12
 
 A few minutes' read for a person deciding whether to adopt Threadwise in an existing repository, and how. Your coding agent does the detailed work; this page tells you what to say and what to expect. For the ideas behind it, read [the method](method.md).
 
@@ -15,7 +15,7 @@ Threadwise is likely to help when one or more of these is true:
 
 It is probably not worth it for a short-lived repository, or if your agents already start from a small, current set of instructions and rarely repeat mistakes. Threadwise does not track tasks or manage delivery; your existing workflow keeps that.
 
-Today it supports Claude Code, Cline, and Grok Build, the desktop app formerly called Cursor (renamed on 2026-11-30; it still keeps its settings in `.cursor/`). Grok Build support is new and not yet verified in real sessions. Its separate terminal tool, `grok`, is not specifically supported, although it reads `AGENTS.md`. It is early and changing quickly.
+Threadwise supports Claude Code, Cline, and Grok Build (formerly Cursor).
 
 ## Adopt it
 
@@ -29,7 +29,7 @@ Today it supports Claude Code, Cline, and Grok Build, the desktop app formerly c
    - moves your existing agent memory setup, such as the old `memory-bank/` and memory-related `CLAUDE.md`, `.clinerules`, `.claude/`, and `.cursor/` items, unchanged into `threadwise-pre-start-archive/`. Unrelated configuration, such as hooks, permissions, and other skills and rules, stays live;
    - creates a clean `memory-bank/`, a shared `AGENTS.md` entry point, and thin adapters for the agents you use;
    - drafts short reference files only from facts in your current code and documents, and asks you to confirm them;
-   - leaves your global and personal agent settings alone, including Grok Build User Rules and Team Rules, which live in the app rather than the repository.
+   - leaves your global, personal, and team agent settings alone.
 5. **Review the diff and commit on the branch.** Nothing is ever committed for you. Committing now keeps the next steps in a separate diff and gives you a rollback point.
    The agent also offers to merge adoption back into the branch you started from, naming it explicitly. You can do that now or keep the branch/worktree while you look around. A merge needs your approval; worktree cleanup and pushing are separate decisions.
 6. **Start a fresh session.** The adoption session still holds your old memory instructions. Ask the new session what it read at startup; it should name a small set of files, not your whole memory.

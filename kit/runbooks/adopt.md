@@ -1,7 +1,7 @@
 # Runbook: adopt Threadwise
 
-Version: 4
-Updated: 2026-12-10
+Version: 5
+Updated: 2026-12-12
 
 For the coding agent. The person invoked this with `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. Work from the repository root. Inventory, send one notice, wait for "ok", then execute and verify. At completion, ask about kit deletion, then offer merge-back separately, and end with the next-step message, as described below. The human guide is `docs/getting-started.md` in the Threadwise repository; do not send the person there for steps this runbook owns.
 
@@ -47,7 +47,7 @@ Example: a repository that used Claude Code and Cline with a Cline Memory Bank, 
       threadwise-uninstall.md
   .cursor/                          only when Grok Build (formerly Cursor) is in use
     mcp.json                        unchanged (unrelated configuration stays live)
-    rules/threadwise.mdc            Threadwise adapter rule
+    rules/threadwise.mdc            Threadwise project-authority rule (AGENTS.md loads natively)
     skills/
       note-learning/SKILL.md        Threadwise adapter (likewise review-history, reconcile-memory,
                                     threadwise-update, threadwise-uninstall)
@@ -126,7 +126,7 @@ Stop and ask a separate question, before the notice, about anything you cannot c
 Send one notice, concise and in plain language, in this order:
 
 1. **What this does**, in one or two sentences: Threadwise gives every coding agent here the same short startup files, and keeps lessons from expensive mistakes only when a person approves them.
-2. **Changes**, by exact path: the branch suggestion and source branch, archive moves and copies, removed memory instructions (quoted), items kept unchanged, files to create, adapters per agent, pre-existing uncommitted changes that adoption leaves alone, and what is not touched. Say kit deletion will be offered after verification. Not touched: global Cline rules, which `.clinerules/threadwise.md` overrides for this repository only; Grok Build User Rules, which `.cursor/rules/threadwise.mdc` overrides for this repository only, and Team Rules, which outrank project rules and which the person raises with their admin if they conflict; personal Claude Code memory (`~/.claude/CLAUDE.md`, `CLAUDE.local.md`), which is not overridden, so the person adjusts any conflicting memory instruction there.
+2. **Changes**, by exact path: the branch suggestion and source branch, archive moves and copies, removed memory instructions (quoted), items kept unchanged, files to create, adapters per agent, pre-existing uncommitted changes that adoption leaves alone, and what is not touched. Say kit deletion will be offered after verification. Not touched: global Cline rules, which `.clinerules/threadwise.md` overrides for this repository only; Grok Build User Rules and Team Rules, which remain unchanged (Grok Build loads `AGENTS.md` natively; `.cursor/rules/threadwise.mdc` adopts Threadwise at Project Rules scope, replacing only conflicting memory instructions in User Rules for this repository, below Team Rules, with conflicts raised to the person's admin); personal Claude Code memory (`~/.claude/CLAUDE.md`, `CLAUDE.local.md`), which is not overridden, so the person adjusts any conflicting memory instruction there.
 3. **Settings**, each a short line with its default, all editable later:
    - Lesson approval: who approves each lesson before it is kept. Default: the developer working with the agent; committed changes still follow normal review.
    - Current focus: a sentence or two every agent reads at startup. Default: none recorded.
