@@ -9,7 +9,7 @@ Read by the [update runbook](runbooks/update.md). One section per release, newes
 - replace: `.clinerules/workflows/note-learning.md` v2, `.clinerules/workflows/review-history.md` v3, `.clinerules/workflows/reconcile-memory.md` v2, `.clinerules/workflows/threadwise-update.md` v2, `.clinerules/workflows/threadwise-uninstall.md` v2 - pointer only, as above.
 - replace: `memory-bank/capture.md` v3, `memory-bank/reconciliation.md` v3 - name the Grok Build route.
 - replace: `memory-bank/history-review.md` v5 - names the Grok Build route and its candidate history stores, with read-only handling of `state.vscdb`.
-- replace: `memory-bank/threadwise/update.md` v2 - its write bounds include Threadwise adapter files under `.cursor/rules/` and `.cursor/skills/`. Shown as its own diff; takes effect from the next update.
+- replace: `memory-bank/threadwise/update.md` v3 - its write bounds include Threadwise adapter files under `.cursor/rules/` and `.cursor/skills/`, and it adds a separately consented, optional GitHub star flow after a verified upgrade, using an existing authenticated CLI or MCP connection only, with already-starred checks and a manual-link fallback. Shown as its own diff and approved separately; new permissions take effect on the next update, not the one installing them. The update runbook offers only the manual link when the optional-star procedure was not installed at invocation. No invitation after initial adoption, failed or no-op updates, or unknown starting versions; no account or preference data is recorded.
 - replace: `memory-bank/threadwise/uninstall.md` v2 - removes Threadwise adapters under `.cursor/` and restores `.mdc.archived` originals.
 
 ## v0.2.0 | 2026-12-10
