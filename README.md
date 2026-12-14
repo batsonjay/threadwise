@@ -1,7 +1,7 @@
 # Threadwise
 
-Version: 4
-Updated: 2026-12-10
+Version: 5
+Updated: 2026-12-14
 
 Shared context and learned guidance for coding agents.
 
@@ -21,11 +21,13 @@ The project lives at [github.com/batsonjay/threadwise](https://github.com/batson
 
 ## Start here
 
+**[Choose a Threadwise kit version](https://github.com/batsonjay/threadwise/tags).** Click **Downloads** beside the version you want, then choose `threadwise-kit-vX.Y.Z.zip`, not **Source code (zip)**.
+
 Is your team using several coding agents, with memory that keeps growing and agents that repeat the same mistakes? Read [Getting started](docs/getting-started.md): who Threadwise is for, and how to adopt it in a few steps.
 
 - [The method](docs/method.md): what Threadwise is and how the learning lifecycle works.
 - [Synthetic walkthroughs](examples/README.md) of adoption, history review, and curation.
-- [`kit/`](kit/README.md): the folder shipped as `threadwise-kit/`, with agent runbooks and templates. Maintainers release it with the [release procedure](docs/release.md).
+- [Kit source (for contributors)](kit/README.md): the runbooks and templates packaged in the kit ZIP. Maintainers release it with the [release procedure](docs/release.md).
 
 ## License
 

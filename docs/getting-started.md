@@ -1,7 +1,7 @@
 # Getting started with Threadwise
 
-Version: 4
-Updated: 2026-12-12
+Version: 5
+Updated: 2026-12-14
 
 A few minutes' read for a person deciding whether to adopt Threadwise in an existing repository, and how. Your coding agent does the detailed work; this page tells you what to say and what to expect. For the ideas behind it, read [the method](method.md).
 
@@ -20,7 +20,9 @@ Threadwise supports Claude Code, Cline, and Grok Build (formerly Cursor).
 ## Adopt it
 
 1. **Work on a branch,** for example `git switch -c adopt-threadwise`, optionally in a separate worktree. Note which branch you started from; that is the eventual merge target, not necessarily `main`. Committing other work first keeps the adoption diff easy to review; the agent only insists when your uncommitted changes touch agent or memory files.
-2. **Get the kit.** Download `threadwise-kit-vX.Y.Z.zip` for the newest version on the [releases page](https://github.com/batsonjay/threadwise/releases), or run `gh release download vX.Y.Z --repo batsonjay/threadwise -p 'threadwise-kit-*.zip'`. Early versions are pre-releases, so name the version. Unzip it at your repository root, which creates `threadwise-kit/`. The folder ignores itself in Git; after verification the agent asks whether to delete it and the zip. Everything the agent needs is inside your repository, so no access outside it is required.
+2. **Get the kit.** Open the [version list](https://github.com/batsonjay/threadwise/tags) and click **Downloads** beside the version you want. On its release page, scroll below the release notes, expand **Assets** if needed, and choose `threadwise-kit-vX.Y.Z.zip`, not **Source code (zip)**. Or run `gh release download vX.Y.Z --repo batsonjay/threadwise -p 'threadwise-kit-*.zip'`. Early versions are pre-releases, so name the version.
+
+   If your browser already unzipped the download, move the entire `threadwise-kit/` folder from Downloads to your repository root. Otherwise, unzip the ZIP at the repository root. Either way, check that `threadwise-kit/runbooks/adopt.md` exists at that exact path relative to your repository root. Moving the whole folder preserves its hidden `.gitignore`, which keeps the kit out of Git. After verification the agent asks whether to delete the folder and, if present at the repository root, the ZIP. Everything the agent needs is inside your repository, so no access outside it is required.
 3. **Start a fresh agent session at the repository root and say:**
 
    > `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`
@@ -63,6 +65,6 @@ The agent checks each pending finding against current sources, merges duplicates
 - After an expensive wrong turn or correction, say `note-learning`. It assesses only the current session.
 - When pending findings accumulate or a note looks stale, run `reconcile-memory` again.
 - `memory-bank/activeContext.md` holds a short current focus. Update it when your focus changes, not after every task.
-- To update to a newer Threadwise, say `threadwise-update` (or `threadwise-update vX.Y.Z`). The agent downloads that release's kit from GitHub into your repository, shows one notice of what changes, and keeps your local edits. You can skip releases. In the rare case that a release cannot be skipped, the agent stops, names it, and asks you to update to it first, commit, and run the update again. Without network access, download and unzip the kit yourself and say `Update Threadwise using threadwise-kit/runbooks/update.md`. An installation without `memory-bank/threadwise/update.md` comes from an older kit and has no `threadwise-update` yet; use the unzip phrase once.
+- To update to a newer Threadwise, say `threadwise-update` (or `threadwise-update vX.Y.Z`). The agent downloads that release's kit from GitHub into your repository, shows one notice of what changes, and keeps your local edits. You can skip releases. In the rare case that a release cannot be skipped, the agent stops, names it, and asks you to update to it first, commit, and run the update again. If your agent cannot download the kit, follow **Get the kit** above to place the extracted folder at your repository root. Check that `threadwise-kit/runbooks/update.md` exists there, then say `Update Threadwise using threadwise-kit/runbooks/update.md`. Use this manual path once if your installation does not yet have `memory-bank/threadwise/update.md`.
 
 Agents never stage, commit, or push because of a Threadwise command. Your review practice stays as it is; Threadwise adds no reviewer.
