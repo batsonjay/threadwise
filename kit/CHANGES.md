@@ -2,7 +2,7 @@
 
 Read by the [update runbook](runbooks/update.md). One section per release, newest first; a release without kit changes has an empty section. Each entry has one tag: `replace` (a protocol or adapter template changed or is new), `suggest` (an edit to a project-owned file, for the person to approve), `migrate` (a check-then-apply step written against the end state), or `stop` (this release cannot be leapt over). Paths are installed paths from the repository root, in backticks. Records (`memory-bank/threadwise/install.md` and `threadwise-pre-start-archive/README.md`) change only through `migrate`.
 
-## Unreleased
+## v1.0.0 | 2026-12-16
 
 - replace: `.clinerules/threadwise.md` v4 - link to the shared command routing table instead of listing the commands; retain the repository-specific override of conflicting Cline memory defaults.
 - suggest: in `memory-bank/INDEX.md`, use the latest template's link to the shared command routing table in On-demand procedures in place of any of the five stock command entries. Preserve project-specific routes and caveats. This supersedes v0.2.0's suggestion to add the `threadwise-update` and `threadwise-uninstall` entries, but not its separate change to the closing "Not startup material" line.
