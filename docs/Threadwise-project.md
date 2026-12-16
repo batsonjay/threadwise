@@ -1,7 +1,7 @@
 # Threadwise: product direction and implementation plan
 
-Version: 10
-Updated: 2026-12-12
+Version: 13
+Updated: 2026-12-16
 
 ## Purpose of this document
 
@@ -36,7 +36,7 @@ The intended outcome is less repeated explanation and fewer repeated expensive m
 
 ## Intended users and community
 
-Threadwise's iniital release is targeted to serve individual developers and small-to-mid-sized teams, including teams of several dozen developers. VS Code + Cline and Claude Code are the starting agents to support, not a permanent limit on the audience.
+Threadwise's initial release is targeted to serve individual developers and small-to-mid-sized teams, including teams of several dozen developers. VS Code + Cline, Claude Code, and Grok Build (formerly Cursor) are the starting agents to support, not a permanent limit on the audience.
 
 Users want repository-owned context and practical learning to survive agent sessions, developer handoffs, and tool changes. The product should work for teams without imposing pull requests, extra reviewers, or enterprise infrastructure on every installation. Projects retain their existing authority and collaboration practices.
 
@@ -111,10 +111,12 @@ Historical review is recommended after adoption but optional, not a prerequisite
 
 The initial system uses this division of files. Inspect the receiving checkout to establish what is actually present. These names provide a working reference, not a decision that every future release must preserve them unchanged.
 
+Each supported agent reaches the shared entry point differently. Claude Code imports the marked block through `CLAUDE.md`. Cline inlines it as Workspace AGENTS.md, and `.clinerules/threadwise.md` overrides conflicting global memory defaults. Grok Build loads `AGENTS.md` natively; `.cursor/rules/threadwise.mdc` declares Threadwise's project-level authority rather than enabling startup discovery. In all three, skills and workflows are thin routes to the shared procedures.
+
 | Location | Responsibility |
 |---|---|
 | `AGENTS.md` | Shared entry point |
-| `CLAUDE.md`, local Cline overlay | Thin agent-specific startup routing |
+| `CLAUDE.md`, `.clinerules/threadwise.md`, `.cursor/rules/threadwise.mdc` | Thin agent-specific routing |
 | `memory-bank/README.md` | Reading, writing, maintenance, and authority contract |
 | `memory-bank/INDEX.md` | Selective references and lesson triggers |
 | `memory-bank/activeContext.md` | Short current orientation |
@@ -152,7 +154,7 @@ Designate the exact downstream template files in `LICENSE-EXCEPTION` before invi
 
 ### Completion boundary
 
-A developer must be able to understand the method, adopt it in a new or existing repository, start either supported agent, capture and curate approved learning, retrieve relevant guidance in a later session, and maintain or remove the setup without losing useful project knowledge. Existing team review policies remain intact; no extra reviewer is universally required.
+A developer must be able to understand the method, adopt it in a new or existing repository, start any supported agent, capture and curate approved learning, retrieve relevant guidance in a later session, and maintain or remove the setup without losing useful project knowledge. Existing team review policies remain intact; no extra reviewer is universally required.
 
 The first increment excludes a CLI, package-manager distribution, transcript import or export, background collection, asynchronous review machinery, databases, and hosted infrastructure. Human-invoked `review-history`, which reads only person-confirmed local sources and writes only approved pending findings, is in scope; it copies no transcripts into the repository. Plain files remain the implementation medium. Do not introduce infrastructure or dependencies merely because other products called "AI memory" use them.
 
@@ -179,58 +181,116 @@ Examples and maintainer checks must use clearly labeled synthetic or sanitized m
 
 Use a separate agent thread for each remaining phase by default. This keeps the scope and verification evidence manageable. A phase may span threads if needed; do not combine unrelated phases merely to exhaust a session. The checklist below is the plan owner, not a completion diary in working context.
 
-- [X] Phase 1: Establish product direction and implementation boundaries.
-  - Record the audience, template-first product, filesystem, learning-review boundary, and implementation sequence in this document and concise owning references.
-  - Keep the existing license and distinguish the development scaffold from distributed templates. Template designation occurs when the actual files exist in Phase 2.
-  - Completion: approved direction is discoverable without duplicating the founding brief across startup documents.
-- [X] Phase 2: Build portable templates and complete adoption runbooks.
-  - Create neutral shared protocol and context templates plus thin Cline and Claude Code adapters. Preserve selective startup, specific approval, pending/guidance separation, provenance, and revision/retirement.
-  - Write greenfield and brownfield runbooks covering exploration and complete adoption, existing-document discovery, reviewed additive edits, ownership, repeat runs, manual updates, and removal. Support individual and team authority without mandatory extra review machinery.
-  - Define exact proposed downstream changes. Stop on unresolved collisions or instruction conflicts rather than overwriting them. Do not invent project facts, import personal rules, or change global agent settings.
-  - Add a clearly labeled example and designate actual downstream files in `LICENSE-EXCEPTION` before directing users to copy them.
-  - Completion: every adoption step and affected file is explicit; project knowledge remains readable independently of Threadwise.
-  - Implemented (since restructured by Phase 2b): `templates/core/` (protocol and `AGENTS.md` marked block), `templates/project/` (project-owned starters with `{{...}}` placeholders, approval authority and note budget in `projectRules.md`), `templates/adapters/claude-code/` and `templates/adapters/cline/`, all mapped in `templates/README.md`. Runbooks: `docs/method.md`, `docs/adoption.md`, `docs/maintenance.md`. Synthetic example: `examples/brownfield-walkthrough.md`. All 20 template files are designated in `LICENSE-EXCEPTION`; the README routes to them.
-  - Decisions: protocol files carry a `Threadwise template ... vN` line for manual update comparison; `AGENTS.md`/`CLAUDE.md` use `threadwise:start`/`threadwise:end` markers so insertion, repeat runs, updates, and removal touch only that block. The founder-specific numeric note budget became a per-project `projectRules.md` setting with the reference values as defaults.
-  - Verification: a throwaway script confirmed downstream links resolve in a virtual adopted tree, no em-/en-dashes, placeholders only in project starters, and exact designation parity. The only flagged link is the illustrative `notes/<topic>.md` trigger format in inline code. No fixture adoption or agent sessions yet.
-  - Carryover to Phase 3: decide whether Phase 3 checks should treat inline-code example links as exempt; verify "already a Threadwise copy" detection for project-owned files, which lack a template marker after filling (currently judged by presence at the expected path plus a person's review).
-- [X] Phase 2b: Restructure for kit-based adoption and history seeding.
-  - Problem: adopters had no way to get runbooks and templates into reach of their agent. Reading a clone outside the workspace prompts or is blocked by managed settings; a clone inside it exposes Threadwise's live-named development and template files (`CLAUDE.md`, `.claude/skills/`) to agent auto-loading. Runbooks mixed human and agent audiences, and generic destinations (`docs/history/`) could collide with project folders.
-  - Implemented: `kit/` shipped as a self-ignoring `threadwise-kit/` release zip built with `git archive` ([release procedure](release.md), invoked as `cut release vX.Y.Z`; tags only, `0.x` pre-releases; checks in `evaluation/check-kit.py`); templates renamed inert (`.tmpl`, `dot-` segments). Human guide `docs/getting-started.md`; agent runbooks `kit/runbooks/adopt.md` and `update.md` replace `docs/adoption.md` and `docs/maintenance.md`. Adoption archives the whole old `memory-bank/` and memory-related agent files into `threadwise-pre-start-archive/originals/` under inert names, leaves unrelated `.claude/` and `.clinerules` items live, installs a clean `memory-bank/`, and drafts references only from current sources. A committed install manifest and `threadwise-uninstall-README.md` in the archive give a kit-free uninstall that moves Threadwise-era content to `threadwise-uninstall-archive/<date>/` first. New `review-history` command (core procedure plus both adapters): person-confirmed local sources, capture's criteria, per-finding approval, one-time archive review recorded in the archive README; reconciliation no longer reads histories. `LICENSE-EXCEPTION` designates the 26 kit templates.
-  - Decisions: adopters use Threadwise command names; a clash is asked about at adoption with a strong recommendation to archive the existing item. Personal and Git-ignored agent files are never touched. The kit is deleted at the end of adoption as part of the single "ok".
-  - Verification: link, dash, placeholder, inert-name, and designation-parity checks over `kit/` and docs; a scratch `git archive` build confirmed layout, `VERSION`, and self-ignoring `.gitignore`. No fixture adoption or agent sessions yet.
-  - Carryover: verify agent history locations and formats for both tools (Phase 4); confirm whether Cline loads nested `.clinerules` or skills from subdirectories; Threadwise's own repository no longer has live-named templates, but its development scaffold is unchanged.
-- [ ] Phase 2c: Make installations updatable across releases (target v0.2.0).
-  - Problem: the install manifest and uninstall procedure lived in `threadwise-pre-start-archive/`, which adopters may delete; updates required a hand-unzipped kit and could not see local edits or carry changes to project-owned starters; nothing enforced marker bumps.
-  - Implemented: `memory-bank/threadwise/` holds the install record (`install.md`: data with a `Threadwise record` format line, never replaced, changed only through `migrate`), the installed `threadwise-update` procedure (`update.md`: fixed GitHub release source, a write allowlist, no kit commands run, zip entries checked before extraction, its own changes approved separately; downloaded runbooks may only narrow these bounds), and `uninstall.md` (restores from the archive, the recorded base commit, or the archive's Git history). `threadwise-update` and `threadwise-uninstall` adapters for both agents. The archive holds only `README.md` and `originals/`, is created only when something is archived, and is a record an update replaces only through `migrate` and never creates. `kit/CHANGES.md` entries are tagged `replace`, `suggest`, `migrate`, or `stop`; `kit/runbooks/update.md` leaps over releases, picks each file's comparison base by its marker, rebuilds a lost record, and refuses at a `stop` (update to it first, commit, run again). This release has no `stop`: its migrations check the current state first, so a later kit can still leap from v0.1.x. Adoption fills the record only after the old `memory-bank/` has moved. Rule in `projectRules.md` under Kit changes. `evaluation/check-kit.py` requires a reachable release tag; since that tag, a changed template must bump its marker and have a CHANGES.md entry naming its installed path in backticks with a fitting tag (`replace` for marked templates, `suggest` or `migrate` for starters, `migrate` for records and removed templates).
-  - Dogfood: this repository is an installation like any other, with one difference stated in `AGENTS.md` and its install record: installed copies track `kit/templates/` at the current commit, so between releases they are ahead of every release. It carries every core and adapter template's installed copy and a factual install record (kit version `unreleased`, nothing archived). The checker derives its list of installed copies from the templates, and checks the record's Created list against them. `docs/release.md` appends an Updates row to that record in each release commit.
-  - Verification: `check-kit.py` passes; negative probes confirmed each check fails as intended. No fixture update or agent session yet.
-  - Carryover: exercise updates from v0.1.0 and v0.1.1 to the next release, an install with a deleted archive through uninstall, and a lost record, in Phase 3 fixtures; cut the release after review.
-- [ ] Phase 2d: Add Grok Build (formerly Cursor) as a third agent (branch `grok-build-support`).
-  - Problem: Cursor, renamed Grok Build on 2026-11-30 and still configured through `.cursor/`, had no adapter. It loads `AGENTS.md` natively, but references to other shared files are tool-read pointers rather than automatic imports like `CLAUDE.md`'s `@AGENTS.md`. The adapter must declare Threadwise's project-level authority without duplicating shared procedures.
-  - Implemented: `kit/templates/adapters/grok-build/` installs `.cursor/rules/threadwise.mdc` (always applied; declares Threadwise at Project Rules scope, not startup discovery) and five `.cursor/skills/<command>/SKILL.md` pointers. Every command adapter, in all three groups, is one "Follow [procedure]" line; skills have no independent authority or additional permissions. Every Threadwise skill is `disable-model-invocation: true`, since Grok Build also loads `.claude/skills/`. `check-kit.py` enforces one pointer per command per group, aimed at the shared procedure. Adoption inventories `.cursorrules`, `.cursor/rules/`, and `.cursor/skills/`, archives `.mdc` files as `.mdc.archived`, and leaves User and Team Rules alone; update and uninstall bounds include `.cursor/`; history review lists candidate Grok Build stores. Existing installations add Grok Build through adopt.md's "Add an adapter" repeat run. No `stop`.
-  - Verification (branch `grok-build-support`, 2026-12-12): `check-kit.py` passes. The human reported three precedence probes on Grok Build 3.33.38 with Grok 4.7; native `AGENTS.md` prevailed over a conflicting User Rule without `.mdc`. Adding `.mdc` preserved the expected marker but added commentary, so precedence succeeded and exact-output compliance failed. The [verification record](../evaluation/grok-build-verification.md) owns the protocol, evidence limits, and remaining gaps; this was not full Threadwise integration verification.
-  - Carryover: in a real Threadwise-enabled Grok Build session, confirm the installed rule loads, bounded startup and linked-procedure reading work, the five skills appear under `/` and are not auto-invoked, how a skill name present in both `.cursor/skills/` and `.claude/skills/` is resolved, and the history locations, with the app version and model. Team Rule conflicts and the installed authority wording remain untested. The `grok` terminal tool is out of scope. The install-record template's `{{Claude Code, Cline}}` example is unchanged, to avoid a format migration.
-- [ ] Phase 3: Verify adoption and installation safety.
-  - Use disposable, synthetic repository fixtures for empty projects, existing agent instructions and memory, conflicting paths and name clashes, repeated adoption, customized content, updates, and uninstall. Include a standard Memory Bank driven by Cline (with both directory and single-file `.clinerules`), one driven by `CLAUDE.md`, and one driven by both, plus a `.claude/` with unrelated settings, hooks, and skills. Confirm archive, keep-live, and instruction-removal handling in `kit/runbooks/adopt.md`, and that uninstall restores originals byte-for-byte.
-  - Check preservation of unrelated content, local scratch exclusion, valid links and routes, clean template placeholders, and separation of examples from installed guidance. No writes outside the selected fixture or to global agent settings are permitted.
-  - Add small repeatable checks where useful, selecting tooling explicitly rather than assuming a stack or adding an installer. This verifies the manual runbooks, not a nonexistent installation command.
-  - Completion: documented adoption, update, and removal preserve project-owned content across the stated scenarios.
-- [ ] Phase 4: Verify cross-agent behavior and the learning lifecycle.
-  - Exercise both Cline-to-Claude and Claude-to-Cline handoffs in fresh sessions, and a handoff to and from Grok Build, recording relevant tool versions and configuration. Verify that a repository `.clinerules/threadwise.md` actually overrides a global Cline Memory Bank rule; adoption currently assumes it does. For Claude Code, observe how a conflicting memory instruction in personal memory (`~/.claude/CLAUDE.md` or `CLAUDE.local.md`) interacts with the repository's instructions, and record whether adoption's advice to adjust it by hand is sufficient. Check bounded startup, relevant retrieval before action, unrelated-task selectivity, and evidence-versus-instruction handling.
-  - Follow a labeled scenario through assessment without writes, rejection or better-home routing, specific approval, pending storage, source-checked curation, trigger/index parity, later retrieval, and revision or retirement when sources change.
-  - Exercise `review-history` against synthetic histories for both agents: source discovery and confirmation, attribution, batching and resumption, no transcript copying, the one-time archive review, and a nothing-found result.
-  - Confirm that pending findings are not guidance and no step implicitly grants code, policy, Git, production, or history-mining permission. Keep automated review out of scope without coupling the lifecycle to an interactive-only future architecture.
-  - Completion: observed behavior and remaining limitations are recorded honestly; repair product guidance or adapters where the supported workflows fail.
-- [ ] Phase 5: Finish adoption readiness.
-  - Walk the public entry path through greenfield and brownfield setup, normal use, team ownership, maintenance, manual updates, and removal. Repair missing explanations and unnecessary friction.
-  - Align the README, runbooks, examples, adapter support statements, and license designations with what actually exists. State early-adoption expectations and known limitations.
-  - Completion: Threadwise has coherent exploration and complete-adoption paths with no undocumented founder-specific prerequisite. Publication and Git operations still require their own authorization.
+Each line of work has its own checkbox. A phase heading is context, not a checkbox. Check a line only when its proof or testing is complete, and leave a line unchecked rather than inferring it from neighboring work.
+
+### Phase 1: Establish product direction and implementation boundaries
+
+- [X] Record the audience, template-first product, filesystem, learning-review boundary, and implementation sequence in this document and concise owning references.
+- [X] Keep the existing license and distinguish the development scaffold from distributed templates. Template designation occurs when the actual files exist.
+- [X] Approved direction is discoverable without duplicating the founding brief across startup documents.
+### Phase 2: Build portable templates and complete adoption runbooks
+
+- [X] Create neutral shared protocol and context templates plus thin Cline and Claude Code adapters. Preserve selective startup, specific approval, pending/guidance separation, provenance, and revision/retirement.
+- [X] Write greenfield and brownfield runbooks covering exploration and complete adoption, existing-document discovery, reviewed additive edits, ownership, repeat runs, manual updates, and removal. Support individual and team authority without mandatory extra review machinery.
+- [X] Define exact proposed downstream changes. Stop on unresolved collisions or instruction conflicts rather than overwriting them. Do not invent project facts, import personal rules, or change global agent settings.
+- [X] Add a clearly labeled example and designate actual downstream files in `LICENSE-EXCEPTION` before directing users to copy them.
+- [X] Every adoption step and affected file is explicit; project knowledge remains readable independently of Threadwise.
+- [X] Protocol files carry a `Threadwise template ... vN` line, and `AGENTS.md` and `CLAUDE.md` use `threadwise:start` and `threadwise:end` markers. The note budget is a per-project `projectRules.md` setting.
+- [X] `check-kit.py` strips inline code before checking links, so the illustrative `notes/<topic>.md` trigger is exempt.
+- [X] Repeat runs detect an installation by `memory-bank/threadwise/install.md`, `threadwise-pre-start-archive/`, or a `threadwise:start` marker, and do not refill project-owned files.
+### Phase 2b: Restructure for kit-based adoption and history seeding
+
+Adopters had no way to get runbooks and templates into reach of their agent. A clone outside the workspace prompts or is blocked; a clone inside it exposes live-named template files to auto-loading. Runbooks mixed human and agent audiences, and generic destinations could collide with project folders.
+
+- [X] Ship `kit/` as a self-ignoring `threadwise-kit/` release zip, with inert template names (`.tmpl`, `dot-` segments). The [release procedure](release.md) is `cut release vX.Y.Z`.
+- [X] Replace the mixed runbooks with `docs/getting-started.md`, `kit/runbooks/adopt.md`, and `kit/runbooks/update.md`.
+- [X] Adoption archives the old memory setup under inert names, leaves unrelated agent files live, installs a clean `memory-bank/`, and drafts references only from current sources.
+- [X] Add `review-history`: person-confirmed local sources, capture's criteria, per-finding approval, and a one-time archive review. Reconciliation does not read histories.
+- [X] Designate the kit templates in `LICENSE-EXCEPTION`.
+- [X] A name clash is asked about, with a strong recommendation to archive the existing item. Personal and Git-ignored agent files are never touched.
+- [X] Link, dash, placeholder, inert-name, and designation-parity checks pass, and a scratch `git archive` build confirmed layout, `VERSION`, and the self-ignoring `.gitignore`.
+- [ ] Confirm whether Cline loads nested `.clinerules` or skills from subdirectories.
+### Phase 2c: Make installations updatable across releases
+
+The install record and uninstall procedure originally lived in an archive adopters may delete. Updates required a hand-unzipped kit, could not see local edits, and nothing enforced marker bumps.
+
+- [X] Move the install record, `threadwise-update`, and `threadwise-uninstall` to `memory-bank/threadwise/`. The record is data, never replaced, and changes only through `migrate`.
+- [X] Bound the installed update: fixed GitHub release source, write allowlist, no kit commands run, zip entries checked before extraction, and its own changes approved separately.
+- [X] Uninstall restores from the archive, the recorded base commit, or the archive's Git history.
+- [X] `kit/CHANGES.md` uses `replace`, `suggest`, `migrate`, and `stop`. The update leaps releases, rebuilds a lost record, and refuses at a `stop`.
+- [X] `check-kit.py` requires a marker bump and a fitting CHANGES.md entry for every template changed since the last release tag. Negative probes confirmed each check fails as intended.
+- [X] This repository carries every core and adapter template's installed copy. Its copies track `kit/templates/` at the current commit, so between releases they are ahead of every release.
+- [X] Cut the v0.2.0 release.
+### Phase 2d: Add Grok Build (formerly Cursor) as a third agent
+
+Cursor was renamed Grok Build on 2026-11-30 and is still configured through `.cursor/`. It loads `AGENTS.md` natively, but references to other shared files are tool-read pointers rather than automatic imports. The `grok` terminal tool is out of scope.
+
+- [X] Install `.cursor/rules/threadwise.mdc`, which declares Threadwise at Project Rules scope rather than enabling startup discovery, and five `.cursor/skills/<command>/SKILL.md` pointers.
+- [X] Every command adapter is one "Follow [procedure]" line, and every Threadwise skill is `disable-model-invocation: true`. `check-kit.py` enforces one pointer per command per group.
+- [X] Adoption inventories `.cursorrules`, `.cursor/rules/`, and `.cursor/skills/`, archives `.mdc` files as `.mdc.archived`, and leaves User and Team Rules alone. Update and uninstall bounds include `.cursor/`.
+- [X] Precedence probes on Grok Build 3.33.38 with Grok 4.7: native `AGENTS.md` prevailed over a conflicting User Rule without `.mdc`. Adding `.mdc` preserved the expected marker but added commentary, so exact-output compliance failed. The [verification record](../evaluation/grok-build-verification.md) owns the evidence limits.
+- [ ] In a real Threadwise-enabled Grok Build session, confirm the installed rule loads, with the app version and model.
+- [ ] Confirm bounded startup and linked-procedure reading.
+- [ ] Confirm the five skills appear under `/` and are not auto-invoked.
+- [ ] Confirm how a skill name present in both `.cursor/skills/` and `.claude/skills/` is resolved.
+- [ ] Confirm Grok Build history locations.
+- [ ] Test a Team Rule conflict and the installed authority wording.
+### Phase 3: Verify adoption and installation safety
+
+This verifies the runbooks, not an installer. `check-kit.py` already covers links, placeholders, inert names, license designation, adapter pointers, and dogfood copies. A real adoption counts only where an install record or an inspected result supports the claim. Do not name private repositories here. No test may write outside its fixture or to global agent settings.
+
+- [X] Greenfield adoption, kit v1.0.0, in a disposable non-Git folder: nothing archived, Claude Code and Cline installed, and reference starters omitted because nothing stated those facts. The kit was still present, and the folder was not kept as durable proof.
+- [X] Directory `.clinerules`, kit v0.2.0 on 2026-12-16: unrelated rules stayed live, one memory sentence was removed from a kept rule, and the old bank was archived. The record also notes approved departures, including generated Cline workflows.
+- [X] Directory `.clinerules`, v0.1.1 overlay of a pre-release layout on 2026-12-09: the memory rule was archived and unrelated rules stayed. Its record says archive-based uninstall covers only the archived paths.
+- [X] Unrelated `.claude/` skills stayed live in the v0.2.0 adoption, and `settings.json` still holds hooks. Its `CLAUDE.md` held only `@AGENTS.md`, so this is not memory driven independently by both tools.
+- [X] A generated adapter destination in that same adoption: Cline workflows come from the project's sync command, not the kit templates. The person walked the agent through it and then changed the runbook, so this is the rule's origin, not an independent rerun.
+- [X] Name clash, accepted path: existing command files were archived and replaced.
+- [X] One recorded update from v0.1.1 to an unreleased kit on 2026-12-09. Commit `4d7b9d6` is the product response to update trouble, not a fixture result.
+- [ ] Single-file `.clinerules`, including recreation of the directory and `carried-over.md`.
+- [ ] A `CLAUDE.md` that was the whole memory store. A completed adoption is remembered, but the file handling and proof are absent.
+- [ ] A pre-adoption `.cursorrules` or `.cursor/` setup: classify, archive, and leave unrelated items live.
+- [ ] Decline a name clash and confirm that adapter file is deferred rather than overwritten.
+- [ ] Repeat adoption and "add an adapter" without re-archiving or refilling the existing setup.
+- [ ] Update an installation that has local edits, and confirm those edits are carried forward or explicitly kept.
+- [ ] Uninstall and restore from the archive.
+- [ ] Uninstall and restore from the recorded base commit.
+- [ ] Uninstall and restore from Git history after the archive was deleted.
+- [ ] Update a real v0.1.0 installation to a later release.
+- [ ] Rebuild a lost install record through an update.
+### Phase 4: Verify cross-agent behavior and the learning lifecycle
+
+Record the tool version and configuration with each session. The Grok Build terminal tool (`grok`) remains out of scope. The Grok Build checks listed under Phase 2d stay there.
+
+- [ ] Hand off a repository from Cline to Claude Code in fresh sessions.
+- [ ] Hand off a repository from Claude Code to Cline in fresh sessions.
+- [ ] Hand off a repository to and from Grok Build in fresh sessions.
+- [ ] Verify that `.clinerules/threadwise.md` overrides a global Cline Memory Bank rule. Adoption currently assumes it does.
+- [ ] Observe how a conflicting Claude Code personal-memory instruction interacts with the repository, and record whether adjusting it by hand is sufficient.
+- [ ] Check bounded startup, relevant retrieval before action, unrelated-task selectivity, and evidence-versus-instruction handling.
+- [ ] Follow a labeled scenario through assessment without writes, rejection or better-home routing, specific approval, and pending storage.
+- [ ] Follow that scenario through source-checked curation, trigger and index parity, later retrieval, and revision or retirement when sources change.
+- [ ] Exercise `review-history` against a synthetic Cline history: source confirmation, attribution, batching and resumption, no transcript copying, the one-time archive review, and a nothing-found result.
+- [ ] Exercise `review-history` against a synthetic Claude Code history, with the same checks.
+- [ ] Exercise `review-history` against a synthetic Grok Build history, with the same checks.
+- [ ] Confirm that pending findings are not treated as guidance.
+- [ ] Confirm that no learning step implicitly grants code, policy, Git, production, or history-mining permission.
+- [ ] Record observed limitations honestly, and repair product guidance or adapters where a supported workflow fails.
+### Phase 5: Finish adoption readiness
+
+Publication and Git operations still require their own authorization.
+
+- [ ] Walk the public entry path through greenfield setup, and repair missing explanations.
+- [ ] Walk the public entry path through brownfield setup, and repair missing explanations.
+- [ ] Walk normal use, team ownership, maintenance, manual updates, and removal.
+- [ ] Align the README, runbooks, examples, adapter support statements, and license designations with what actually exists.
+- [ ] State early-adoption expectations and known limitations.
+- [ ] Confirm the exploration and complete-adoption paths have no undocumented founder-specific prerequisite.
 
 ### Thread handoff
 
 At the start of an implementation thread, follow repository startup, read this plan, inspect actual files and unrelated changes, and take the first unchecked phase unless the human directs otherwise. Open only the references needed for that phase. Do not restart product discovery or reinitialize the scaffold.
 
-At a phase boundary, verify deliverables and reread edited files before marking the phase complete here. Add only concise implementation references, verification results, and unresolved carryover under the affected phase. Do not record phase position in `activeContext.md`; this checklist owns it. Change working context only when the human changes the focus, and never create a progress diary. Leave incomplete checkboxes unchecked and describe any blocker rather than inferring completion.
+At a phase boundary, verify deliverables and reread edited files before checking the completed lines here. Add a new checkbox for work discovered during the phase; do not bury it in prose. Do not record phase position in `activeContext.md`; this checklist owns it. Change working context only when the human changes the focus, and never create a progress diary. Leave incomplete checkboxes unchecked and describe any blocker rather than inferring completion.
 
 This plan authorizes neither an experiential note nor private-history review. Do not infer permission for installations, publication, domain registration, Git mutations, or writes to another repository. No technology stack, CLI, or hosted service has been selected.
 
