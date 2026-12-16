@@ -1,7 +1,7 @@
 # Getting started with Threadwise
 
-Version: 5
-Updated: 2026-12-14
+Version: 6
+Updated: 2026-12-16
 
 A few minutes' read for a person deciding whether to adopt Threadwise in an existing repository, and how. Your coding agent does the detailed work; this page tells you what to say and what to expect. For the ideas behind it, read [the method](method.md).
 
@@ -20,7 +20,7 @@ Threadwise supports Claude Code, Cline, and Grok Build (formerly Cursor).
 ## Adopt it
 
 1. **Work on a branch,** for example `git switch -c adopt-threadwise`, optionally in a separate worktree. Note which branch you started from; that is the eventual merge target, not necessarily `main`. Committing other work first keeps the adoption diff easy to review; the agent only insists when your uncommitted changes touch agent or memory files.
-2. **Get the kit.** Open the [version list](https://github.com/batsonjay/threadwise/tags) and click **Downloads** beside the version you want. On its release page, scroll below the release notes, expand **Assets** if needed, and choose `threadwise-kit-vX.Y.Z.zip`, not **Source code (zip)**. Or run `gh release download vX.Y.Z --repo batsonjay/threadwise -p 'threadwise-kit-*.zip'`. Early versions are pre-releases, so name the version.
+2. **Get the kit.** Open the [Releases page](https://github.com/batsonjay/threadwise/releases) and choose the release marked **Latest** if available, or select a specific version. Scroll below the release notes, expand **Assets** if needed, and choose `threadwise-kit-vX.Y.Z.zip`, not **Source code (zip)**. Or run `gh release download vX.Y.Z --repo batsonjay/threadwise -p 'threadwise-kit-*.zip'`, replacing `vX.Y.Z` with the version you want. Once a stable release exists, omit the version to download the release marked Latest.
 
    If your browser already unzipped the download, move the entire `threadwise-kit/` folder from Downloads to your repository root. Otherwise, unzip the ZIP at the repository root. Either way, check that `threadwise-kit/runbooks/adopt.md` exists at that exact path relative to your repository root. Moving the whole folder preserves its hidden `.gitignore`, which keeps the kit out of Git. After verification the agent asks whether to delete the folder and, if present at the repository root, the ZIP. Everything the agent needs is inside your repository, so no access outside it is required.
 3. **Start a fresh agent session at the repository root and say:**

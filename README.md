@@ -1,7 +1,7 @@
 # Threadwise
 
-Version: 5
-Updated: 2026-12-14
+Version: 6
+Updated: 2026-12-16
 
 Shared context and learned guidance for coding agents.
 
@@ -9,19 +9,17 @@ Help the next agent start wiser.
 
 Threadwise helps individual developers and small-to-mid-sized teams carry useful project understanding and experience across coding-agent sessions and tools. Keep context in the repository, give agents selective routes to authoritative guidance, and turn costly experience into approved lessons that change future actions.
 
-The public project is early in adoption, and its implementation and guidance may change quickly as initial deployments inform improvements.
-
 ## Project status
 
-The first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks, starting with Cline, Claude Code, and Grok Build (formerly Cursor). It will cover exploring the method, complete adoption, maintenance, manual updates, and removal without requiring a hosted service or a new delivery workflow.
+Threadwise is a documentation-and-template kit for Cline, Claude Code, and Grok Build (formerly Cursor). It includes greenfield and brownfield adoption runbooks and guidance for maintenance, updates, and removal, without requiring a hosted service or a new delivery workflow.
 
-An adoption kit and agent runbooks now exist. They have not yet been verified against fixture repositories or exercised across both agents, so treat them as a preview. Do not copy this repository's own agent instructions and memory bank into your project; adopt through the kit. The [product direction and implementation plan](docs/Threadwise-project.md) describes the remaining work.
+Threadwise has been adopted in a handful projects, including one complex adoption in an existing repository, so it's ready for release - but, a 1.0.0 release. Do not copy this repository's own agent instructions and memory bank into your project; adopt through the kit. The [product direction and implementation plan](docs/Threadwise-project.md) describes the remaining work.
 
 The project lives at [github.com/batsonjay/threadwise](https://github.com/batsonjay/threadwise). File an [issue](https://github.com/batsonjay/threadwise/issues) or start a [discussion](https://github.com/batsonjay/threadwise/discussions) from there. A pull request requires the [contributor license agreement](docs/contributor-license-agreement.md). See [CONTRIBUTING](CONTRIBUTING.md) before opening one.
 
 ## Start here
 
-**[Choose a Threadwise kit version](https://github.com/batsonjay/threadwise/tags).** Click **Downloads** beside the version you want, then choose `threadwise-kit-vX.Y.Z.zip`, not **Source code (zip)**.
+**[Download the Threadwise kit](https://github.com/batsonjay/threadwise/releases).** Choose the release marked **Latest** if available, or select a specific version. Under **Assets**, choose `threadwise-kit-vX.Y.Z.zip`, not **Source code (zip)**.
 
 Is your team using several coding agents, with memory that keeps growing and agents that repeat the same mistakes? Read [Getting started](docs/getting-started.md): who Threadwise is for, and how to adopt it in a few steps.
 
