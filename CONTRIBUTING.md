@@ -29,6 +29,8 @@ Pull requests can change docs, templates, examples, and adapters. Keep template 
 
 This repository has no application or package. Review the changed files and run `python3 evaluation/check-kit.py` from the repository root to check links, template markers, and kit/license consistency. The checker uses only the Python standard library. Do not add a toolchain in a contribution unless an issue asks for one.
 
+For changes that affect what stays live during brownfield adoption, use the [synthetic brownfield regression](evaluation/brownfield-live-guidance.md) to check the notice and the resulting files in a fresh agent session.
+
 ## Scope to avoid
 
 Do not send changes that add a CLI, hosted service, installer, transcript collector, or automated review runner. Those are outside the current increment. Do not include credentials, private history, or material from another project.
