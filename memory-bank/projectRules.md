@@ -1,7 +1,7 @@
 # Project rules
 
-Version: 4
-Updated: 2026-12-09
+Version: 5
+Updated: 2026-12-22
 
 Shared rules for every coding agent in this repository. Read before implementation, tests, documentation edits, or state-changing commands. Memory lifecycle is owned by [the contract](README.md).
 
@@ -24,7 +24,7 @@ Aim for at most 12 curated topics, with a ceiling of 20, and at most 60 lines pe
 ## Commands and Git
 
 - Do not infer version-control authorization from a memory request. Do not initialize a repository unless asked. Prefix Git commands likely to paginate with `GIT_PAGER=''`.
-- No complex inline scripts or heredocs. Write a file, execute it, and remove temporary artifacts. Do not put quoting-heavy bodies into shell strings.
+- No complex inline shell scripts. This includes heredocs and code passed through `python -c`, `node -e`, or quoted shell strings. Write the script to a file, execute it, and remove it. Keep inline commands to simple file copies and checks.
 - Do not start applications unless requested.
 
 ## Testing and external boundaries
