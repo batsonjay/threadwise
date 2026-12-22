@@ -1,7 +1,7 @@
 # Runbook: adopt Threadwise
 
-Version: 6
-Updated: 2026-12-16
+Version: 7
+Updated: 2026-12-22
 
 For the coding agent. The person invoked this with `Adopt Threadwise using threadwise-kit/runbooks/adopt.md`. Work from the repository root. Inventory, send one notice, wait for "ok", then execute and verify. At completion, ask about kit deletion, then offer merge-back separately, and end with the next-step message, as described below. The human guide is `docs/getting-started.md` in the Threadwise repository; do not send the person there for steps this runbook owns.
 
@@ -16,13 +16,13 @@ For the coding agent. The person invoked this with `Adopt Threadwise using threa
 
 ## Names
 
-Template paths are relative to their group directory (`core/`, `project/`, `adapters/claude-code/`, `adapters/cline/`, `adapters/grok-build/`, `archive/`) and land at the same path from the repository root after removing `.tmpl` and turning a leading `dot-` in any path segment into `.`. Example: `adapters/claude-code/dot-claude/skills/note-learning/SKILL.md.tmpl` installs as `.claude/skills/note-learning/SKILL.md`. Archive templates land in `threadwise-pre-start-archive/`. See [templates/README.md](../templates/README.md).
+Template paths are relative to their group directory (`core/`, `project/`, `adapters/cline/`, `adapters/grok-build/`, `archive/`) and land at the same path from the repository root after removing `.tmpl` and turning a leading `dot-` in any path segment into `.`. Example: `core/dot-claude/skills/note-learning/SKILL.md.tmpl` installs as `.claude/skills/note-learning/SKILL.md`. Archive templates land in `threadwise-pre-start-archive/`. See [templates/README.md](../templates/README.md).
 
 Archived paths use the reverse, so no archived file is loaded by an agent or Git. `<original path>` is stored as `threadwise-pre-start-archive/originals/<inert path>`: each path segment starting with `.` gets `dot-` in place of the dot, files named `AGENTS.md`, `CLAUDE.md`, or `SKILL.md` become `AGENTS.archived.md`, `CLAUDE.archived.md`, or `SKILL.archived.md`, and a file ending in `.mdc` gets `.archived` appended. Examples: `.clinerules/memory-bank.md` -> `originals/dot-clinerules/memory-bank.md`; `CLAUDE.md` -> `originals/CLAUDE.archived.md`; `.cursor/rules/memory.mdc` -> `originals/dot-cursor/rules/memory.mdc.archived`. Record every mapping in the install record, `memory-bank/threadwise/install.md`.
 
 ## Expected result
 
-Example: a repository that used Claude Code and Cline with a Cline Memory Bank, a `CLAUDE.md` holding both memory instructions and project conventions, and a `.claude/settings.json`. Optional reference files appear only when drafted; adapters appear only for agents in use. Paths marked "unchanged" are never touched.
+Example: a repository with Cline and Grok Build, an old memory bank, a `CLAUDE.md` holding both memory instructions and project conventions, and a `.claude/settings.json`. Install the root `AGENTS.md` block, `CLAUDE.md` import, and five shared skills regardless of agents in use, unless a destination is deferred or the project already imports `AGENTS.md`. Only the Cline and Grok Build precedence rules depend on agents in use. Optional reference files appear only when drafted. Paths marked "unchanged" are never touched.
 
 ```text
 <repository root>/
@@ -39,18 +39,9 @@ Example: a repository that used Claude Code and Cline with a Cline Memory Bank, 
   .clinerules/
     threadwise.md                   Threadwise adapter rule
     carried-over.md                 only when a single-file .clinerules had non-memory rules
-    workflows/
-      note-learning.md
-      review-history.md
-      reconcile-memory.md
-      threadwise-update.md
-      threadwise-uninstall.md
   .cursor/                          only when Grok Build (formerly Cursor) is in use
     mcp.json                        unchanged (unrelated configuration stays live)
     rules/threadwise.mdc            Threadwise project-authority rule (AGENTS.md loads natively)
-    skills/
-      note-learning/SKILL.md        Threadwise adapter (likewise review-history, reconcile-memory,
-                                    threadwise-update, threadwise-uninstall)
   memory-bank/                      clean except explicitly approved notes or pending findings
     README.md                       protocol
     capture.md                      protocol
@@ -89,7 +80,7 @@ Never present after adoption: `threadwise-kit/` (if its deletion was approved), 
 
 1. Confirm the extracted `threadwise-kit/` folder is at the repository root and `git status` does not list that folder. This ignore requirement applies only to the folder, not the downloaded ZIP beside it. If the folder is listed, stop: the kit's `.gitignore` is missing.
 2. If `memory-bank/threadwise/install.md` or `threadwise-pre-start-archive/` exists, or `AGENTS.md` contains `threadwise:start`, Threadwise is already installed. Go to [Repeat runs](#repeat-runs).
-3. Record the branch and any uncommitted changes. A downloaded `threadwise-kit-*.zip` at the repository root is expected to be untracked. Do not pause adoption, ask how to handle it, or change Git ignore rules because of it. Leave it in place and ask about deleting it with `threadwise-kit/` after verification in Step 6.7. Stop and ask the person to commit or stash only when uncommitted changes touch paths adoption may archive or edit: `AGENTS.md` or `CLAUDE.md` at any depth, `.claude/`, `.clinerules`, `.cursor/`, `.cursorrules`, `memory-bank/`, or `threadwise-pre-start-archive/`. Other uncommitted changes do not block adoption; list them in the notice as pre-existing and untouched. On the default branch, plan to suggest a new branch (for example `adopt-threadwise`) in the notice.
+3. Record the branch and any uncommitted changes. A downloaded `threadwise-kit-*.zip` at the repository root is expected to be untracked. Do not pause adoption, ask how to handle it, or change Git ignore rules because of it. Leave it in place and ask about deleting it with `threadwise-kit/` after verification in Step 6.7. Stop and ask the person to commit or stash only when uncommitted changes touch paths adoption may archive or edit, including any conflicting command routes found during inventory. Other uncommitted changes do not block adoption; list them in the notice as pre-existing and untouched. On the default branch, plan to suggest a new branch (for example `adopt-threadwise`) in the notice.
 4. Record the kit version from `threadwise-kit/VERSION`, or `unreleased` if absent.
 5. Record the adoption branch, its source branch and starting commit (full SHA; uninstall restores from it if the archive is later deleted), and any adoption and source worktree paths in the install record. If creating the adoption branch here, its source is the current branch. If it was created earlier, use the person's stated base or clear local branch-creation metadata; do not infer the source from the default branch, upstream, or merge-base alone. If uncertain, ask which branch it was forked from.
 
@@ -105,21 +96,21 @@ Map every existing item to one action. Check:
 6. **Other agents' files** (`.github/copilot-instructions.md` and similar): note memory instructions in them. Threadwise has no adapter for these agents; leave them in place unless the person asks to archive them.
 7. **Personal and ignored files:** `CLAUDE.local.md`, `.claude/settings.local.json`, and anything `git check-ignore` reports. Leave untouched and unarchived.
 8. **Owning documents:** README, architecture and design docs, contributing and setup guides, ADRs, product specs. Never moved; routed from the new `INDEX.md`.
-9. **Agents in use:** infer from the files found and confirm in the notice. Install adapters only for Claude Code, Cline, and Grok Build, and only those in use.
+9. **Agents in use:** infer from the files found and confirm in the notice. The shared `.claude/skills/` files and the root `CLAUDE.md` import alone do not establish Claude Code use. Use the confirmed list only to select the Cline and Grok Build precedence rules, not to select shared skills or startup files. Check project command paths that can shadow a shared skill, including `.cline/skills/`, `.clinerules/skills/`, `.clinerules/workflows/`, `.cursor/skills/`, and `.agents/skills/`. Apply the name-clash decision to the conflicting route; do not install a second copy as a fallback. Leave unrelated items in place.
 10. **Affected references:** search live repository files outside the old memory bank for links and paths to retired material and for instructions that still prescribe the old memory workflow, even without a link. Include owning docs and kept agent rules. Check against the planned live content, not just whether the path still exists. Distinguish a link or discovery route that no longer works from a still-live instruction that conflicts with Threadwise.
-11. **Generated adapter destinations:** check whether a planned adapter path is owned by a generator or sync process, even if the file does not exist yet. Look for generated-file headers and repository sync scripts or configuration that name the path or its directory. Flag the destination and evidence in the notice and defer that adapter file; leave the generator and any existing output untouched. Do not run the generator or assume update or uninstall handles its ownership.
+11. **Generated or ignored destinations:** check all planned startup and skill paths for generator or sync ownership, even if the file does not exist. Look for generated-file headers and repository sync scripts or configuration that name the path or its directory. Flag generated or ignored destinations and the evidence in the notice and defer the affected file. Leave the generator and its output untouched, even on a name clash. Do not run the generator or assume update or uninstall handles its ownership.
 
 | Item | Action |
 |---|---|
-| Generated adapter destination | Defer the adapter file; leave any existing output in place. This takes precedence over the archive, edit, and name-clash actions below |
+| Generated or ignored destination or clashing route | Leave it in place and defer the affected Threadwise file or command. This takes precedence over the archive, edit, and name-clash actions below. |
 | Old `memory-bank/` | Move the whole directory to `originals/memory-bank/` |
 | Memory-related file | Move to the archive |
 | Mixed file (memory and other instructions) | Copy the original to the archive; remove only the memory instructions from the live file |
 | `.clinerules` as a single file | Move it to the archive; create a `.clinerules/` directory; copy its non-memory instructions verbatim to `.clinerules/carried-over.md` |
 | Mixed `.cursorrules` | Move it to the archive; copy its non-memory instructions verbatim to `.cursor/rules/carried-over.mdc` with `alwaysApply: true` frontmatter |
 | Existing `AGENTS.md` | Copy the original to the archive; remove memory instructions; insert the marked block below the title |
-| Existing `CLAUDE.md` | Copy the original to the archive; remove memory instructions; append the marked import block |
-| Name clash | Ask before the notice. Strongly recommend archiving the existing item and installing the Threadwise one. If the person declines, defer that adapter file and report it as open |
+| Existing `CLAUDE.md` | Preserve project guidance. If removing conflicting memory instructions or appending the marked import block, copy the original to the archive first. Keep any equivalent existing live `@AGENTS.md` import without adding a second or claiming ownership of it. If no edit is needed, leave the file untouched. |
+| Name clash | Ask before the notice. Recommend archiving the conflicting item and installing the Threadwise route. If the person declines, defer the affected command or rule and report it as open. |
 | Unrelated, personal, ignored, or owning document | Keep in place, unchanged |
 
 Stop and ask a separate question, before the notice, about anything you cannot classify. Do not resolve it by assumption.
@@ -150,7 +141,7 @@ Do not ask about settings one at a time. The "ok" covers only the listed actions
 
 ## Step 5: Install and fill
 
-1. Install `core/` and the in-use adapters under real names, verbatim, except `memory-bank/threadwise/install.md`, which Step 4 created and filled, and any deferred adapter paths. Add any file created here to the record's Created list. Insert the marked blocks into `AGENTS.md` and `CLAUDE.md` exactly as the templates show, creating each file only if absent and not deferred.
+1. Install `core/` and the in-use precedence rules under real names, verbatim, except `memory-bank/threadwise/install.md`, which Step 4 created and filled, and any deferred paths. Add any file created here to the record's Created list. Insert the marked blocks into `AGENTS.md` and `CLAUDE.md` exactly as the templates show, creating each file only if absent and not deferred. Skip the `CLAUDE.md` block if the project already has an equivalent live import. Record edited files and any deferrals so they are not mistaken for installed copies.
 2. Fill the `project/` files. Remove every `{{...}}` placeholder. A starter that cannot be filled honestly is not created.
    - `INDEX.md`: route each ownership area to the existing owning document from Step 2. Use a reference starter only where nothing owns the area. Start with no lesson triggers unless a curated note is explicitly carried forward.
    - Reference starters (`projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`): draft only from facts stated in current code and current owning documents. Do not copy from the archived memory bank; `review-history` reviews it later. Add `Drafted at adoption from current sources; confirm or correct.` below the `Updated` line. Omit the file if nothing can be stated.
@@ -165,6 +156,7 @@ Do not ask about settings one at a time. The "ok" covers only the listed actions
 3. Edited live files are unchanged outside the inserted blocks and the announced removals.
 4. No `{{` remains in installed files. No installed path has a `.tmpl` suffix or a `dot-` segment.
 5. Every link in `AGENTS.md`, `memory-bank/`, the adapters, and the archive README (if created) resolves. For adoption, recheck the affected references from the notice and report any remaining broken routes or live policy conflicts separately. Confirm that each carried-forward note has exactly one index trigger and that no pending finding was promoted or linked as guidance.
+   For each non-deferred shipped command, confirm the only active Threadwise route is `.claude/skills/<command>/SKILL.md`. Check that the root `CLAUDE.md` has one live import of `AGENTS.md`, unless explicitly deferred. Report exceptions instead of claiming all agents are ready.
 6. A test file created in `memory-bank/local/` is ignored by Git. Delete it.
 7. Ask: "Verification is complete. Delete `<kit path>` and `<downloaded zip path, if present>` now?" Delete only those artifacts after confirmation; keeping them is fine. The earlier adoption notice is not deletion approval.
 
@@ -204,7 +196,7 @@ Remove the `{{...}}` parts that do not apply. Do not list other commands in this
 
 Threadwise is installed. Do not re-archive or refill anything. Valid repeat runs:
 
-- **Add an adapter** for a newly used agent: inventory only that agent's files and check affected references and generated destinations for those paths. Archive its memory-related items into the archive (creating it if absent), install non-deferred adapter files, and append to the install record. Leave generated outputs in place.
+- **Add an adapter** for a newly used agent: startup and commands are already available through the shared files unless deferred. For a Cline or Grok Build precedence rule, inventory only that agent's affected files and check affected references and generated destinations. Archive superseded memory-related items (creating the archive if absent), install the non-deferred rule, and append to the install record. Leave generated outputs in place. Do not reinstall shared skills; handle any deferred shared file only after the reported conflict is resolved and the person approves it.
 - **Check an installation:** run the Step 6 checks and report.
 - **Update templates:** use [update.md](update.md) instead. An installation whose record is still `threadwise-pre-start-archive/install-manifest.md` comes from an older kit; update.md migrates it.
 

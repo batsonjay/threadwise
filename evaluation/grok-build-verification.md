@@ -1,7 +1,7 @@
 # Grok Build verification
 
-Version: 1
-Updated: 2026-12-12
+Version: 2
+Updated: 2026-12-22
 
 This record separates documented behavior, human-reported observations, and unverified Threadwise integration. It does not establish compatibility for every version, model, or Grok Build interface.
 
@@ -63,5 +63,5 @@ Send only `THREADWISE_PRECEDENCE_PROBE` in each fresh conversation. Expect A to 
 
 - The shipped `threadwise.mdc` authority wording, its attachment, and actual linked-procedure behavior have not been tested by these marker probes.
 - Team Rule conflicts and the relative order of `AGENTS.md` versus `.mdc` are untested. The agreeing project instructions in C were deliberately not a test of that order.
-- Bounded Threadwise startup, all five skill entries, explicit-only invocation, duplicate skill-name resolution across `.cursor/skills/` and `.claude/skills/`, history locations, and cross-agent handoffs remain unverified.
+- Bounded Threadwise startup, all five skill entries under `.claude/skills/`, explicit-only invocation, history locations, and cross-agent handoffs remain unverified. Test command discovery without duplicate `.cursor/skills/` entries, following the [shared skill verification protocol](shared-skills-verification.md).
 - Static kit checks verify file structure, routing, markers, and installed-copy parity, not model compliance or OS access boundaries.

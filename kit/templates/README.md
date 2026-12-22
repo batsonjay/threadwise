@@ -1,7 +1,7 @@
 # Threadwise templates
 
-Version: 5
-Updated: 2026-12-12
+Version: 6
+Updated: 2026-12-22
 
 These files are installed into a downstream repository only by following [adopt.md](../runbooks/adopt.md) or [update.md](../runbooks/update.md). Do not copy this directory wholesale, and do not copy Threadwise's own root `AGENTS.md` or `memory-bank/`; those support Threadwise's development.
 
@@ -11,9 +11,9 @@ Names are inert so no agent loads a template as an instruction. Paths are relati
 |---|---|---|
 | `core/` | `AGENTS.md` block, `memory-bank/README.md`, `capture.md`, `history-review.md`, `reconciliation.md`, `pending/README.md`, `local/.gitignore`, `threadwise/install.md`, `threadwise/update.md`, `threadwise/uninstall.md` | Threadwise protocol. Keep edits minimal so upstream updates can be compared. The `AGENTS.md` block sits between `threadwise:start` and `threadwise:end` markers; the rest of that file belongs to the project. `threadwise/install.md` is the install record: data, not a copy. It carries a `Threadwise record` format line instead of a template marker, is filled at adoption and appended by updates, and is never replaced; its format changes only through `migrate`. |
 | `project/` | `memory-bank/INDEX.md`, `activeContext.md`, `projectRules.md`, `notes/.gitkeep`, and optional `projectbrief.md`, `productContext.md`, `systemPatterns.md`, `techContext.md` | Starters only. Project-owned from the moment they are filled in. Upstream changes never overwrite them. |
-| `adapters/claude-code/` | `CLAUDE.md` import block, `.claude/skills/note-learning/`, `review-history/`, `reconcile-memory/`, `threadwise-update/`, and `threadwise-uninstall/` (each `SKILL.md`) | Thin routes. Install only for agents the project uses. |
-| `adapters/cline/` | `.clinerules/threadwise.md`, `.clinerules/workflows/note-learning.md`, `review-history.md`, `reconcile-memory.md`, `threadwise-update.md`, `threadwise-uninstall.md` | Thin routes. Install only for agents the project uses. |
-| `adapters/grok-build/` | `.cursor/rules/threadwise.mdc`, `.cursor/skills/note-learning/`, `review-history/`, `reconcile-memory/`, `threadwise-update/`, and `threadwise-uninstall/` (each `SKILL.md`) | Thin routes. Install only for agents the project uses. |
+| `core/` (startup and commands) | Root `CLAUDE.md` import block; `.claude/skills/note-learning/`, `review-history/`, `reconcile-memory/`, `threadwise-update/`, and `threadwise-uninstall/` (each `SKILL.md`) | Install for all agent mixes. The import points to `AGENTS.md`; the five skills are thin routes shared by Claude Code, Cline, and Grok Build. |
+| `adapters/cline/` | `.clinerules/threadwise.md` | Project-specific precedence rule, only for projects using Cline. |
+| `adapters/grok-build/` | `.cursor/rules/threadwise.mdc` | Project-specific precedence rule, only for projects using Grok Build. |
 | `archive/` | `threadwise-pre-start-archive/README.md` | Created only when adoption archives something. A filled record: an update replaces it only through `migrate`, only if it exists, keeping its date and archive-review line, and never creates it. The person may delete the whole archive after adoption is committed. |
 
 Placeholders look like `{{...}}`. None should remain in an adopted repository.

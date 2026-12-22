@@ -1,7 +1,7 @@
 # Technology context
 
-Version: 6
-Updated: 2026-12-12
+Version: 7
+Updated: 2026-12-22
 
 This file owns tooling, setup, configuration, and verification constraints.
 
@@ -9,7 +9,7 @@ The current repository contains Markdown guidance, agent adapters, and license f
 
 The first product increment uses plain-file templates and agent runbooks, distributed as a release zip built with `git archive` (Git 2.38 or later for `--add-virtual-file`) and published with `gh`; see [the release procedure](../docs/release.md). No programming language, package manager, CLI, database, or hosted infrastructure has been selected for the product. Maintainer checks are Python 3 standard library only: `python3 evaluation/check-kit.py` (add `--zip FILE --version vX.Y.Z` for a built kit). Select any other verification tooling explicitly when the relevant implementation phase requires it.
 
-Cline, Claude Code, and Grok Build (formerly Cursor) are the adapter targets; the [adapter map](../kit/templates/README.md) lists installed paths. `check-kit.py` holds every adapter group to one pointer line per command, aimed at the shared procedure, and requires skills to run only when typed.
+Cline, Claude Code, and Grok Build (formerly Cursor) share the command skills under `.claude/skills/`; the [template map](../kit/templates/README.md) lists installed paths. `check-kit.py` requires one intent-gated pointer to the canonical procedure per shipped command and checks the frontmatter. Cline v4.1.30 can load a matching skill automatically despite the flag, so the pointer and procedure distinguish loading from permission to start.
 
 Record relevant tool versions and configuration when verifying behavior; static checks alone do not establish compatibility. Agent-specific observations and gaps belong in evaluation records, such as the [Grok Build verification record](../evaluation/grok-build-verification.md). Keep synthetic checks isolated from real project data; any temporary global rule change requires the person's explicit approval and cleanup.
 

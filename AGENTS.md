@@ -1,7 +1,7 @@
 # Threadwise agent guide
 
-Version: 5
-Updated: 2026-12-12
+Version: 6
+Updated: 2026-12-22
 
 <!-- threadwise:start template=AGENTS.md v2 | updated 2026-12-08 -->
 ## Shared agent memory
@@ -19,7 +19,7 @@ Memory commands and procedures grant no version-control mutations, production ac
 
 Threadwise serves individual developers and small-to-mid-sized teams. Its approved first increment is a documentation-and-template product with greenfield and brownfield adoption runbooks. The development scaffold is not the distributed product. No runtime stack or CLI has been selected, and no pull-request workflow or extra reviewer is universally required.
 
-`CLAUDE.md` imports the block above. Cline inlines that block as Workspace AGENTS.md and loads `.clinerules/threadwise.md`, which replaces conflicting global Cline memory defaults for this repository only. Grok Build (formerly Cursor) loads this file natively; `.cursor/rules/threadwise.mdc` declares Threadwise's authority, rather than enabling startup discovery. Grok Build also loads `.claude/skills/`, so the repository-only `cut-release` and `kit-change` skills reach it without copies. Shared procedures live in the contract. Tool workflows and skills only route to them. An agent's personal memory is local scratch, not shared authority.
+`CLAUDE.md` imports this file for Claude Code. Cline inlines the block above as Workspace AGENTS.md, and `.clinerules/threadwise.md` replaces conflicting global Cline memory defaults for this repository only. Grok Build (formerly Cursor) loads this file natively; `.cursor/rules/threadwise.mdc` declares Threadwise's project-level authority rather than enabling discovery. All three agents discover the shared command routes in `.claude/skills/`. The `cut-release` and `kit-change` skills there are repository-only. Skills route to procedures; they grant no authority by themselves. An agent's personal memory is local scratch, not shared authority.
 
 This repository is a Threadwise installation like any other, with one difference: its installed copies track `kit/templates/` at the current commit and change only through Kit changes, so between releases they are ahead of every release. Its [install record](memory-bank/threadwise/install.md) says so.
 

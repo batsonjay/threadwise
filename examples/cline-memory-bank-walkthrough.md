@@ -1,7 +1,7 @@
 # Existing Cline Memory Bank walkthrough (synthetic)
 
-Version: 3
-Updated: 2026-12-09
+Version: 4
+Updated: 2026-12-22
 
 > **Synthetic example.** The project, person, files, and content below are invented to illustrate the runbooks. Do not copy them into a real repository.
 
@@ -27,7 +27,7 @@ This repository has a Cline Memory Bank. I'm about to convert it to Threadwise:
 - Branch: you're on main. I suggest creating adopt-threadwise first; say so if you want me to.
 - Archive whole, unchanged: memory-bank/ -> threadwise-pre-start-archive/originals/memory-bank/
 - .clinerules is a single file: move it to threadwise-pre-start-archive/originals/dot-clinerules, create a .clinerules/ directory, and copy its two date-handling conventions verbatim to .clinerules/carried-over.md. Its Memory Bank rule ("read ALL memory bank files...", "update progress.md...") is not carried over.
-- Create: threadwise-pre-start-archive/README.md; AGENTS.md; a clean memory-bank/ (contract, index, rules, working context, capture, history review, reconciliation, pending/, notes/, local/, and threadwise/ with the install record, update, and uninstall); .clinerules/threadwise.md and workflows note-learning, review-history, reconcile-memory, threadwise-update, threadwise-uninstall
+- Create: threadwise-pre-start-archive/README.md; AGENTS.md and a root CLAUDE.md import; a clean memory-bank/ (contract, index, rules, working context, capture, history review, reconciliation, pending/, notes/, local/, and threadwise/ with the install record, update, and uninstall); .clinerules/threadwise.md; five shared skills under .claude/skills/ (note-learning, review-history, reconcile-memory, threadwise-update, threadwise-uninstall)
 - Draft from current code and README only: techContext.md (marked for your review). Other reference areas: nothing current to state, so omitted.
 - Delete threadwise-kit/ at the end.
 - Not touched: your global Cline settings. The new repository rule overrides them here only.

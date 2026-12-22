@@ -44,17 +44,7 @@ memory-bank/notes/.gitkeep
 .claude/skills/threadwise-update/SKILL.md
 .claude/skills/threadwise-uninstall/SKILL.md
 .clinerules/threadwise.md
-.clinerules/workflows/note-learning.md
-.clinerules/workflows/review-history.md
-.clinerules/workflows/reconcile-memory.md
-.clinerules/workflows/threadwise-update.md
-.clinerules/workflows/threadwise-uninstall.md
 .cursor/rules/threadwise.mdc
-.cursor/skills/note-learning/SKILL.md
-.cursor/skills/review-history/SKILL.md
-.cursor/skills/reconcile-memory/SKILL.md
-.cursor/skills/threadwise-update/SKILL.md
-.cursor/skills/threadwise-uninstall/SKILL.md
 
 ## Edited live files
 

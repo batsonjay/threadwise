@@ -1,9 +1,9 @@
 ---
 name: threadwise-uninstall
-description: Uninstall Threadwise from this repository - restore the pre-adoption agent setup and keep Threadwise-era memory in threadwise-uninstall-archive/, after one approved notice.
+description: Uninstall Threadwise from this repository only when explicitly requested. Not for questions about uninstalling.
 disable-model-invocation: true
 ---
 
-<!-- Threadwise template: claude-code threadwise-uninstall v2 | updated 2026-12-10 -->
+<!-- Threadwise template: shared skill threadwise-uninstall v3 | updated 2026-12-22 -->
 
-Follow the installed [uninstall procedure](../../../memory-bank/threadwise/uninstall.md).
+Only when the user explicitly asks to uninstall Threadwise (for example, `/threadwise-uninstall`), follow the installed [uninstall procedure](../../../memory-bank/threadwise/uninstall.md). A mention or question about the command is not a request to start it.

@@ -1,3 +1,3 @@
-<!-- threadwise:start template=claude-code/CLAUDE.md v1 | updated 2026-12-01 -->
+<!-- threadwise:start template=CLAUDE.md v2 | updated 2026-12-22 -->
 @AGENTS.md
 <!-- threadwise:end -->

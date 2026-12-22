@@ -1,6 +1,6 @@
 # Uninstall Threadwise
 
-Threadwise template: memory-bank/threadwise/uninstall.md v2 | updated 2026-12-10
+Threadwise template: memory-bank/threadwise/uninstall.md v3 | updated 2026-12-22
 
 For a person: say `threadwise-uninstall` to your coding agent. No kit or network access is needed. Your agent setup returns to what it was before adoption, and everything learned under Threadwise is kept in `threadwise-uninstall-archive/`. Nothing is committed for you.
 
@@ -19,9 +19,9 @@ List by exact path, then ask for "ok":
 
 - **Keep Threadwise-era knowledge:** move the whole current `memory-bank/` (notes, pending findings, references, index, rules, working context, and `threadwise/`) to `threadwise-uninstall-archive/<YYYY-MM-DD>/memory-bank/`. Mention ignored `memory-bank/local/` scratch separately; it moves too unless the person says to delete it. Also move there any `.clinerules/carried-over.md` the record lists as created.
 - **Remove Threadwise adapters:** delete the files the record lists as created under `.claude/skills/`, `.clinerules/`, and `.cursor/` (other than carried-over files, moved above). If one was edited after installation, move it to the uninstall archive with an inert name instead.
-- **Edited live files:** for `AGENTS.md`, `CLAUDE.md`, and others the record lists, restore the original. A file the record lists as created (not edited) has its Threadwise block removed; delete the file only if nothing but its template title remains.
+- **Edited live files:** for `AGENTS.md`, `CLAUDE.md`, and others the record lists, restore the original. For a "block only" entry, remove only the marked Threadwise block and leave the rest of the file in place. A file the record lists as created (not edited) has its Threadwise block removed; delete it only if it is empty or only its template title remains.
 - **Moved files:** restore each original to its original path under its real name.
-- **Restore sources:** for each original, the archive, the base commit, or the archive's Git history.
+- **Restore sources:** for each original, the archive, the base commit, or the archive's Git history. Never restore retired Threadwise routes from `memory-bank/threadwise/retired-adapters/`; those backups move with `memory-bank/` and stay inert.
 - **The archive itself:** if present, delete `threadwise-pre-start-archive/` after restored files are verified. Version control keeps its history. Say so, and keep it instead if the person prefers.
 - **Not touched:** global agent settings and personal memory, unrelated configuration, and project documents.
 - End with: "Nothing is staged or committed. ok?"

@@ -1,9 +1,9 @@
 ---
 name: threadwise-update
-description: Update Threadwise in this repository to the newest or a named release - download the kit from the Threadwise GitHub releases and follow its update runbook after one approved notice.
+description: Update Threadwise in this repository only when explicitly requested. Not for questions about updating.
 disable-model-invocation: true
 ---
 
-<!-- Threadwise template: claude-code threadwise-update v2 | updated 2026-12-10 -->
+<!-- Threadwise template: shared skill threadwise-update v3 | updated 2026-12-22 -->
 
-Follow the installed [update procedure](../../../memory-bank/threadwise/update.md).
+Only when the user explicitly asks to update Threadwise (for example, `/threadwise-update`), follow the installed [update procedure](../../../memory-bank/threadwise/update.md). A mention or question about the command is not a request to start it.

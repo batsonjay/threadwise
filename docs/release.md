@@ -1,9 +1,9 @@
 # Cut a Threadwise release (maintainers)
 
-Version: 3
-Updated: 2026-12-16
+Version: 4
+Updated: 2026-12-22
 
-This repository's release procedure, invoked as `cut release vX.Y.Z` (Cline workflow `cut-release.md`, Claude Code `/cut-release`). It replaces the global release workflow in this repository: there is no npm, `package.json`, or production branch. It is Threadwise development tooling, not part of the kit.
+This repository's release procedure, invoked only by an explicit request to cut a named release, such as `cut release vX.Y.Z` or `/cut-release vX.Y.Z`. It replaces the global release workflow in this repository: there is no npm, `package.json`, or production branch. It is Threadwise development tooling, not part of the kit.
 
 A release is an annotated tag plus a GitHub release with `threadwise-kit-vX.Y.Z.zip` attached. The zip unzips to one `threadwise-kit/` folder holding `kit/`'s contents, both license files, a `VERSION` file, and a `.gitignore` of `*`, so the folder never appears in an adopter's `git status`. Threadwise's development files, `docs/`, `examples/`, and `evaluation/` are not shipped. Starting with v1.0.0, publish stable releases by default. Use a GitHub pre-release only when the maintainer explicitly designates the version a preview. The existing `0.x` previews stay as published. Template versions are separate, per file, in each template's marker line.
 

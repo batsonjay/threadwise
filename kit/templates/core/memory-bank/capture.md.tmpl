@@ -1,12 +1,12 @@
 # Capture a useful finding
 
-Threadwise template: memory-bank/capture.md v3 | updated 2026-12-10
+Threadwise template: memory-bank/capture.md v4 | updated 2026-12-22
 
 Follow [the contract](README.md). Most work yields no note.
 
 ## How to invoke
 
-Say `note-learning` in chat, or use an installed adapter: `/note-learning` in Claude Code or Grok Build, or the `note-learning.md` workflow in Cline. All routes use this procedure.
+Run this procedure only when the person explicitly requests it, for example by saying `note-learning` in chat or using `/note-learning`. A question about capture or ordinary task completion does not start it.
 
 Unless the person specifies a narrower scope, review the active thread for candidate lessons using the criteria below. Present qualifying candidates and wait for specific approval before writing them to `pending/`. If none qualify, say so once. Do not search historical conversations (that is [history review](history-review.md)) or write curated notes.
 

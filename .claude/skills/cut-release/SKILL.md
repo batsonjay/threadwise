@@ -1,10 +1,10 @@
 ---
 name: cut-release
-description: Cut a Threadwise kit release for a named version (cut release vX.Y.Z) - confirm merges, check, tag, build the kit zip, and publish a GitHub release.
+description: Cut a named Threadwise kit release only when explicitly requested. Not for questions about releasing.
 disable-model-invocation: true
 ---
 
-Version: 2
-Updated: 2026-12-16
+Version: 3
+Updated: 2026-12-22
 
-Follow [the release procedure](../../../docs/release.md) for the version the person named. Authority is limited to what that procedure states for that version.
+Only when the user explicitly asks to cut a named Threadwise release (for example, `cut release vX.Y.Z` or `/cut-release vX.Y.Z`), follow [the release procedure](../../../docs/release.md). A mention or question about the command is not a request to start it. Authority is limited to what that procedure states for the named version.

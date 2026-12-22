@@ -1,7 +1,7 @@
 # Brownfield walkthrough (synthetic)
 
-Version: 4
-Updated: 2026-12-09
+Version: 5
+Updated: 2026-12-22
 
 > **Synthetic example.** The project, people, files, and lesson below are invented to illustrate the runbooks. Do not copy them into a real repository.
 
@@ -25,7 +25,8 @@ One developer creates an `adopt-threadwise` branch, unzips the kit at the reposi
 | `memory-bank/projectbrief.md` | Draft from the README's usage section, marked for review; the developers supply the boundaries |
 | `memory-bank/projectRules.md`, `activeContext.md`, `notes/.gitkeep` | Create and fill |
 | `productContext.md`, `systemPatterns.md`, `techContext.md` | Omit; existing documents own these areas or there is nothing to record |
-| `.claude/skills/...`, `.clinerules/threadwise.md`, `.clinerules/workflows/...` | Create from adapters |
+| `.claude/skills/...` | Install the five shared command routes from core |
+| `.clinerules/threadwise.md` | Install the Cline precedence rule |
 | `threadwise-kit/` | Delete at the end |
 
 The developer replies "ok", and the agent makes those changes without further questions. The filled `projectRules.md` says either developer may approve findings, agents may only inspect Git, and memory changes go through the team's usual pull request. It also lists `CLAUDE.md` as another authoritative instruction file, so Cline sessions read its three conventions too. The developer starts a fresh session, reviews the diff, and commits.

@@ -1,7 +1,7 @@
 # Threadwise: product direction and implementation plan
 
-Version: 13
-Updated: 2026-12-16
+Version: 14
+Updated: 2026-12-22
 
 ## Purpose of this document
 
@@ -111,7 +111,7 @@ Historical review is recommended after adoption but optional, not a prerequisite
 
 The initial system uses this division of files. Inspect the receiving checkout to establish what is actually present. These names provide a working reference, not a decision that every future release must preserve them unchanged.
 
-Each supported agent reaches the shared entry point differently. Claude Code imports the marked block through `CLAUDE.md`. Cline inlines it as Workspace AGENTS.md, and `.clinerules/threadwise.md` overrides conflicting global memory defaults. Grok Build loads `AGENTS.md` natively; `.cursor/rules/threadwise.mdc` declares Threadwise's project-level authority rather than enabling startup discovery. In all three, skills and workflows are thin routes to the shared procedures.
+Each supported agent reaches the shared entry point differently. Claude Code imports it through root `CLAUDE.md`, included even if Claude Code is not in use. Cline inlines it as Workspace AGENTS.md, and `.clinerules/threadwise.md` overrides conflicting global memory defaults. Grok Build loads `AGENTS.md` natively; `.cursor/rules/threadwise.mdc` declares Threadwise's project-level authority rather than enabling startup discovery. All three agents use the same thin routes under `.claude/skills/`.
 
 | Location | Responsibility |
 |---|---|
@@ -225,14 +225,14 @@ The install record and uninstall procedure originally lived in an archive adopte
 
 Cursor was renamed Grok Build on 2026-11-30 and is still configured through `.cursor/`. It loads `AGENTS.md` natively, but references to other shared files are tool-read pointers rather than automatic imports. The `grok` terminal tool is out of scope.
 
-- [X] Install `.cursor/rules/threadwise.mdc`, which declares Threadwise at Project Rules scope rather than enabling startup discovery, and five `.cursor/skills/<command>/SKILL.md` pointers.
-- [X] Every command adapter is one "Follow [procedure]" line, and every Threadwise skill is `disable-model-invocation: true`. `check-kit.py` enforces one pointer per command per group.
+- [X] Install `.cursor/rules/threadwise.mdc`, which declares Threadwise at Project Rules scope rather than enabling startup discovery. v1.0.0 also installed `.cursor/skills/` duplicates; the current kit consolidates commands under `.claude/skills/`.
+- [X] Check one shared, intent-gated pointer per shipped command, with `disable-model-invocation: true` for hosts that honor it.
 - [X] Adoption inventories `.cursorrules`, `.cursor/rules/`, and `.cursor/skills/`, archives `.mdc` files as `.mdc.archived`, and leaves User and Team Rules alone. Update and uninstall bounds include `.cursor/`.
 - [X] Precedence probes on Grok Build 3.33.38 with Grok 4.7: native `AGENTS.md` prevailed over a conflicting User Rule without `.mdc`. Adding `.mdc` preserved the expected marker but added commentary, so exact-output compliance failed. The [verification record](../evaluation/grok-build-verification.md) owns the evidence limits.
 - [ ] In a real Threadwise-enabled Grok Build session, confirm the installed rule loads, with the app version and model.
 - [ ] Confirm bounded startup and linked-procedure reading.
 - [ ] Confirm the five skills appear under `/` and are not auto-invoked.
-- [ ] Confirm how a skill name present in both `.cursor/skills/` and `.claude/skills/` is resolved.
+- [ ] Confirm startup and command discovery on a Cline-only adoption opened later in Grok Build with no `.cursor/` adapter, using the shared-only layout.
 - [ ] Confirm Grok Build history locations.
 - [ ] Test a Team Rule conflict and the installed authority wording.
 ### Phase 3: Verify adoption and installation safety

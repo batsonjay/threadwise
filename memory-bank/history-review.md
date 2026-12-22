@@ -1,12 +1,12 @@
 # Review agent history for learning
 
-Threadwise template: memory-bank/history-review.md v5 | updated 2026-12-10
+Threadwise template: memory-bank/history-review.md v6 | updated 2026-12-22
 
 Follow [the contract](README.md) and [capture's criteria](capture.md#retention-criteria). This is capture over past sessions instead of the current thread. Most sessions yield nothing, and finding nothing is a normal, successful result.
 
 ## How to invoke
 
-Say `review-history` in chat, or use an installed adapter: `/review-history` in Claude Code or Grok Build, or the `review-history.md` workflow in Cline. Each person runs it once on their own machine, in a fresh session, after Threadwise is installed, to cover the sessions before adoption. An interrupted run resumes where it stopped (step 1). A person may later ask for a catch-up run; by default it covers only sessions after this machine's tip (see [state files](#state-files)). Use the strongest model and the highest reasoning effort available; this is a large analysis task. Invocation is the person's explicit request for scoped history review, but no source is read until the person confirms it in step 2.
+Run this procedure only when the person explicitly requests it, for example by saying `review-history` in chat or using `/review-history`. A question about history review does not start it. Each person runs it once on their own machine, in a fresh session, after Threadwise is installed, to cover the sessions before adoption. An interrupted run resumes where it stopped (step 1). A person may later ask for a catch-up run; by default it covers only sessions after this machine's tip (see [state files](#state-files)). Use the strongest model and the highest reasoning effort available; this is a large analysis task. Invocation is the person's explicit request for scoped history review, but no source is read until the person confirms it in step 2.
 
 ## Procedure
 

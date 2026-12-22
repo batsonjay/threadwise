@@ -20,7 +20,8 @@ LIVE_NAMES = {"AGENTS.md", "CLAUDE.md", "SKILL.md"}
 RECORD = "core/memory-bank/threadwise/install.md.tmpl"
 FILL_TEMPLATES = ("archive/README.md.tmpl", RECORD)
 RECORDS = tuple(TEMPLATES + t for t in FILL_TEMPLATES)
-BLOCK_TEMPLATES = ("core/AGENTS.md.tmpl", "adapters/claude-code/CLAUDE.md.tmpl")
+BLOCK_TEMPLATES = ("core/AGENTS.md.tmpl", "core/CLAUDE.md.tmpl")
+SHARED_SKILLS = "core/dot-claude/skills/"
 OVERLAY = "adapters/cline/dot-clinerules/threadwise.md.tmpl"
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 MARKER = re.compile(r"(?:Threadwise template:|threadwise:start template=)\s*(.+?\sv\d+)\b")
@@ -34,11 +35,13 @@ COMMANDS = {
     "threadwise-update": "memory-bank/threadwise/update.md",
     "threadwise-uninstall": "memory-bank/threadwise/uninstall.md",
 }
-POINTER = re.compile(r"^Follow (?:shared|the installed) \[[^\]]+\]\(([^)]+)\)\.$")
+POINTER = re.compile(r"^Only when the user explicitly asks .+?, follow (?:shared|the installed) "
+                     r"\[[^\]]+\]\(([^)]+)\)\. "
+                     r"A mention or question about the command is not a request to start it\.$")
 
 
 def repo_files():
-    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"],
+    out = subprocess.run(["git", "--no-pager", "ls-files", "-co", "--exclude-standard"],
                          capture_output=True, text=True, check=True).stdout
     return [f for f in out.splitlines() if os.path.isfile(f)]
 
@@ -85,26 +88,33 @@ def marked_block(text):
 
 
 def check_pointers(templates, problems):
-    """Each adapter group routes every command, by a single pointer line, to its one shared procedure."""
-    groups = sorted({t.split("/")[3] for t in templates if t.startswith(TEMPLATES + "adapters/")})
-    for group in groups:
-        for command, procedure in COMMANDS.items():
-            found = [t for t in templates if t.startswith(f"{TEMPLATES}adapters/{group}/")
-                     and re.search(rf"/{command}(?:/SKILL)?\.md\.tmpl$", t)]
-            if len(found) != 1:
-                problems.append(f"adapter {group} needs exactly one {command} pointer, found {len(found)}")
-                continue
-            text = read(found[0])
-            if text.startswith("---\n"):
-                front, _, text = text[4:].partition("\n---\n")
-                if "disable-model-invocation: true" not in front.splitlines():
-                    problems.append(f"skill must run only when typed (disable-model-invocation: true): {found[0]}")
-            body = [l for l in text.splitlines()
-                    if l.strip() and not l.startswith("#") and "Threadwise template" not in l]
-            m = POINTER.match(body[0]) if len(body) == 1 else None
-            dest = installed_path(found[0])
-            if not m or os.path.normpath(os.path.join(os.path.dirname(dest), m.group(1))) != procedure:
-                problems.append(f"pointer must be one 'Follow ... [..]({procedure}).' line and nothing else: {found[0]}")
+    """Require one shared, intent-gated pointer per command and no legacy routes."""
+    for command, procedure in COMMANDS.items():
+        expected = f"{TEMPLATES}{SHARED_SKILLS}{command}/SKILL.md.tmpl"
+        found = [t for t in templates if re.search(rf"/{command}(?:/SKILL)?\.md\.tmpl$", t)]
+        if found != [expected]:
+            problems.append(f"expected only {expected} for {command}, found {found}")
+            continue
+        text = read(expected)
+        front, sep, body = text[4:].partition("\n---\n")
+        fields = front.splitlines()
+        if (not text.startswith("---\n") or not sep or f"name: {command}" not in fields
+                or "disable-model-invocation: true" not in fields
+                or not any(line.startswith("description: ") and "only when explicitly requested" in line
+                           for line in fields)):
+            problems.append(f"shared skill needs name, explicit-request description, and disable-model-invocation: {expected}")
+        lines = [line for line in body.splitlines()
+                 if line.strip() and not line.startswith("<!-- Threadwise template: ")]
+        m = POINTER.fullmatch(lines[0]) if len(lines) == 1 else None
+        dest = installed_path(expected)
+        if not m or os.path.normpath(os.path.join(os.path.dirname(dest), m.group(1))) != procedure:
+            problems.append(f"shared skill needs one conditional pointer to {procedure}: {expected}")
+
+    retired = [f".clinerules/workflows/{name}.md" for name in (*COMMANDS, "cut-release", "kit-change")]
+    retired += [f".cursor/skills/{name}/SKILL.md" for name in COMMANDS]
+    for path in retired:
+        if os.path.lexists(path):
+            problems.append(f"retired command route is still live: {path}")
 
 
 def check_dogfood(templates, problems):
@@ -213,7 +223,7 @@ def check_repo(problems):
 
 
 def git(*args):
-    out = subprocess.run(["git", *args], capture_output=True, text=True)
+    out = subprocess.run(["git", "--no-pager", *args], capture_output=True, text=True)
     return out.stdout if out.returncode == 0 else None
 
 
@@ -240,7 +250,7 @@ def unreleased_entries(tag):
 
 
 def check_changes(templates, problems):
-    """Since the last release tag, a changed template bumps its marker and has a fitting CHANGES.md entry."""
+    """Compare by installed path, including templates that changed groups but not destinations."""
     tag = (git("describe", "--tags", "--abbrev=0", "--match", RELEASE_TAGS) or "").strip()
     if not tag:
         problems.append(f"no release tag matching {RELEASE_TAGS} is reachable; fetch tags (git fetch --tags)")
@@ -252,12 +262,16 @@ def check_changes(templates, problems):
         if kind not in CHANGE_TAGS:
             problems.append(f"CHANGES.md entry without a valid tag: {line[:60]}")
 
-    then = {f for f in (git("ls-tree", "-r", "--name-only", tag, TEMPLATES) or "").splitlines()
+    then = {installed_path(f): f for f in (git("ls-tree", "-r", "--name-only", tag, TEMPLATES) or "").splitlines()
             if f.endswith(".tmpl")}
-    for t in sorted(set(templates) | then):
-        old = git("show", f"{tag}:{t}") if t in then else None
-        new = read(t) if t in templates else None
-        if old == new:
+    now = {installed_path(t): t for t in templates}
+    if len(now) != len(templates):
+        problems.append("multiple kit templates map to the same installed path")
+    for path in sorted(now.keys() | then.keys()):
+        t = now.get(path, then.get(path))
+        old = git("show", f"{tag}:{then[path]}") if path in then else None
+        new = read(t) if path in now else None
+        if old == new and then.get(path) == now.get(path):
             continue
         if old is not None and new is not None:
             old_m, new_m = MARKER.search(old), MARKER.search(new)
@@ -271,7 +285,6 @@ def check_changes(templates, problems):
             fitting = ("replace",)
         else:
             fitting = ("suggest", "migrate")
-        path = installed_path(t)
         if not any(kind in fitting and path in paths for kind, paths, _ in entries):
             problems.append(f"changed since {tag}: kit/CHANGES.md needs a {' or '.join(fitting)} entry naming `{path}`")
 
