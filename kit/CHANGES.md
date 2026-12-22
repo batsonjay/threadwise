@@ -2,7 +2,7 @@
 
 Read by the [update runbook](runbooks/update.md). One section per release, newest first; a release without kit changes has an empty section. Each entry has one tag: `replace` (a protocol or adapter template changed or is new), `suggest` (an edit to a project-owned file, for the person to approve), `migrate` (a check-then-apply step written against the end state), or `stop` (this release cannot be leapt over). Paths are installed paths from the repository root, in backticks. Records (`memory-bank/threadwise/install.md` and `threadwise-pre-start-archive/README.md`) change only through `migrate`.
 
-## Unreleased
+## v1.1.0 | 2026-12-22
 
 - replace: `CLAUDE.md` v2, `.claude/skills/note-learning/SKILL.md` v3, `.claude/skills/review-history/SKILL.md` v4, `.claude/skills/reconcile-memory/SKILL.md` v4, `.claude/skills/threadwise-update/SKILL.md` v3, `.claude/skills/threadwise-uninstall/SKILL.md` v3 - move the templates to `core/` without changing installed paths. Install them for every agent mix. Preserve the project-owned import or defer it as described in the update runbook. The skill pointers require explicit user intent even when a host loads them automatically.
 - replace: `memory-bank/capture.md` v4, `memory-bank/history-review.md` v6, `memory-bank/reconciliation.md` v4 - document the shared commands and distinguish a request to run from a question about the command.
