@@ -2,7 +2,7 @@
 
 Read by the [update runbook](runbooks/update.md). One section per release, newest first; a release without kit changes has an empty section. Each entry has one tag: `replace` (a protocol or adapter template changed or is new), `suggest` (an edit to a project-owned file, for the person to approve), `migrate` (a check-then-apply step written against the end state), or `stop` (this release cannot be leapt over). Paths are installed paths from the repository root, in backticks. Records (`memory-bank/threadwise/install.md` and `threadwise-pre-start-archive/README.md`) change only through `migrate`.
 
-## Unreleased
+## v1.1.1 | 2027-01-01
 
 - replace: `AGENTS.md` v3 - the managed block includes an explicitly declared, bounded project orientation read in startup. Preserve project-owned prose outside the block.
 - suggest: for project-owned orientation in `AGENTS.md` or another existing startup file, follow the update runbook's startup orientation check. Preserve sufficient local content, fill only missing facts, and apply only within active bounds with individual approval. For marker-only installs, offer the exact project-owned patch as a separate follow-up. This check runs on each upgrade, even when this entry is not in range.
