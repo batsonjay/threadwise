@@ -4,7 +4,9 @@ Read by the [update runbook](runbooks/update.md). One section per release, newes
 
 ## Unreleased
 
-- migrate: `kit/runbooks/update.md` is kit material, not an installed file. If it is absent from the repository root, which it is in every adopted repository, do nothing. The version 8 runbook in the downloaded kit tells the agent to compare installed files by reading them and running short commands, not by embedding file bodies in heredocs or shell strings.
+- replace: `AGENTS.md` v3 - the managed block includes an explicitly declared, bounded project orientation read in startup. Preserve project-owned prose outside the block.
+- suggest: for project-owned orientation in `AGENTS.md` or another existing startup file, follow the update runbook's startup orientation check. Preserve sufficient local content, fill only missing facts, and apply only within active bounds with individual approval. For marker-only installs, offer the exact project-owned patch as a separate follow-up. This check runs on each upgrade, even when this entry is not in range.
+- migrate: `kit/runbooks/update.md` is kit material, not an installed file. If it is absent from the repository root, which it is in every adopted repository, do nothing. The version 10 runbook in the downloaded kit uses short comparison commands instead of embedded file bodies and checks project orientation on every upgrade without widening installed write bounds.
 
 ## v1.1.0 | 2026-12-22
 
